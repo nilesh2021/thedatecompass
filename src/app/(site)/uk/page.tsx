@@ -7,6 +7,8 @@ import {
   getUkReviewHref,
 } from "@/data/countries/uk";
 import { getHubSeo } from "@/lib/pageSeo";
+import { hubAlternates } from "@/lib/countryHubs";
+import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/uk`;
@@ -19,10 +21,7 @@ const hub = getHubSeo("uk")!;
 export const metadata: Metadata = {
   title: { absolute: hub.title },
   description: hub.description,
-  alternates: {
-    canonical: PAGE_URL,
-    // TODO: Add hreflang only if a UK-language version of this page ships.
-  },
+  alternates: hubAlternates("uk"),
   openGraph: {
     title: hub.title,
     description: hub.description,
@@ -106,6 +105,7 @@ export default function UkPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <UKLandingPage />
+      <CountryHubLinks hub="uk" countryName="United Kingdom" />
     </>
   );
 }

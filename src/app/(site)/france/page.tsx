@@ -7,6 +7,8 @@ import {
   getFranceReviewHref,
 } from "@/data/countries/france";
 import { getHubSeo } from "@/lib/pageSeo";
+import { hubAlternates } from "@/lib/countryHubs";
+import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/france`;
@@ -19,10 +21,7 @@ const hub = getHubSeo("france")!;
 export const metadata: Metadata = {
   title: { absolute: hub.title },
   description: hub.description,
-  alternates: {
-    canonical: PAGE_URL,
-    // TODO: Add hreflang only if a French-language version of this page ships.
-  },
+  alternates: hubAlternates("france"),
   openGraph: {
     title: hub.title,
     description: hub.description,
@@ -141,6 +140,7 @@ export default function FrancePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <FranceLandingPage />
+      <CountryHubLinks hub="france" countryName="France" />
     </>
   );
 }

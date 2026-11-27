@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { readVisitorCountry } from "@/lib/visitorCountry";
+import { VISITOR_GEO_COOKIE, readVisitorCountry } from "@/lib/visitorCountry";
 
 const APEX_HOST = "thedatecompass.com";
 const WWW_HOST = "www.thedatecompass.com";
@@ -24,20 +24,23 @@ function forceHttpsWww(request: NextRequest): NextResponse | null {
 }
 
 /**
- * Force https/www, then rewrite `/` onto a per-country prerender.
- * The visitor URL stays `/`.
+ * Force https/www. The homepage HTML is the same for every visitor; the
+ * visitor country is passed to client-side picks through a cookie.
  */
 export function middleware(request: NextRequest) {
   const httpsWww = forceHttpsWww(request);
   if (httpsWww) return httpsWww;
 
-  const { pathname } = request.nextUrl;
-  if (pathname !== "/") return NextResponse.next();
-
-  const country = readVisitorCountry(request.headers.get("x-vercel-ip-country"));
-  const url = request.nextUrl.clone();
-  url.pathname = `/geo/${country}`;
-  return NextResponse.rewrite(url);
+  const response = NextResponse.next();
+  if (request.nextUrl.pathname === "/") {
+    const country = readVisitorCountry(request.headers.get("x-vercel-ip-country"));
+    response.cookies.set(VISITOR_GEO_COOKIE, country, {
+      path: "/",
+      maxAge: 60 * 60 * 24,
+      sameSite: "lax",
+    });
+  }
+  return response;
 }
 
 export const config = {

@@ -107,7 +107,7 @@ export default function GermanyLandingPage() {
                 </time>
               </p>
               <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-cream/75">
-                Three adult platforms compared for Germany visitors. Fremdgehen69 is a paid
+                Adult platforms compared for Germany visitors. Fremdgehen69 is a paid
                 placement for Germany and Austria.
               </p>
               <p className="mt-4 max-w-xl text-sm leading-7 text-cream/55">
@@ -172,7 +172,7 @@ export default function GermanyLandingPage() {
                   Germany offers
                 </p>
                 <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl">
-                  Three platforms, German cities
+                  Platforms for German cities
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl font-serif-accent text-lg italic leading-relaxed text-cream/70 sm:text-xl">
                   Photos from Berlin, München and historic German streets. Confirm pricing and

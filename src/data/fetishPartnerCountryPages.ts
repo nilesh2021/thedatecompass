@@ -74,6 +74,8 @@ export type FetishPartnerCountryPage = {
   };
 };
 
+const FETISHPARTNER_X_DEFAULT_PATH = "/uk/fetishpartner";
+
 const EXISTING_HREFLANG = [
   { hreflang: "de-DE", path: "/de/fetishpartner" },
   { hreflang: "en-CA", path: "/canada/fetishpartner" },
@@ -1306,9 +1308,12 @@ export function fetishPartnerLanguageAlternates(): Record<string, string> {
       path: page.path,
     })),
   ];
-  return Object.fromEntries(
-    entries.map((entry) => [entry.hreflang, `${FETISHPARTNER_SITE_URL}${entry.path}`]),
-  );
+  return {
+    ...Object.fromEntries(
+      entries.map((entry) => [entry.hreflang, `${FETISHPARTNER_SITE_URL}${entry.path}`]),
+    ),
+    "x-default": `${FETISHPARTNER_SITE_URL}${FETISHPARTNER_X_DEFAULT_PATH}`,
+  };
 }
 
 export function fetishPartnerCountryMetadata(page: FetishPartnerCountryPage): Metadata {

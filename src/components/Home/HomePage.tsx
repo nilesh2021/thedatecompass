@@ -3,12 +3,10 @@ import Footer from "@/components/Home/Footer";
 import Hero from "@/components/Home/Hero";
 import GeoTopOffers from "@/components/Home/GeoTopOffers";
 import FeaturedOffers from "@/components/Home/FeaturedOffers";
-import CountriesGate from "@/components/Home/CountriesGate";
-import { CountriesOpenProvider } from "@/components/Home/CountriesOpen";
+import Countries from "@/components/Home/Countries";
 import FAQ from "@/components/Home/FAQ";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
-import GermanySponsoredStrip from "@/components/country/germany/GermanySponsoredStrip";
-import { showGermanySponsoredStrip } from "@/lib/geoTopOffers";
+import HomeGermanyStrip from "@/components/Home/HomeGermanyStrip";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -27,7 +25,7 @@ const organizationJsonLd = {
   ],
 };
 
-export default function HomePage({ country }: { country: string }) {
+export default function HomePage() {
   return (
     <>
       <script
@@ -38,12 +36,10 @@ export default function HomePage({ country }: { country: string }) {
       <div className="relative bg-[#0c1230]">
         <NoiseOverlay />
         <Hero />
-        <GeoTopOffers country={country} />
-        <CountriesOpenProvider>
-          <FeaturedOffers country={country} />
-          {showGermanySponsoredStrip(country) ? <GermanySponsoredStrip /> : null}
-          <CountriesGate />
-        </CountriesOpenProvider>
+        <GeoTopOffers />
+        <FeaturedOffers />
+        <HomeGermanyStrip />
+        <Countries />
         <FAQ />
       </div>
       <Footer tone="home" />

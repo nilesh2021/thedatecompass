@@ -9,6 +9,8 @@ import {
   getAustraliaReviewHref,
 } from "@/data/countries/australia";
 import { getHubSeo } from "@/lib/pageSeo";
+import { hubAlternates } from "@/lib/countryHubs";
+import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/australia`;
@@ -21,16 +23,13 @@ const hub = getHubSeo("australia")!;
 export const metadata: Metadata = {
   title: { absolute: hub.title },
   description: hub.description,
-  alternates: {
-    canonical: PAGE_URL,
-    // TODO: Add hreflang only if an Australian-language version of this page ships.
-  },
+  alternates: hubAlternates("australia"),
   openGraph: {
     title: hub.title,
     description: hub.description,
     url: PAGE_URL,
     siteName: "TheDateCompass",
-    locale: "en_AU",
+    locale: hub.locale,
     type: "website",
     images: [
       {
@@ -108,6 +107,7 @@ export default function AustraliaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <AustraliaLandingPage />
+      <CountryHubLinks hub="australia" countryName="Australia" />
       <AustraliaPopinClickTracker />
       <AustraliaPopinConfig />
     </>

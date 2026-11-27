@@ -1,9 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import { selectGeoTopOffers } from "@/lib/geoTopOffers";
 import { visitorPageCountry } from "@/lib/visitorCountry";
+import { useVisitorCountry } from "@/lib/visitorGeoCookie";
 
-export default function GeoTopOffers({ country }: { country: string }) {
+export default function GeoTopOffers() {
+  const country = useVisitorCountry();
+  if (!country) return null;
+  return <GeoTopOffersFor country={country} />;
+}
+
+function GeoTopOffersFor({ country }: { country: string }) {
   const pageCountry = visitorPageCountry(country).country;
   const linkCountry = pageCountry === "global" ? undefined : pageCountry;
   const offers = selectGeoTopOffers(country);

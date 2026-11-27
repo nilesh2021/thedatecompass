@@ -62,7 +62,10 @@ const faqs = [
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: META_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: { "de-DE": PAGE_URL, "de-AT": PAGE_URL },
+  },
   openGraph: {
     title: PAGE_TITLE,
     description: META_DESCRIPTION,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/Home/HomePage";
 import { topicSeo } from "@/lib/pageSeo";
+import { hubLanguageAlternates } from "@/lib/countryHubs";
 
 const seo = topicSeo(
   "Dating Sites by Country | TheDateCompass",
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://www.thedatecompass.com",
+    languages: hubLanguageAlternates(),
   },
   openGraph: {
     title: seo.title,
@@ -69,5 +71,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomePage country="global" />;
+  return <HomePage />;
 }

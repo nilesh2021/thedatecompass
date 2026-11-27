@@ -7,7 +7,7 @@ const SLUG = "fetishpartner";
 const data = getOfferPageData(SLUG);
 
 export const metadata: Metadata = {
-  title: "FetishPartner | TheDateCompass",
+  title: "FetishPartner",
   description: "Placeholder page for FetishPartner.",
   alternates: {
     canonical: "https://www.thedatecompass.com/offers/fetishpartner",

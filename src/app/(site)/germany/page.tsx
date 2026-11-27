@@ -7,6 +7,8 @@ import {
   getGermanyReviewHref,
 } from "@/data/germanyOffers";
 import { getHubSeo } from "@/lib/pageSeo";
+import { hubAlternates } from "@/lib/countryHubs";
+import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 import { germanyPageVisuals } from "@/data/germanyPageVisuals";
 
 const SITE_URL = "https://www.thedatecompass.com";
@@ -19,10 +21,7 @@ const META_DESCRIPTION = hub.description;
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: META_DESCRIPTION,
-  alternates: {
-    canonical: PAGE_URL,
-    // TODO: Add hreflang (alternates.languages.de or de-DE) only if a German-language version of this page ships.
-  },
+  alternates: hubAlternates("germany"),
   openGraph: {
     title: PAGE_TITLE,
     description: META_DESCRIPTION,
@@ -139,6 +138,7 @@ export default function germanyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <GermanyLandingPage />
+      <CountryHubLinks hub="germany" countryName="Germany" />
     </>
   );
 }

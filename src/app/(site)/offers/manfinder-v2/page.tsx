@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ManFinderLandingV2 from "@/components/landing/ManFinderLandingV2";
 
 export const metadata: Metadata = {
-  title: "ManFinder | Gay Dating for Men | TheDateCompass",
+  title: "ManFinder | Gay Dating for Men",
   description:
     "Meet men looking for men. Discover ManFinder, a gay dating platform for men seeking connections, conversations, and casual dating.",
   keywords: [

@@ -7,7 +7,7 @@ const SLUG = "transdate";
 const data = getOfferPageData(SLUG);
 
 export const metadata: Metadata = {
-  title: "TransDate | TheDateCompass",
+  title: "TransDate",
   description: "Placeholder page for TransDate.",
   alternates: {
     canonical: "https://www.thedatecompass.com/offers/transdate",

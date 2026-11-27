@@ -125,7 +125,7 @@ export default function UKLandingPage() {
                   UK offers
                 </p>
                 <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl">
-                  Five platforms to compare
+                  Platforms to compare
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl font-serif-accent text-lg italic leading-relaxed text-cream/70 sm:text-xl">
                   A UK-focused shortlist spanning mature dating, adult dating, and
@@ -280,7 +280,7 @@ export default function UKLandingPage() {
                 </p>
                 <p>
                   Treat this UK page as a comparison aid, not a substitute for your
-                  own checks. The five offers above are a curated shortlist for this
+                  own checks. The offers above are a curated shortlist for this
                   layout and are not ordered as winners. This guide does not claim
                   which option is most popular, cheapest, or right for every visitor.
                   Shortlist by category here, use related links for theme context,

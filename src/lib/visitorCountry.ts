@@ -1,5 +1,8 @@
 const ISO_COUNTRY = /^[a-z]{2}$/;
 
+/** Set by middleware from the edge geo header; read client-side only. */
+export const VISITOR_GEO_COOKIE = "tdc_geo";
+
 /**
  * Visitor ISO code → the country= token country pages use,
  * and the suffix on a country-specific /go/ slug (fuckfinder-dk).

@@ -15,11 +15,19 @@ import { fetishPartnerCountryPages } from "@/data/fetishPartnerCountryPages";
 import { fuckFinderCountryPages } from "@/data/fuckFinderCountryPages";
 import { manfinderCountryPages } from "@/data/manfinderCountryPages";
 import { usaOffers } from "@/data/usaOffers";
+import { hubOgLocale, isHubSlug } from "@/lib/countryHubs";
 
 export const SITE_NAME = "TheDateCompass";
 export const SITE_URL = "https://www.thedatecompass.com";
 
-export type OgLocale = "en_US" | "en_GB" | "en_AU" | "en_CA" | "de_DE";
+export type OgLocale =
+  | "en_US"
+  | "en_GB"
+  | "en_AU"
+  | "en_CA"
+  | "de_DE"
+  | "fr_FR"
+  | "da_DK";
 
 const DESC_MIN = 120;
 const DESC_MAX = 155;
@@ -335,11 +343,8 @@ export function getHubSeo(slug: string): BrandSeo | null {
   return {
     title,
     headline: country.title,
-    description: fitDescription([
-      country.description,
-      `Browse the ${country.name} listing and see how offers are categorized.`,
-    ]),
-    locale: ogLocaleForCountry(slug),
+    description: fitDescription([country.description]),
+    locale: isHubSlug(slug) ? hubOgLocale(slug) : ogLocaleForCountry(slug),
   };
 }
 

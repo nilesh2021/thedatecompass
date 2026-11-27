@@ -7,6 +7,8 @@ import {
   getDenmarkReviewHref,
 } from "@/data/countries/denmark";
 import { getHubSeo } from "@/lib/pageSeo";
+import { hubAlternates } from "@/lib/countryHubs";
+import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/denmark`;
@@ -30,10 +32,7 @@ export const metadata: Metadata = {
     "Denmark dating sites",
     "online dating Denmark",
   ],
-  alternates: {
-    canonical: PAGE_URL,
-    // TODO: Add hreflang only if a Danish-language version of this page ships.
-  },
+  alternates: hubAlternates("denmark"),
   openGraph: {
     title: PAGE_TITLE,
     description: META_DESCRIPTION,
@@ -94,6 +93,7 @@ export default function DenmarkPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
       <DenmarkLandingPage />
+      <CountryHubLinks hub="denmark" countryName="Denmark" />
 
       <script
         type="application/ld+json"

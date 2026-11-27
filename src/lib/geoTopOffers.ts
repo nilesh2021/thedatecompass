@@ -142,18 +142,14 @@ function resolveInventory(code: string): {
 }
 
 /**
- * First offers in the matching inventory. Unmapped countries, `global`,
- * and an empty match use the homepage list without a hardcoded country=.
+ * First offers in the visitor's own country inventory. Unmapped countries
+ * and `global` get nothing, so another country's lineup is never labelled as local.
  */
 export function selectGeoTopOffers(country: string): GeoTopOffer[] {
   const code = country.trim().toLowerCase();
   const { inventory, page, mapped } = resolveInventory(code);
-  const matched = takeOffers(inventory, page, GEO_TOP_PLACEMENT, GEO_TOP_COUNT);
-  if (matched.length > 0) return asGeoTop(matched);
-  if (mapped) {
-    return asGeoTop(takeOffers(usaOffers, page, GEO_TOP_PLACEMENT, GEO_TOP_COUNT));
-  }
-  return asGeoTop(matched);
+  if (!mapped) return [];
+  return asGeoTop(takeOffers(inventory, page, GEO_TOP_PLACEMENT, GEO_TOP_COUNT));
 }
 
 /** Homepage discovery cards for the visitor country. Unmapped visitors get global links. */

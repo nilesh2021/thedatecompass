@@ -74,7 +74,7 @@ export default function FranceLandingPage() {
       image={franceOffers[0]?.image ?? "/images/ai-model.webp"}
       imageAlt="France dating offers preview"
       offerEyebrow="France offers"
-      offerTitle="Four platforms to compare"
+      offerTitle="Platforms to compare"
       offerDescription="A France-focused shortlist spanning mature dating, gay dating, adult dating, and niche adult social. Open any card to visit the third-party site."
       offers={franceOffers.map((offer) => (
         <FranceOfferCard key={offer.slug} offer={offer} />
@@ -222,7 +222,7 @@ export default function FranceLandingPage() {
           </p>
           <p>
             Finally, treat this France page as a comparison aid rather than a substitute for your
-            own judgment. The four offers below the hero are a curated shortlist from our catalog
+            own judgment. The offers below the hero are a curated shortlist from our catalog
             for this layout. They are not ranked as winners, and this guide does not assert which
             option is most popular, cheapest, or officially endorsed for every visitor. Use the
             cards to shortlist, use the category links to explore related themes, and use the

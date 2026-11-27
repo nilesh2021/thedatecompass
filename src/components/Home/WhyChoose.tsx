@@ -6,8 +6,6 @@ import {
   RefreshCcw,
   CheckCircle2,
 } from "lucide-react";
-import { countries } from "@/data/countries";
-import { usaOffers } from "@/data/usaOffers";
 import { adultImages } from "@/data/adultOfferImages";
 
 const features = [
@@ -95,8 +93,8 @@ export default function WhyChoose() {
 
         <div className="mt-16 grid gap-6 border-t border-[#d4af87]/15 pt-10 sm:grid-cols-3">
           {[
-            [`${countries.length}`, "Countries listed"],
-            [`${usaOffers.length}+`, "Platforms compared"],
+            ["Local", "Country guides"],
+            ["Side by side", "Platforms compared"],
             ["18+", "Adults only"],
           ].map(([number, label]) => (
             <div key={label} className="text-center">

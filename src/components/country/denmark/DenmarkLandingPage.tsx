@@ -60,7 +60,7 @@ export default function DenmarkLandingPage() {
       offerBanner={
         <div className="mx-auto mt-8 grid max-w-xl grid-cols-3 gap-3">
           {[
-            { label: "Platforms compared", value: `${denmarkOffers.length}` },
+            { label: "Categories", value: "Casual to niche" },
             { label: "Guide updated", value: DENMARK_PAGE_LAST_UPDATED.label },
             { label: "Audience", value: "Adults 18+" },
           ].map((stat) => (

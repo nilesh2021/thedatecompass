@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
-import { useCountriesOpen } from "@/components/Home/CountriesOpen";
 import { selectFeaturedOffers } from "@/lib/geoTopOffers";
 import { trackAffiliateClick } from "@/lib/analytics";
 
@@ -74,11 +73,10 @@ function matchesTab(offer: { name: string; category: string }, tab: OfferTab): b
   return false;
 }
 
-export default function FeaturedOffers({ country }: { country: string }) {
-  const { toggle } = useCountriesOpen();
+export default function FeaturedOffers() {
   const [activeTab, setActiveTab] = useState<OfferTab>("All");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const discoveryOffers = useMemo(() => selectFeaturedOffers(country), [country]);
+  const discoveryOffers = useMemo(() => selectFeaturedOffers("global"), []);
 
   const visibleOffers = useMemo(
     () =>
@@ -133,7 +131,7 @@ export default function FeaturedOffers({ country }: { country: string }) {
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl font-serif-accent text-lg italic leading-relaxed text-cream/70 sm:mt-6 sm:text-xl">
-            Hand-picked adult dating offers for where you are. Chemistry first.
+            Hand-picked adult dating offers. Chemistry first.
           </p>
         </div>
 
@@ -260,14 +258,13 @@ export default function FeaturedOffers({ country }: { country: string }) {
         )}
 
         <div className="mt-16 text-center">
-          <button
-            type="button"
-            onClick={toggle}
+          <a
+            href="#countries"
             className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#ff2d87]/50 bg-transparent px-6 py-3.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#ff2d87] sm:w-auto"
           >
             Browse offers by country
             <ArrowRight size={18} />
-          </button>
+          </a>
         </div>
       </div>
     </section>

@@ -139,7 +139,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
           <div>
             <CountrySectionHeading
               variant="usa"
-              eyebrow="USA dating options · 2026"
+              eyebrow="USA dating options"
               title={
                 <>
                   Find your kind of{" "}
@@ -200,11 +200,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
           </div>
 
           <p className="mt-4 text-xs tracking-wide text-white/50 sm:text-sm">
-            Showing{" "}
-            <span className="font-semibold text-brand-rose-soft">
-              {displayedOffers.length}
-            </span>{" "}
-            {displayedOffers.length === 1 ? "offer" : "offers"} in{" "}
+            Showing offers in{" "}
             <span className="font-semibold text-white/80">{activeTab}</span>
           </p>
         </div>

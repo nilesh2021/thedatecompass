@@ -8,7 +8,7 @@ export const countries: Country[] = [
     flag: "🇺🇸",
     title: "Adult Dating Sites in the USA",
     description:
-      "Compare adult dating platforms available in the United States.",
+      "Compare casual, gay, mature and trans-inclusive dating sites listed for adults in the United States, then visit the provider that fits your goal.",
     heroTitle: "Find Adult Dating Platforms Available in the USA",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in the United States.",
@@ -21,7 +21,7 @@ export const countries: Country[] = [
     flag: "🇬🇧",
     title: "Adult Dating Sites in the UK",
     description:
-      "Compare adult dating platforms available in the United Kingdom.",
+      "Adult dating sites listed for the United Kingdom: casual, gay and niche platforms compared by focus and signup, with local guides for UK visitors.",
     heroTitle: "Find Adult Dating Platforms Available in the UK",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in the United Kingdom.",
@@ -33,7 +33,8 @@ export const countries: Country[] = [
     code: "CA",
     flag: "🇨🇦",
     title: "Adult Dating Sites in Canada",
-    description: "Compare adult dating platforms available in Canada.",
+    description:
+      "Compare adult dating platforms listed for Canada, from casual and gay dating to fetish communities, with Canadian guides and safety notes.",
     heroTitle: "Find Adult Dating Platforms Available in Canada",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in Canada.",
@@ -45,7 +46,8 @@ export const countries: Country[] = [
     code: "AU",
     flag: "🇦🇺",
     title: "Adult Dating Sites in Australia",
-    description: "Compare adult dating platforms available in Australia.",
+    description:
+      "Adult dating sites listed for Australia, compared by category and focus. Read local guides for casual, gay and niche platforms before you join.",
     heroTitle: "Find Adult Dating Platforms Available in Australia",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in Australia.",
@@ -57,7 +59,8 @@ export const countries: Country[] = [
     code: "DE",
     flag: "🇩🇪",
     title: "Adult Dating Sites in Germany",
-    description: "Compare adult dating platforms available in Germany.",
+    description:
+      "Adult dating sites listed for Germany and Austria, with German-language guides for FuckFinder, Manfinder, FetishPartner and a sponsored pick.",
     heroTitle: "Find Adult Dating Platforms Available in Germany",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in Germany.",
@@ -69,7 +72,8 @@ export const countries: Country[] = [
     code: "FR",
     flag: "🇫🇷",
     title: "Adult Dating Sites in France",
-    description: "Compare adult dating platforms available in France.",
+    description:
+      "Compare adult dating platforms listed for France: mature, gay, adult and fetish options, plus a French-language FetishPartner guide.",
     heroTitle: "Find Adult Dating Platforms Available in France",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in France.",
@@ -82,7 +86,7 @@ export const countries: Country[] = [
     flag: "🇩🇰",
     title: "Adult Dating Sites in Denmark",
     description:
-      "Compare adult dating platforms available in Denmark.",
+      "Adult dating sites listed for Denmark, with Danish-language guides for FuckFinder and Manfinder and a RealSexClub Denmark overview.",
     heroTitle: "Find Adult Dating Platforms Available in Denmark",
     heroDescription:
       "Browse trusted third-party dating platforms available for adults in Denmark.",

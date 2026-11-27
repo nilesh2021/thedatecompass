@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Home/Footer";
 import Header from "@/components/Home/Header";
@@ -9,6 +9,8 @@ import USAComparisonTable from "@/components/country/usa/USAComparisonTable";
 import USAOffers from "@/components/country/usa/USAOffers";
 import { USA_PAGE_LAST_UPDATED, usaOffers } from "@/data/usaOffers";
 import { getHubSeo } from "@/lib/pageSeo";
+import { hubAlternates } from "@/lib/countryHubs";
+import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
 import { CheckCircle2, ShieldCheck, Sparkles, Users } from "lucide-react";
 
@@ -32,9 +34,7 @@ export const metadata: Metadata = {
     "mature dating USA",
     "dating site comparison USA",
   ],
-  alternates: {
-    canonical: PAGE_URL,
-  },
+  alternates: hubAlternates("usa"),
   openGraph: {
     title: PAGE_TITLE,
     description: META_DESCRIPTION,
@@ -262,15 +262,13 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const offerCount = usaOffers.length;
-
 const heroStats = [
   {
     label: "Platforms Listed",
-    value: `${offerCount} Active`,
+    value: "Casual to mature",
     icon: Sparkles,
   },
-  { label: "Cost to Compare", value: "100% Free", icon: CheckCircle2 },
+  { label: "Cost to Compare", value: "Free", icon: CheckCircle2 },
   { label: "Audience", value: "Adults 18+", icon: ShieldCheck },
   {
     label: "Page Updated",
@@ -323,7 +321,7 @@ export default function UsaPage() {
             {/* Trust Pill */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-brand-rose/30 bg-brand-rose/10 px-5 py-2 text-xs font-bold uppercase tracking-wider text-brand-rose-soft backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-brand-rose" />
-              Adults-Only Dating Discovery · 2026 USA Guide
+              Adults-Only Dating Discovery · USA Guide
             </div>
 
             {/* Headline */}
@@ -344,7 +342,7 @@ export default function UsaPage() {
 
             {/* Description */}
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-              Compare {offerCount} adult dating sites in the USA by category and
+              Compare adult dating sites in the USA by category and
               focus—casual connections, gay dating, mature singles, adult
               encounters, and trans-inclusive listings. Use this guide to
               shortlist options before you visit any third-party provider.
@@ -529,7 +527,7 @@ export default function UsaPage() {
         >
           <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 shadow-2xl backdrop-blur-md sm:p-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-rose">
-              USA Dating Guide · 2026
+              USA Dating Guide
             </p>
             <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
               How to choose the right adult dating site in the USA
@@ -643,49 +641,7 @@ export default function UsaPage() {
           </div>
         </section>
 
-        {/* -------- OTHER COUNTRIES -------- */}
-        <section
-          aria-labelledby="usa-other-countries"
-          className="border-t border-white/10 bg-ink px-6 py-14 sm:px-8 lg:px-12"
-        >
-          <div className="mx-auto max-w-7xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-mint/80">
-              International Lineup
-            </p>
-            <h2
-              id="usa-other-countries"
-              className="mt-3 font-serif text-2xl font-bold text-white sm:text-3xl"
-            >
-              Explore dating options in other countries
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/50">
-              Compare curated shortlists and regional platforms on our active
-              country guides.
-            </p>
-
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {(
-                [
-                  { href: "/germany", label: "🇩🇪 Germany" },
-                  { href: "/france", label: "🇫🇷 France" },
-                  { href: "/canada", label: "🇨🇦 Canada" },
-                  { href: "/australia", label: "🇦🇺 Australia" },
-                  { href: "/uk", label: "🇬🇧 United Kingdom" },
-                  { href: "/denmark", label: "🇩🇰 Denmark" },
-                ] as const
-              ).map((country) => (
-                <li key={country.href}>
-                  <Link
-                    href={country.href}
-                    className="inline-flex rounded-full border border-[#ff2d87]/35 bg-[#141a3d] px-4 py-2.5 text-sm font-bold tracking-wide text-cream transition hover:bg-[#ff2d87] hover:text-white"
-                  >
-                    {country.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <CountryHubLinks hub="usa" countryName="United States" />
 
       </main>
       </div>
