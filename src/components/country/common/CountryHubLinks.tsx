@@ -3,6 +3,7 @@ import {
   HUB_COUNTRY_LINKS,
   getHubGuideLinks,
   getHubReviewLinks,
+  localHubForEnglishHub,
   type HubLink,
   type HubSlug,
 } from "@/lib/countryHubs";
@@ -35,6 +36,7 @@ export default function CountryHubLinks({
   hub: HubSlug;
   countryName: string;
 }) {
+  const localHub = localHubForEnglishHub(hub);
   const guides = getHubGuideLinks(hub);
   const reviews = getHubReviewLinks(hub);
   const otherHubs = HUB_COUNTRY_LINKS.filter((link) => link.slug !== hub);
@@ -52,6 +54,18 @@ export default function CountryHubLinks({
         <h2 id={headingId} className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
           {countryName} dating guides and reviews
         </h2>
+        {localHub ? (
+          <p className="mt-4 text-sm text-cream/75">
+            Also in the local language:{" "}
+            <Link
+              href={`/${localHub.slug}`}
+              hrefLang={localHub.hreflang}
+              className="font-bold text-[#ff2d87] underline-offset-4 hover:underline"
+            >
+              {localHub.label}
+            </Link>
+          </p>
+        ) : null}
         <LinkGroup title={`Guides for ${countryName}`} links={guides} />
         <LinkGroup title="Reviews" links={reviews} />
         <LinkGroup title="Other countries" links={otherHubs} />

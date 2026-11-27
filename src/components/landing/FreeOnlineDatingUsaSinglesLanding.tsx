@@ -101,7 +101,7 @@ export default function FreeOnlineDatingUsaSinglesLanding() {
             Top free online dating picks for US singles
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-white/60">
-            Three partner platforms from our USA listings. Free-to-join labels
+            Partner platforms from our USA listings. Free-to-join labels
             are used only where offer data confirms them.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">

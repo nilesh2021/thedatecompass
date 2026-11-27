@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight, Globe2, CheckCircle2, Clock3 } from "lucide-react";
 import { availableCountries, countries } from "@/data/countries";
 import { adultImages } from "@/data/adultOfferImages";
+import { LOCAL_HUBS, type LocalHubInfo } from "@/lib/countryHubs";
 
 const countryImages: Record<string, string> = {
   usa: adultImages.portraitD,
@@ -23,6 +24,10 @@ function getFlagEmoji(countryCode: string) {
 }
 
 const comingSoonCountries = countries.filter((c) => !c.isAvailable);
+
+const localHubByCountry: Record<string, LocalHubInfo> = Object.fromEntries(
+  Object.values(LOCAL_HUBS).map((hub) => [hub.englishHub, hub]),
+);
 
 export default function Countries() {
   return (
@@ -83,6 +88,15 @@ export default function Countries() {
                 </div>
 
                 <h3 className="mt-5 text-2xl font-extrabold">{country.name}</h3>
+                {localHubByCountry[country.slug] ? (
+                  <Link
+                    href={`/${localHubByCountry[country.slug].slug}`}
+                    hrefLang={localHubByCountry[country.slug].hreflang}
+                    className="mt-1 text-sm font-bold text-[#ff2d87] underline-offset-4 hover:underline"
+                  >
+                    {localHubByCountry[country.slug].label}
+                  </Link>
+                ) : null}
 
                 <p className="mt-3 flex-1 text-sm leading-6 text-cream/65">
                   Compare dating offers across casual, gay dating, mature, and AI categories.

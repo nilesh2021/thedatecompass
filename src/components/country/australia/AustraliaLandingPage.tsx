@@ -54,7 +54,7 @@ export default function AustraliaLandingPage() {
       image={australiaOffers[0]?.image ?? "/images/ai-model.webp"}
       imageAlt="Australia dating offers preview"
       offerEyebrow="Australia offers"
-      offerTitle="Ten platforms to compare"
+      offerTitle="Platforms to compare"
       offerDescription="An Australia-focused shortlist spanning casual dating, gay dating, adult and mature dating, trans dating, and niche adult social. Open any card to visit the third-party site."
       offers={australiaOffers.map((offer) => (
         <AustraliaOfferCard key={offer.slug} offer={offer} />
@@ -176,7 +176,7 @@ export default function AustraliaLandingPage() {
             service’s safety record.
           </p>
           <p>
-            Use this Australia page as a shortlist tool, not as a final verdict. The ten offers
+            Use this Australia page as a shortlist tool, not as a final verdict. The offers
             above are curated for this layout and are not presented as winners. This guide does not
             say which platform is most popular, cheapest, or suitable for every visitor. Compare
             categories here, follow related links when you want more context, and verify live

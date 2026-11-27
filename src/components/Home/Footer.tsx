@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandLogo from "@/components/Home/BrandLogo";
 import { availableCountries } from "@/data/countries";
+import { LOCAL_HUBS } from "@/lib/countryHubs";
 
 const legalLinks = [
   { href: "/privacy-policy", label: "Privacy" },
@@ -37,6 +38,16 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
                 className="text-white/55 transition hover:text-[#E83E9B]"
               >
                 {country.flag} {country.name}
+              </Link>
+            ))}
+            {Object.values(LOCAL_HUBS).map((hub) => (
+              <Link
+                key={hub.slug}
+                href={`/${hub.slug}`}
+                hrefLang={hub.hreflang}
+                className="text-white/55 transition hover:text-[#E83E9B]"
+              >
+                {hub.label}
               </Link>
             ))}
             {availableCountries.length > 0 && (

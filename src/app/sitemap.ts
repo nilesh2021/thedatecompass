@@ -70,6 +70,9 @@ const PUBLIC_ROUTES: string[] = [
   "/free-usa-dating-sites",
   "/gay-dating",
   "/germany",
+  "/de",
+  "/fr",
+  "/dk",
   "/de/fremdgehen69",
   "/de/fetishpartner",
   "/offers/beijosquentes",
@@ -123,6 +126,9 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/australia": { priority: 0.85, changeFrequency: "weekly" },
   "/uk": { priority: 0.85, changeFrequency: "weekly" },
   "/denmark": { priority: 0.85, changeFrequency: "weekly" },
+  "/de": { priority: 0.85, changeFrequency: "weekly" },
+  "/fr": { priority: 0.85, changeFrequency: "weekly" },
+  "/dk": { priority: 0.85, changeFrequency: "weekly" },
   ...Object.fromEntries(
     fetishPartnerCountryPages.map((page) => [
       page.path,

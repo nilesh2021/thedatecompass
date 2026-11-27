@@ -152,9 +152,30 @@ export function selectGeoTopOffers(country: string): GeoTopOffer[] {
   return asGeoTop(takeOffers(inventory, page, GEO_TOP_PLACEMENT, GEO_TOP_COUNT));
 }
 
+/**
+ * Homepage lineup shown to every visitor. Offers that accept members across many
+ * countries, sent without country= so /go/ uses the visitor's edge geo.
+ */
+const GLOBAL_LINEUP_SLUGS = [
+  "fuckfinder",
+  "realsexclub",
+  "manfinder",
+  "grannyhunter",
+  "transdate",
+  "fetishpartner",
+] as const;
+
+const GLOBAL_LINEUP: InventoryOffer[] = GLOBAL_LINEUP_SLUGS.flatMap((slug) => {
+  const offer = germanyOffers.find((item) => item.slug === slug);
+  return offer ? [{ ...offer, featured: slug === "fuckfinder", country: undefined }] : [];
+});
+
 /** Homepage discovery cards for the visitor country. Unmapped visitors get global links. */
 export function selectFeaturedOffers(country: string): FeaturedOfferCard[] {
   const code = country.trim().toLowerCase();
+  if (code === "global") {
+    return takeOffers(GLOBAL_LINEUP, visitorPageCountry("global"), "card", FEATURED_COUNT);
+  }
   const { inventory, page, mapped } = resolveInventory(code);
   const unique = inventory.filter(
     (offer, index, list) =>

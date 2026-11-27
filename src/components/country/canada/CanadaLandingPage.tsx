@@ -58,7 +58,7 @@ export default function CanadaLandingPage() {
       image={preview}
       imageAlt="Canada dating offers preview"
       offerEyebrow="Canada offers"
-      offerTitle="Nine platforms to compare"
+      offerTitle="Platforms to compare"
       offerDescription="A Canada-focused shortlist spanning casual dating, gay dating, adult and mature dating, trans dating, and niche adult social. Open any card to visit the third-party site."
       offers={canadaOffers.map((offer) => (
         <CanadaOfferCard key={offer.slug} offer={offer} />
@@ -178,7 +178,7 @@ export default function CanadaLandingPage() {
             statement about how safe any specific platform is.
           </p>
           <p>
-            Treat this Canada page as a comparison worksheet, not a verdict. The nine offers in the
+            Treat this Canada page as a comparison worksheet, not a verdict. The offers in the
             list above are a curated shortlist for this layout. They are not ordered as winners,
             and this guide does not claim which service is most popular, cheapest, or right for
             every visitor. Shortlist here, explore related categories when helpful, and verify the

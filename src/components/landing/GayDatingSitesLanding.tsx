@@ -342,7 +342,7 @@ export default function GayDatingSitesLanding() {
                   Gay dating sites compared
                 </h2>
                 <p className="mt-4 text-sm leading-6 text-fog sm:text-base">
-                  Two curated gay dating offers with different country coverage.
+                  Curated gay dating offers with different country coverage.
                   Review highlights below, then continue to the destination site
                   for current signup details.
                 </p>

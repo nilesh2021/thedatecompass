@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   description: META_DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
-    languages: { "de-DE": PAGE_URL, "de-AT": PAGE_URL },
+    languages: { "de-DE": PAGE_URL, "de-AT": PAGE_URL, "x-default": PAGE_URL },
   },
   openGraph: {
     title: PAGE_TITLE,

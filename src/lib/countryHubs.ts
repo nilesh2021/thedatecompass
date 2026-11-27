@@ -21,10 +21,7 @@ export type HubSlug =
   | "france"
   | "denmark";
 
-/**
- * Hub pages are English. DE/FR/DK hubs are tagged en-<region> until
- * German, French and Danish hubs exist; a de/fr/da tag on English copy misleads search engines.
- */
+/** English hubs. DE/FR/DK English hubs are en-<region>; their local-language twins are below. */
 const HUB_HREFLANG: Record<HubSlug, string> = {
   usa: "en-US",
   uk: "en-GB",
@@ -53,7 +50,31 @@ export function hubOgLocale(slug: HubSlug): OgLocale {
   return HUB_OG_LOCALE[slug];
 }
 
-/** Reciprocal hreflang set shared by every country hub, plus x-default on the homepage. */
+export type LocalHubSlug = "de" | "fr" | "dk";
+
+export type LocalHubInfo = {
+  slug: LocalHubSlug;
+  hreflang: string;
+  ogLocale: OgLocale;
+  englishHub: HubSlug;
+  /** Native country label used in navigation. */
+  label: string;
+};
+
+export const LOCAL_HUBS: Record<LocalHubSlug, LocalHubInfo> = {
+  de: { slug: "de", hreflang: "de-DE", ogLocale: "de_DE", englishHub: "germany", label: "Deutschland" },
+  fr: { slug: "fr", hreflang: "fr-FR", ogLocale: "fr_FR", englishHub: "france", label: "France (français)" },
+  dk: { slug: "dk", hreflang: "da-DK", ogLocale: "da_DK", englishHub: "denmark", label: "Danmark" },
+};
+
+export function localHubForEnglishHub(slug: HubSlug): LocalHubInfo | undefined {
+  return Object.values(LOCAL_HUBS).find((hub) => hub.englishHub === slug);
+}
+
+/**
+ * Reciprocal hreflang set shared by every English and local-language hub
+ * and the homepage (x-default). Each page lists all of them, itself included.
+ */
 export function hubLanguageAlternates(): Record<string, string> {
   return {
     ...Object.fromEntries(
@@ -62,11 +83,14 @@ export function hubLanguageAlternates(): Record<string, string> {
         `${SITE_URL}/${slug}`,
       ]),
     ),
+    ...Object.fromEntries(
+      Object.values(LOCAL_HUBS).map((hub) => [hub.hreflang, `${SITE_URL}/${hub.slug}`]),
+    ),
     "x-default": SITE_URL,
   };
 }
 
-export function hubAlternates(slug: HubSlug) {
+export function hubAlternates(slug: HubSlug | LocalHubSlug) {
   return {
     canonical: `${SITE_URL}/${slug}`,
     languages: hubLanguageAlternates(),
