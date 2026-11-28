@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import CanadaLandingPage from "@/components/country/canada/CanadaLandingPage";
 import {
   CANADA_PAGE_LAST_UPDATED,
-  canadaFaqs,
-  canadaOffers,
+  canadaHubFaqs,
+  canadaHubOffers,
   getCanadaReviewHref,
 } from "@/data/countries/canada";
 import { getHubSeo } from "@/lib/pageSeo";
@@ -70,7 +70,7 @@ const collectionJsonLd = {
   audience: { "@type": "PeopleAudience", suggestedMinAge: 18 },
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: canadaOffers.map((offer, index) => ({
+    itemListElement: canadaHubOffers.map((offer, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: offer.name,
@@ -91,7 +91,7 @@ const breadcrumbJsonLd = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: canadaFaqs.map((faq) => ({
+  mainEntity: canadaHubFaqs.map((faq) => ({
     "@type": "Question",
     name: faq.question,
     acceptedAnswer: { "@type": "Answer", text: faq.answer },

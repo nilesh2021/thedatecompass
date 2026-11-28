@@ -22,6 +22,9 @@ export default function CanadaOfferCard({ offer }: { offer: CanadaOffer }) {
       country="canada"
       detailHref={detailHref}
       detailLabel={detailLabel}
+      design="v2"
+      featured={offer.featured}
+      featuredLabel="Top pick"
     />
   );
 }

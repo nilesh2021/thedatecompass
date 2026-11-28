@@ -64,7 +64,13 @@ export default function CountryNightPage({
   countriesTitleId,
   countries,
   extra,
+  closing,
+  design,
 }: {
+  /** Opt-in redesigned layout. Omit to keep the original page. */
+  design?: "v2";
+  /** Closing CTA block rendered after the guide. */
+  closing?: ReactNode;
   eyebrow: string;
   title: ReactNode;
   subtitle?: ReactNode;
@@ -110,12 +116,49 @@ export default function CountryNightPage({
   countries: LinkItem[];
   extra?: ReactNode;
 }) {
+  const v2 = design === "v2";
+  const heroCta = (
+    <div
+      className={
+        v2
+          ? "mt-7 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center"
+          : "mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+      }
+    >
+      {ctaHref.startsWith("/go/") ? (
+        <CountryHeroCta
+          href={ctaHref}
+          label={ctaLabel}
+          placement={ctaPlacement}
+          country={ctaCountry}
+          trackName={ctaTrackName}
+          target={ctaTarget}
+        />
+      ) : (
+        <a
+          href={ctaHref}
+          className={
+            v2
+              ? `${heroCtaClass} min-h-[52px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]`
+              : heroCtaClass
+          }
+        >
+          {ctaLabel}
+          <ArrowRight size={18} className="transition group-hover:translate-x-1" aria-hidden />
+        </a>
+      )}
+      {ctaSecondary}
+    </div>
+  );
+
   return (
     <>
       <Header tone="home" />
       <div className="relative bg-[#0c1230]">
         <NoiseOverlay />
-        <main className="relative min-h-screen overflow-hidden font-display text-cream">
+        <main
+          className={`relative min-h-screen font-display text-cream ${v2 ? "overflow-x-clip" : "overflow-hidden"}`}
+        >
           <section className="relative overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0"
@@ -125,52 +168,60 @@ export default function CountryNightPage({
                   "radial-gradient(ellipse 55% 50% at 78% 42%, rgba(255,45,135,0.28), transparent 62%), radial-gradient(ellipse 40% 35% at 12% 80%, rgba(40,70,160,0.2), transparent 55%)",
               }}
             />
-            <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20">
-              <div>
-                <p className="mb-6 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff2d87]">
-                  <span className="h-px w-10 bg-[#ff2d87]" aria-hidden />
-                  {eyebrow}
-                </p>
-                <h1 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.045em] md:text-6xl">
-                  {title}
-                </h1>
-                {subtitle ? (
-                  <p className="mt-5 max-w-xl font-serif-accent text-2xl italic leading-snug text-[#ff2d87] sm:text-3xl">
-                    {subtitle}
+            <div
+              className={`relative mx-auto grid max-w-7xl items-center px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20 ${v2 ? "gap-8 py-8 sm:py-14" : "gap-12 py-16"}`}
+            >
+              {v2 ? (
+                <div>
+                  <p className="mb-4 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff5ca3]">
+                    <span className="h-px w-10 bg-[#ff2d87]" aria-hidden />
+                    {eyebrow}
                   </p>
-                ) : null}
-                {lastUpdated ? (
-                  <p className="mt-4 text-sm text-cream/55">{lastUpdated}</p>
-                ) : null}
-                <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-cream/68">
-                  {lede}
-                </p>
-                {note ? (
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-cream/55">{note}</p>
-                ) : null}
-                <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                  {ctaHref.startsWith("/go/") ? (
-                    <CountryHeroCta
-                      href={ctaHref}
-                      label={ctaLabel}
-                      placement={ctaPlacement}
-                      country={ctaCountry}
-                      trackName={ctaTrackName}
-                      target={ctaTarget}
-                    />
-                  ) : (
-                    <a href={ctaHref} className={heroCtaClass}>
-                      {ctaLabel}
-                      <ArrowRight
-                        size={18}
-                        className="transition group-hover:translate-x-1"
-                        aria-hidden
-                      />
-                    </a>
-                  )}
-                  {ctaSecondary}
+                  <h1 className="text-[2.5rem] font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-5xl md:text-6xl">
+                    {title}
+                  </h1>
+                  {subtitle ? (
+                    <p className="mt-3 max-w-xl font-serif-accent text-xl italic leading-snug text-[#ff5ca3] sm:text-3xl">
+                      {subtitle}
+                    </p>
+                  ) : null}
+                  {heroCta}
+                  <p className="mt-7 max-w-xl text-base font-medium leading-relaxed text-cream/80 sm:text-lg">
+                    {lede}
+                  </p>
+                  {note ? (
+                    <p className="mt-3 max-w-xl text-sm leading-7 text-cream/70">{note}</p>
+                  ) : null}
+                  {lastUpdated ? (
+                    <p className="mt-3 text-sm text-cream/70">{lastUpdated}</p>
+                  ) : null}
                 </div>
-              </div>
+              ) : (
+                <div>
+                  <p className="mb-6 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff2d87]">
+                    <span className="h-px w-10 bg-[#ff2d87]" aria-hidden />
+                    {eyebrow}
+                  </p>
+                  <h1 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.045em] md:text-6xl">
+                    {title}
+                  </h1>
+                  {subtitle ? (
+                    <p className="mt-5 max-w-xl font-serif-accent text-2xl italic leading-snug text-[#ff2d87] sm:text-3xl">
+                      {subtitle}
+                    </p>
+                  ) : null}
+                  {lastUpdated ? (
+                    <p className="mt-4 text-sm text-cream/55">{lastUpdated}</p>
+                  ) : null}
+                  <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-cream/68">
+                    {lede}
+                  </p>
+                  {note ? (
+                    <p className="mt-4 max-w-xl text-sm leading-7 text-cream/55">{note}</p>
+                  ) : null}
+                  {heroCta}
+                </div>
+              )}
               <div className="relative hidden lg:block">
                 <div className="group relative overflow-hidden rounded-3xl border border-[#ff2d87]/30">
                   <Image
@@ -178,7 +229,8 @@ export default function CountryNightPage({
                     alt={imageAlt}
                     width={1200}
                     height={800}
-                    priority
+                    priority={!v2}
+                    sizes={v2 ? "(min-width: 1024px) 600px, 1px" : undefined}
                     className="h-[520px] w-full object-cover object-top transition duration-700 group-hover:scale-[1.05]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c1230] via-transparent to-black/10" />
@@ -202,8 +254,8 @@ export default function CountryNightPage({
                 </p>
               </div>
               {offerBanner}
-              <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 xl:grid-cols-3">{offers}</div>
-              <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-cream/45">
+              <div className={`mt-8 grid sm:mt-10 sm:grid-cols-2 xl:grid-cols-3 ${v2 ? "gap-4 sm:gap-6" : "gap-5"}`}>{offers}</div>
+              <p className={`mx-auto mt-10 max-w-3xl text-center text-xs leading-6 ${v2 ? "text-cream/70" : "text-cream/45"}`}>
                 {disclaimer}
               </p>
               {afterOffers}
@@ -245,6 +297,8 @@ export default function CountryNightPage({
               {extra}
             </div>
           </section>
+
+          {closing}
 
           <section className="border-t border-[#ff2d87]/15 py-16 sm:py-20">
             <div className="mx-auto max-w-7xl space-y-16 px-6">

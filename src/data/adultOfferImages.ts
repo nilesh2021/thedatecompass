@@ -23,7 +23,7 @@ const OFFER_PHOTO_ID: Record<string, string> = {
   grannyhunter: "photo-1594744803329-e58b31de8bf5",
   realsexclub: "photo-1534528741775-53994a69daeb",
   dirtydating: "photo-1474558705414-bac4673288b2",
-  fuckfinder: "photo-1495474479360-baa99b729893",
+  fuckfinder: "photo-1568590320589-8a16645ec483",
   fetishpartner: "photo-1414235077428-338989a2e8c0",
   singleflirt: "photo-1524504388940-b1c1722653e1",
   sinparty: "photo-1531746020798-e6953c6e8e04",

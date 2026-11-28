@@ -2,10 +2,11 @@ import Link from "next/link";
 import CountryNightPage from "@/components/country/common/CountryNightPage";
 import CanadaOfferCard from "@/components/country/canada/CanadaOfferCard";
 import USAComparisonTable from "@/components/country/usa/USAComparisonTable";
+import CanadaOtherNiches from "@/components/country/canada/CanadaOtherNiches";
 import {
   CANADA_PAGE_LAST_UPDATED,
-  canadaFaqs,
-  canadaOffers,
+  canadaHubFaqs,
+  canadaHubOffers,
 } from "@/data/countries/canada";
 
 const canadaCategories = [
@@ -38,11 +39,13 @@ const disclaimer =
 
 export default function CanadaLandingPage() {
   const preview =
-    canadaOffers.find((offer) => offer.image.startsWith("http"))?.image ??
-    canadaOffers[0].image;
+    canadaHubOffers.find((offer) => offer.image.startsWith("http"))?.image ??
+    canadaHubOffers[0].image;
 
   return (
     <CountryNightPage
+      design="v2"
+      ctaHref="#top-offer"
       eyebrow="Canada · Adults 18+"
       title="Adult Dating Sites in Canada"
       subtitle="Dating offers for Canada visitors."
@@ -59,8 +62,8 @@ export default function CanadaLandingPage() {
       imageAlt="Canada dating offers preview"
       offerEyebrow="Canada offers"
       offerTitle="Platforms to compare"
-      offerDescription="A Canada-focused shortlist spanning casual dating, gay dating, adult and mature dating, trans dating, and niche adult social. Open any card to visit the third-party site."
-      offers={canadaOffers.map((offer) => (
+      offerDescription="Three Canada-focused listings for casual adult dating, direct connections, and general online flirting. Open a card or use the table below to visit the provider site."
+      offers={canadaHubOffers.map((offer) => (
         <CanadaOfferCard key={offer.slug} offer={offer} />
       ))}
       afterOffers={
@@ -68,7 +71,13 @@ export default function CanadaLandingPage() {
           <p className="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-5 text-cream/55">
             18+ only. TheDateCompass contains sponsored links. Selecting an offer redirects you to an independent third-party provider site.
           </p>
-          <USAComparisonTable variant="canada" canadaOffers={canadaOffers} />
+          <USAComparisonTable
+            variant="canada"
+            design="v2"
+            canadaOffers={canadaHubOffers}
+            featuredLabel="Top pick"
+          />
+          <CanadaOtherNiches />
         </>
       }
       methodology={
@@ -130,7 +139,7 @@ export default function CanadaLandingPage() {
       faqEyebrow="FAQ · Canada"
       faqTitle="Questions about dating offers for Canada visitors"
       faqSubtitle="Straightforward answers about using this Canada comparison page and the third-party listings on it."
-      faqs={canadaFaqs}
+      faqs={canadaHubFaqs}
       guideId="canada-dating-guide"
       guideEyebrow="Canada dating guide"
       guideTitle="How to compare adult dating and social platforms in Canada"

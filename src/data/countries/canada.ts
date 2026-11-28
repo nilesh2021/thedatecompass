@@ -12,9 +12,10 @@ import {
   MANFINDER_TRACKING_URL,
   MILFFINDER_TRACKING_URL,
   REAL_SEX_CLUB_TRACKING_URL,
+  SINGLEFLIRT_TRACKING_URL,
   TRANS_DATE_TRACKING_URL,
 } from "@/data/affiliateTracking";
-import { getOfferAdultImage } from "@/data/adultOfferImages";
+import { getOfferAdultImage, getOfferVisuals } from "@/data/adultOfferImages";
 import { getGoHref } from "@/lib/affiliateUrl";
 
 export type CanadaOffer = {
@@ -58,6 +59,7 @@ const URLS = {
   manfinder: MANFINDER_TRACKING_URL,
   milffinder: MILFFINDER_TRACKING_URL,
   fetishpartner: FETISHPARTNER_TRACKING_URL,
+  singleflirt: SINGLEFLIRT_TRACKING_URL,
 } as const;
 
 export const canadaGoDestinations: Record<string, string> = {
@@ -129,8 +131,6 @@ export const canadaOffers: CanadaOffer[] = [
   row("fetishpartner", "FetishPartner", "Adult social", "An adult-focused platform for exploring connections around specific interests.", "Connections around specific adult interests", "FetishPartner logo – adult dating site in Canada", "F"),
 ];
 
-canadaOffers[0].featured = true;
-
 const fetishPartnerCanada = canadaOffers.find((offer) => offer.slug === "fetishpartner");
 if (fetishPartnerCanada) {
   fetishPartnerCanada.guideHref = "/canada/fetishpartner";
@@ -148,6 +148,69 @@ if (manfinderCanada) {
   manfinderCanada.guideHref = "/canada/manfinder";
   manfinderCanada.guideLabel = "Learn more";
 }
+
+/** Shortlist shown on /canada only (cards, table, closing CTA). Full inventory stays in canadaOffers. */
+const canadaHubSlugs = ["fuckfinder", "realsexclub", "singleflirt"] as const;
+
+const singleflirtCanadaHub = row(
+  "singleflirt",
+  "Singleflirt",
+  "Online dating",
+  "An online dating option for meeting singles and starting flirty conversations in a relaxed setting.",
+  "General online dating and light flirting",
+  "Singleflirt logo – online dating site in Canada",
+  "S",
+);
+
+function buildCanadaHubOffers(): CanadaOffer[] {
+  const bySlug = new Map(canadaOffers.map((offer) => [offer.slug, offer]));
+  return canadaHubSlugs.map((slug) => {
+    const base =
+      slug === "singleflirt" ? singleflirtCanadaHub : bySlug.get(slug);
+    if (!base) throw new Error(`Missing Canada hub offer: ${slug}`);
+  return {
+    ...base,
+    image: getOfferVisuals(slug).portrait,
+    featured: slug === "fuckfinder" ? true : undefined,
+  };
+  });
+}
+
+export const canadaHubOffers: CanadaOffer[] = buildCanadaHubOffers();
+
+/** FAQ copy aligned with the /canada hub shortlist. */
+export const canadaHubFaqs = [
+  {
+    question: "Is adult dating legal in Canada?",
+    answer:
+      "Adults aged 18 or over may use dating platforms in Canada. Each provider sets its own terms, age checks, and eligibility rules. Confirm those details on the destination site before you register.",
+  },
+  {
+    question: "Are these sites safe and discreet?",
+    answer:
+      "Safety and privacy tools differ by provider. Review each site’s privacy policy, profile visibility settings, and reporting tools before you create an account. TheDateCompass does not operate these platforms or host member profiles.",
+  },
+  {
+    question: "Are there free options?",
+    answer:
+      "Signup rules, free features, and paid memberships are set by each provider and can change. TheDateCompass does not publish prices here. Check the destination site for current terms before you join.",
+  },
+  {
+    question: "Which site is best for casual dating?",
+    answer:
+      "FuckFinder and RealSexClub are listed on this page for casual and direct adult dating. Compare their descriptions, then visit the provider site to confirm whether it matches what you want.",
+  },
+  {
+    question: "How do I protect my privacy?",
+    answer:
+      "Use the privacy and blocking tools on the provider site, avoid sharing sensitive personal or financial details with new contacts, and read the provider’s privacy policy before you sign up.",
+  },
+  {
+    question: "How does TheDateCompass choose which sites to list?",
+    answer:
+      "We list third-party platforms with a Canada focus by category, publicly described features, and ease of comparison. We may earn a commission from some links. That does not mean every site is right for every visitor.",
+  },
+];
 
 export const canadaFaqs = [
   {
