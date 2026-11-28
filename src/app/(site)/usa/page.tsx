@@ -5,9 +5,8 @@ import Header from "@/components/Home/Header";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 import Image from "next/image";
 import CountryFaqSection from "@/components/country/common/CountryFaqSection";
-import USAComparisonTable from "@/components/country/usa/USAComparisonTable";
-import USAOffers from "@/components/country/usa/USAOffers";
-import { USA_PAGE_LAST_UPDATED, usaOffers } from "@/data/usaOffers";
+import UsaOffersSection from "@/components/country/usa/UsaOffersSection";
+import { featuredUsaOffers, USA_PAGE_LAST_UPDATED, usaOffers } from "@/data/usaOffers";
 import { getHubSeo } from "@/lib/pageSeo";
 import { hubAlternates } from "@/lib/countryHubs";
 import CountryHubLinks from "@/components/country/common/CountryHubLinks";
@@ -358,10 +357,10 @@ export default function UsaPage() {
             {/* Fast Action Buttons */}
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               <a
-                href="#offers"
+                href="#top-offer"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition hover:-translate-y-0.5 hover:brightness-110"
               >
-                <span>Explore USA options</span>
+                <span>View top picks</span>
                 <span className="text-base transition-transform duration-300 group-hover:translate-y-0.5">
                   ↓
                 </span>
@@ -402,9 +401,7 @@ export default function UsaPage() {
         </section>
 
         {/* -------- OFFERS SECTION (Unified Tabs + Modern Grid) -------- */}
-        <USAOffers offers={usaOffers} />
-
-        <USAComparisonTable offers={usaOffers} />
+        <UsaOffersSection allOffers={usaOffers} featuredOffers={featuredUsaOffers} />
 
         <CountryFaqSection
           variant="usa"

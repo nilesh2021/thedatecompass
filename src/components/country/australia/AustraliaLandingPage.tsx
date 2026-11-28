@@ -7,6 +7,7 @@ import {
   australiaFaqs,
   australiaOffers,
 } from "@/data/countries/australia";
+import { splitHubOffers } from "@/lib/splitHubOffers";
 
 const australiaCategories = [
   { href: "/gay-dating", label: "Gay dating" },
@@ -37,8 +38,12 @@ const disclaimer =
   "TheDateCompass is an independent comparison site. We may earn a commission when you visit a platform through our links. Listed services are third-party providers for adults 18+. Always confirm current terms and eligibility on the destination site.";
 
 export default function AustraliaLandingPage() {
+  const { featured, catalog } = splitHubOffers(australiaOffers);
+
   return (
     <CountryNightPage
+      design="v2"
+      ctaHref="#top-offer"
       eyebrow="Australia · Adults 18+"
       title="Adult Dating Sites in Australia"
       subtitle="Dating offers for Australia visitors."
@@ -50,13 +55,16 @@ export default function AustraliaLandingPage() {
       }
       lede="An Australia-focused shortlist of third-party dating listings from our catalog. TheDateCompass compares options — we do not operate these platforms."
       note="Review categories and descriptions side by side, then confirm eligibility, privacy settings, and terms on each provider site. Adults 18+ only."
-      ctaLabel="Browse offers"
+      ctaLabel="View top picks"
       image={australiaOffers[0]?.image ?? "/images/ai-model.webp"}
       imageAlt="Australia dating offers preview"
       offerEyebrow="Australia offers"
       offerTitle="Platforms to compare"
       offerDescription="An Australia-focused shortlist spanning casual dating, gay dating, adult and mature dating, trans dating, and niche adult social. Open any card to visit the third-party site."
-      offers={australiaOffers.map((offer) => (
+      featuredOffers={featured.map((offer) => (
+        <AustraliaOfferCard key={offer.slug} offer={offer} featured />
+      ))}
+      offers={catalog.map((offer) => (
         <AustraliaOfferCard key={offer.slug} offer={offer} />
       ))}
       afterOffers={
@@ -64,7 +72,12 @@ export default function AustraliaLandingPage() {
           <p className="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-5 text-cream/55">
             18+ only. TheDateCompass contains sponsored links. Selecting an offer redirects you to an independent third-party provider site.
           </p>
-          <USAComparisonTable variant="australia" australiaOffers={australiaOffers} />
+          <USAComparisonTable
+            variant="australia"
+            australiaOffers={catalog}
+            design="v2"
+            featuredLabel="Top pick"
+          />
         </>
       }
       methodology={

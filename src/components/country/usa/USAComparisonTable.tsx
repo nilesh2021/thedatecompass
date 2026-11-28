@@ -58,16 +58,17 @@ type NightCompareOffer = {
   imageAlt?: string;
 };
 
-type NightCompareVariant = "canada" | "australia" | "uk" | "denmark";
+type NightCompareVariant = "canada" | "australia" | "uk" | "denmark" | "france";
 
 const nightCompareCopy: Record<
   NightCompareVariant,
-  { id: string; countryLabel: string; placement: "table"; country: NightCompareVariant }
+  { id: string; countryLabel: string; placement: "table"; country: string }
 > = {
   canada: { id: "canada", countryLabel: "Canada", placement: "table", country: "canada" },
   australia: { id: "australia", countryLabel: "Australia", placement: "table", country: "australia" },
   uk: { id: "uk", countryLabel: "the UK", placement: "table", country: "uk" },
   denmark: { id: "denmark", countryLabel: "Denmark", placement: "table", country: "denmark" },
+  france: { id: "france", countryLabel: "France", placement: "table", country: "france" },
 };
 
 function renderNightComparison(
@@ -444,21 +445,50 @@ export default function USAComparisonTable({
     return renderNightComparison(variant, canadaOffers, reviewHrefFor, detailLabelFor);
   }
   if (variant === "australia") {
-    return renderNightComparison(
-      variant,
-      australiaOffers,
-      (offer) => offer.guideHref ?? getAustraliaReviewHref(offer),
-      (offer) => (offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review"),
-    );
+    const reviewHrefFor = (offer: NightCompareOffer) =>
+      offer.guideHref ?? getAustraliaReviewHref(offer as AustraliaOffer);
+    const detailLabelFor = (offer: NightCompareOffer) =>
+      offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
+    if (design === "v2") {
+      return renderNightComparisonV2(
+        variant,
+        australiaOffers,
+        reviewHrefFor,
+        detailLabelFor,
+        featuredLabel,
+      );
+    }
+    return renderNightComparison(variant, australiaOffers, reviewHrefFor, detailLabelFor);
   }
   if (variant === "uk") {
+    if (design === "v2") {
+      return renderNightComparisonV2(variant, ukOffers, getUkReviewHref, () => "Read review", featuredLabel);
+    }
     return renderNightComparison(variant, ukOffers, getUkReviewHref);
   }
   if (variant === "denmark") {
+    if (design === "v2") {
+      return renderNightComparisonV2(
+        variant,
+        denmarkOffers,
+        getDenmarkReviewHref,
+        () => "Read review",
+        featuredLabel,
+      );
+    }
     return renderNightComparison(variant, denmarkOffers, getDenmarkReviewHref);
   }
 
   if (variant === "france") {
+    if (design === "v2") {
+      return renderNightComparisonV2(
+        "france",
+        franceOffers,
+        (offer) => offer.guideHref ?? getFranceReviewHref(offer as FranceOffer),
+        (offer) => (offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review"),
+        featuredLabel,
+      );
+    }
     const showRating = franceOffers.some((offer) => offer.rating != null);
 
     return (

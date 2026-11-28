@@ -3,7 +3,14 @@
 import NightOfferCard from "@/components/country/common/NightOfferCard";
 import { getUkReviewHref, type UkOffer } from "@/data/countries/uk";
 
-export default function UKOfferCard({ offer }: { offer: UkOffer }) {
+export default function UKOfferCard({
+  offer,
+  featured,
+}: {
+  offer: UkOffer;
+  featured?: boolean;
+}) {
+  const isFeatured = featured ?? offer.featured;
   const reviewHref = getUkReviewHref(offer);
   return (
     <NightOfferCard
@@ -16,6 +23,9 @@ export default function UKOfferCard({ offer }: { offer: UkOffer }) {
       country="uk"
       detailHref={reviewHref ?? undefined}
       detailLabel={reviewHref ? "Read review" : undefined}
+      design="v2"
+      featured={isFeatured}
+      featuredLabel="Top pick"
     />
   );
 }

@@ -8,6 +8,7 @@ import {
   denmarkOffers,
   getDenmarkReviewHref,
 } from "@/data/countries/denmark";
+import { splitHubOffers } from "@/lib/splitHubOffers";
 
 const relatedCategories = [
   { href: "/gay-dating", label: "Gay dating" },
@@ -38,8 +39,12 @@ const heroImage =
   "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=80";
 
 export default function DenmarkLandingPage() {
+  const { featured, catalog } = splitHubOffers(denmarkOffers);
+
   return (
     <CountryNightPage
+      design="v2"
+      ctaHref="#top-offer"
       eyebrow="Denmark · Adults 18+"
       title="Adult Dating Sites in Denmark"
       subtitle="Dating offers for Denmark visitors."
@@ -51,7 +56,7 @@ export default function DenmarkLandingPage() {
       }
       lede="Casual dating, adult social spaces, gay dating, and mature matches — compared for Denmark visitors so you can skip the guesswork and click what fits."
       note="RealSexClub is the featured adult dating listing on this Denmark shortlist. Always confirm current terms on the destination site."
-      ctaLabel="Compare now"
+      ctaLabel="View top picks"
       image={heroImage}
       imageAlt="Adult dating lifestyle portrait for Denmark visitors"
       offerEyebrow="Denmark offers"
@@ -76,7 +81,7 @@ export default function DenmarkLandingPage() {
           ))}
         </div>
       }
-      offers={denmarkOffers.map((offer) => {
+      featuredOffers={featured.map((offer) => {
         const reviewHref = getDenmarkReviewHref(offer);
         return (
           <NightOfferCard
@@ -92,6 +97,29 @@ export default function DenmarkLandingPage() {
             detailLabel={reviewHref ? "Read review" : undefined}
             secondaryDetailHref={offer.guideHref}
             secondaryDetailLabel={offer.guideLabel}
+            design="v2"
+            featured
+            featuredLabel="Top pick"
+          />
+        );
+      })}
+      offers={catalog.map((offer) => {
+        const reviewHref = getDenmarkReviewHref(offer);
+        return (
+          <NightOfferCard
+            key={offer.slug}
+            name={offer.name.trim()}
+            category={offer.category}
+            points={offer.points}
+            image={offer.image}
+            imageAlt={offer.imageAlt}
+            href={offer.href}
+            country="denmark"
+            detailHref={reviewHref ?? undefined}
+            detailLabel={reviewHref ? "Read review" : undefined}
+            secondaryDetailHref={offer.guideHref}
+            secondaryDetailLabel={offer.guideLabel}
+            design="v2"
           />
         );
       })}
@@ -100,7 +128,12 @@ export default function DenmarkLandingPage() {
           <p className="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-5 text-cream/55">
             18+ only. TheDateCompass contains sponsored links. Selecting an offer redirects you to an independent third-party provider site.
           </p>
-          <USAComparisonTable variant="denmark" denmarkOffers={denmarkOffers} />
+          <USAComparisonTable
+            variant="denmark"
+            denmarkOffers={catalog}
+            design="v2"
+            featuredLabel="Top pick"
+          />
         </>
       }
       methodology={

@@ -126,10 +126,10 @@ export default function GermanyLandingPage() {
                   />
                 ) : null}
                 <a
-                  href="#offers"
+                  href="#top-offer"
                   className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[#ff8aa8] underline-offset-4 hover:underline"
                 >
-                  See listed offers
+                  View top pick
                 </a>
               </div>
               <ul className="mt-10 flex flex-wrap gap-2">
@@ -216,7 +216,7 @@ export default function GermanyLandingPage() {
                 .
               </p>
 
-              <USAComparisonTable variant="germany" germanyOffers={germanyPageOffers} />
+              <USAComparisonTable variant="germany" germanyOffers={rest} />
             </div>
           </section>
 

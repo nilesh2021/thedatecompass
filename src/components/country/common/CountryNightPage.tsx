@@ -41,6 +41,7 @@ export default function CountryNightPage({
   offerTitle,
   offerDescription,
   offerBanner,
+  featuredOffers,
   offers,
   afterOffers,
   methodology,
@@ -91,6 +92,8 @@ export default function CountryNightPage({
   offerTitle: string;
   offerDescription: string;
   offerBanner?: ReactNode;
+  /** Top picks rendered above the main grid (v2 CTR layout). */
+  featuredOffers?: ReactNode;
   offers: ReactNode;
   afterOffers?: ReactNode;
   methodology?: ReactNode;
@@ -254,7 +257,20 @@ export default function CountryNightPage({
                 </p>
               </div>
               {offerBanner}
-              <div className={`mt-8 grid sm:mt-10 sm:grid-cols-2 xl:grid-cols-3 ${v2 ? "gap-4 sm:gap-6" : "gap-5"}`}>{offers}</div>
+              {featuredOffers ? (
+                <div
+                  className={`mx-auto mt-8 grid max-w-5xl sm:mt-10 ${
+                    v2 ? "gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3" : "gap-5 sm:grid-cols-2"
+                  }`}
+                >
+                  {featuredOffers}
+                </div>
+              ) : null}
+              <div
+                className={`grid ${featuredOffers ? "mt-6 sm:mt-8" : "mt-8 sm:mt-10"} sm:grid-cols-2 xl:grid-cols-3 ${v2 ? "gap-4 sm:gap-6" : "gap-5"}`}
+              >
+                {offers}
+              </div>
               <p className={`mx-auto mt-10 max-w-3xl text-center text-xs leading-6 ${v2 ? "text-cream/70" : "text-cream/45"}`}>
                 {disclaimer}
               </p>

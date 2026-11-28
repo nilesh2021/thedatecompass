@@ -3,7 +3,14 @@
 import NightOfferCard from "@/components/country/common/NightOfferCard";
 import { getAustraliaReviewHref, type AustraliaOffer } from "@/data/countries/australia";
 
-export default function AustraliaOfferCard({ offer }: { offer: AustraliaOffer }) {
+export default function AustraliaOfferCard({
+  offer,
+  featured,
+}: {
+  offer: AustraliaOffer;
+  featured?: boolean;
+}) {
+  const isFeatured = featured ?? offer.featured;
   const reviewHref = getAustraliaReviewHref(offer);
   const detailHref = offer.guideHref ?? reviewHref ?? undefined;
   const detailLabel = offer.guideHref
@@ -22,6 +29,9 @@ export default function AustraliaOfferCard({ offer }: { offer: AustraliaOffer })
       country="australia"
       detailHref={detailHref}
       detailLabel={detailLabel}
+      design="v2"
+      featured={isFeatured}
+      featuredLabel="Top pick"
     />
   );
 }

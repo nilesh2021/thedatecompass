@@ -34,7 +34,8 @@ export default function GermanyOfferCard({
 
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-[28px] border border-[#ff2d87]/35 bg-[#141a3d] ${
+      id={featured ? "top-offer" : undefined}
+      className={`scroll-mt-24 flex h-full flex-col overflow-hidden rounded-[28px] border border-[#ff2d87]/35 bg-[#141a3d] ${
         featured ? "lg:col-span-2" : ""
       }`}
     >

@@ -7,6 +7,7 @@ import {
   franceFaqs,
   franceOffers,
 } from "@/data/countries/france";
+import { splitHubOffers } from "@/lib/splitHubOffers";
 
 const franceCategories = [
   { href: "/gay-dating", label: "Gay dating" },
@@ -55,8 +56,12 @@ const disclaimer =
   "TheDateCompass is an independent comparison site. We may earn a commission when you visit a platform through our links. Listed services are third-party providers for adults 18+. Always confirm current terms and eligibility on the destination site.";
 
 export default function FranceLandingPage() {
+  const { featured, catalog } = splitHubOffers(franceOffers);
+
   return (
     <CountryNightPage
+      design="v2"
+      ctaHref="#top-offer"
       eyebrow="France · Adults 18+"
       title="Adult Dating Sites in France"
       subtitle="Dating offers for France visitors."
@@ -70,13 +75,16 @@ export default function FranceLandingPage() {
       }
       lede="Browse mature dating, gay dating, adult dating, and niche adult social listings in a France-focused layout. TheDateCompass compares third-party options — we do not run these platforms."
       note="Use this page to compare categories and descriptions side by side. Confirm eligibility, privacy settings, and terms on each provider site before you register. Adults 18+ only."
-      ctaLabel="Browse offers"
+      ctaLabel="View top picks"
       image={franceOffers[0]?.image ?? "/images/ai-model.webp"}
       imageAlt="France dating offers preview"
       offerEyebrow="France offers"
       offerTitle="Platforms to compare"
       offerDescription="A France-focused shortlist spanning mature dating, gay dating, adult dating, and niche adult social. Open any card to visit the third-party site."
-      offers={franceOffers.map((offer) => (
+      featuredOffers={featured.map((offer) => (
+        <FranceOfferCard key={offer.slug} offer={offer} featured />
+      ))}
+      offers={catalog.map((offer) => (
         <FranceOfferCard key={offer.slug} offer={offer} />
       ))}
       afterOffers={
@@ -85,7 +93,12 @@ export default function FranceLandingPage() {
             18+ only. TheDateCompass contains sponsored links. Selecting an
             offer redirects you to an independent third-party provider site.
           </p>
-          <USAComparisonTable variant="france" franceOffers={franceOffers} />
+          <USAComparisonTable
+            variant="france"
+            franceOffers={catalog}
+            design="v2"
+            featuredLabel="Top pick"
+          />
         </>
       }
       methodology={

@@ -3,7 +3,14 @@
 import NightOfferCard from "@/components/country/common/NightOfferCard";
 import { getFranceReviewHref, type FranceOffer } from "@/data/countries/france";
 
-export default function FranceOfferCard({ offer }: { offer: FranceOffer }) {
+export default function FranceOfferCard({
+  offer,
+  featured,
+}: {
+  offer: FranceOffer;
+  featured?: boolean;
+}) {
+  const isFeatured = featured ?? offer.featured;
   const reviewHref = getFranceReviewHref(offer);
   const detailHref = offer.guideHref ?? reviewHref ?? undefined;
   const detailLabel = offer.guideHref
@@ -23,6 +30,9 @@ export default function FranceOfferCard({ offer }: { offer: FranceOffer }) {
       country="france"
       detailHref={detailHref}
       detailLabel={detailLabel}
+      design="v2"
+      featured={isFeatured}
+      featuredLabel="Top pick"
     />
   );
 }
