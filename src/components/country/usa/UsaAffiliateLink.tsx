@@ -5,11 +5,20 @@ import { ArrowUpRight } from "lucide-react";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 
+export type AffiliateCountry =
+  | "usa"
+  | "germany"
+  | "france"
+  | "canada"
+  | "australia"
+  | "uk"
+  | "denmark";
+
 type UsaAffiliateLinkProps = {
   href: string;
   offerName: string;
   placement: "card" | "table" | "lp_hero" | "lp_end" | "geo_top";
-  country?: "usa" | "germany" | "france" | "canada" | "australia" | "uk" | "denmark";
+  country?: AffiliateCountry;
   className?: string;
   children?: ReactNode;
   compact?: boolean;

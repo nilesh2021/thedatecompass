@@ -29,7 +29,9 @@ import {
   usaOffers,
 } from "@/data/usaOffers";
 import CountrySectionHeading from "@/components/country/common/CountrySectionHeading";
-import UsaAffiliateLink from "@/components/country/usa/UsaAffiliateLink";
+import UsaAffiliateLink, {
+  type AffiliateCountry,
+} from "@/components/country/usa/UsaAffiliateLink";
 
 function usaAvailabilityLabel(country?: string): string {
   return country === "USA" ? "Yes" : "—";
@@ -62,7 +64,7 @@ type NightCompareVariant = "canada" | "australia" | "uk" | "denmark" | "france";
 
 const nightCompareCopy: Record<
   NightCompareVariant,
-  { id: string; countryLabel: string; placement: "table"; country: string }
+  { id: string; countryLabel: string; placement: "table"; country: AffiliateCountry }
 > = {
   canada: { id: "canada", countryLabel: "Canada", placement: "table", country: "canada" },
   australia: { id: "australia", countryLabel: "Australia", placement: "table", country: "australia" },
