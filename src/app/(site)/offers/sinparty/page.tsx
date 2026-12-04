@@ -1,7 +1,11 @@
 import SinPartyLanding from "@/components/landing/SinPartyLanding";
 import JsonLd from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
-import { sinpartyFaqs, sinpartyVisuals } from "@/data/sinpartyOffers";
+import {
+  sinpartyFaqs,
+  sinpartyTopPerformingMarkets,
+  sinpartyVisuals,
+} from "@/data/sinpartyOffers";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 
 const PAGE_URL = "https://www.thedatecompass.com/offers/sinparty";
@@ -23,6 +27,7 @@ export const metadata: Metadata = {
     "adult live cam",
     "private live cam",
     "adults 18+",
+    ...sinpartyTopPerformingMarkets,
   ],
   alternates: {
     canonical: PAGE_URL,
@@ -87,6 +92,10 @@ export default function SinPartyPage() {
           name: TITLE,
           description: DESCRIPTION,
           url: PAGE_URL,
+          areaServed: sinpartyTopPerformingMarkets.map((name) => ({
+            "@type": "Country",
+            name,
+          })),
           isPartOf: {
             "@type": "WebSite",
             name: "TheDateCompass",

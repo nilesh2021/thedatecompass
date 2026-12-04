@@ -2,6 +2,8 @@
  * GrannyHunter single-offer page — /offers/grannyhunter
  */
 
+import { getOfferVisuals } from "@/data/adultOfferImages";
+
 export const GRANNY_HUNTER_AFFILIATE_URL = "/go/grannyhunter";
 
 /** Search metadata only. Do not render this full list on the page. */
@@ -46,7 +48,68 @@ export const grannyHunterAcceptedCountries = [
   "United States",
 ] as const;
 
-import { getOfferVisuals } from "@/data/adultOfferImages";
+/** Network top-performing geos — used for hub copy and internal links, not full-page keyword lists. */
+export const grannyHunterTopPerformingMarkets = [
+  "United States",
+  "Germany",
+  "Australia",
+  "United Kingdom",
+  "Canada",
+] as const;
+
+/** Network “optimized for” geos (overlap with top markets is expected). */
+export const grannyHunterOptimizedMarkets = [
+  "Australia",
+  "France",
+  "Italy",
+  "United Kingdom",
+  "United States",
+] as const;
+
+export type GrannyHunterReviewLink = {
+  href: string;
+  label: string;
+  country: string;
+};
+
+/** Live country review routes — primary home for geo-intent keywords. */
+export const grannyHunterReviewBrowseLinks: GrannyHunterReviewLink[] = [
+  {
+    country: "United States",
+    href: "/usa/grannyhunter-review",
+    label: "GrannyHunter mature dating in the USA",
+  },
+  {
+    country: "United Kingdom",
+    href: "/uk/grannyhunter-review",
+    label: "GrannyHunter mature dating in the UK",
+  },
+  {
+    country: "Germany",
+    href: "/germany/grannyhunter-review",
+    label: "GrannyHunter mature dating in Germany",
+  },
+  {
+    country: "Australia",
+    href: "/australia/grannyhunter-review",
+    label: "GrannyHunter mature dating in Australia",
+  },
+  {
+    country: "Canada",
+    href: "/canada/grannyhunter-review",
+    label: "GrannyHunter mature dating in Canada",
+  },
+  {
+    country: "France",
+    href: "/france/grannyhunter-review",
+    label: "GrannyHunter mature dating in France",
+  },
+  {
+    country: "Denmark",
+    href: "/denmark/grannyhunter-review",
+    label: "GrannyHunter mature dating in Denmark",
+  },
+];
 
 export const grannyHunterOffer = {
   name: "GrannyHunter",
@@ -137,7 +200,7 @@ export const grannyHunterFaqs = [
   {
     question: "Where is GrannyHunter available?",
     answer:
-      "GrannyHunter is available in accepted countries. Specific features may still vary. Check the destination site for current details.",
+      "GrannyHunter is available in 38 accepted countries, including the United States, United Kingdom, Germany, Australia, Canada, France, Italy, Spain, and the Netherlands. Top markets such as the USA, UK, Germany, Australia, and Canada also have country-specific listings on TheDateCompass (for example the USA page at https://www.thedatecompass.com/usa/grannyhunter-review). Features and signup options can still vary — confirm details on the provider site before joining.",
   },
   {
     question: "Is GrannyHunter free to join?",

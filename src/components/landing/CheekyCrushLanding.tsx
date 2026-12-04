@@ -13,6 +13,10 @@ import {
   cheekycrushVisuals,
 } from "@/data/cheekycrushOffers";
 import { trackAffiliateClick } from "@/lib/analytics";
+import { visitorPageCountry } from "@/lib/visitorCountry";
+import { useVisitorCountry } from "@/lib/visitorGeoCookie";
+
+import CheekyCrushMarketsStrip from "@/components/landing/CheekyCrushMarketsStrip";
 
 const PINK = "#FF4B81";
 
@@ -31,8 +35,12 @@ type LoginErrors = {
   password?: string;
 };
 
-function continueToOffer(href: string, placement: string) {
-  trackAffiliateClick(cheekycrushOffer.name, placement, "usa");
+function continueToOffer(
+  href: string,
+  placement: string,
+  analyticsCountry: string,
+) {
+  trackAffiliateClick(cheekycrushOffer.name, placement, analyticsCountry);
   window.location.assign(href);
 }
 
@@ -92,8 +100,20 @@ const fieldClass =
   "w-full bg-transparent pr-8 text-[17px] font-medium text-neutral-900 outline-none placeholder:font-normal placeholder:text-neutral-400";
 
 export default function CheekyCrushLanding() {
-  const signupHref = useTrackedAffiliateUrl(cheekycrushOffer.url, "lp_signup", "usa");
-  const loginHref = useTrackedAffiliateUrl(cheekycrushOffer.url, "lp_login", "usa");
+  const visitorIso = useVisitorCountry();
+  const analyticsCountry =
+    visitorPageCountry(visitorIso ?? "global").country || "global";
+
+  const signupHref = useTrackedAffiliateUrl(
+    cheekycrushOffer.url,
+    "lp_signup",
+    analyticsCountry,
+  );
+  const loginHref = useTrackedAffiliateUrl(
+    cheekycrushOffer.url,
+    "lp_login",
+    analyticsCountry,
+  );
   const [adult, setAdult] = useState(false);
   const [screen, setScreen] = useState<Screen>("home");
   const [age, setAge] = useState("");
@@ -127,7 +147,7 @@ export default function CheekyCrushLanding() {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) next.email = "Enter your email.";
     setSignupErrors(next);
     if (Object.keys(next).length > 0) return;
-    continueToOffer(signupHref, "lp_signup");
+    continueToOffer(signupHref, "lp_signup", analyticsCountry);
   }
 
   function submitLogin(event: FormEvent) {
@@ -137,10 +157,11 @@ export default function CheekyCrushLanding() {
     if (!loginPassword.trim()) next.password = "Enter your password.";
     setLoginErrors(next);
     if (Object.keys(next).length > 0) return;
-    continueToOffer(loginHref, "lp_login");
+    continueToOffer(loginHref, "lp_login", analyticsCountry);
   }
 
   return (
+    <>
     <div className="min-h-dvh bg-[#f3f3f3] text-neutral-900">
       {screen !== "signup" ? (
         <header className="flex h-16 items-center justify-between bg-[#161616] px-4 sm:px-6">
@@ -333,7 +354,7 @@ export default function CheekyCrushLanding() {
 
           <p className="px-4 py-8 text-center text-sm leading-6 text-neutral-500">
             Independent listing from TheDateCompass. The button continues to CheekyCrush.
-            Adults 18+ in the USA.
+            Adults 18+. Also listed for the UK, Australia, and Ireland.
           </p>
         </main>
       )}
@@ -426,6 +447,8 @@ export default function CheekyCrushLanding() {
         </div>
       ) : null}
     </div>
+    <CheekyCrushMarketsStrip />
+    </>
   );
 }
 

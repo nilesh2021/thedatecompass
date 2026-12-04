@@ -18,18 +18,20 @@ import {
 import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
+import GrannyHunterCountryAvailability from "@/components/landing/GrannyHunterCountryAvailability";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
 import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
-import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
 
 import {
   grannyHunterFaqs,
   grannyHunterFeatures,
   grannyHunterOffer,
+  grannyHunterReviewBrowseLinks,
   grannyHunterSteps,
+  grannyHunterTopPerformingMarkets,
   grannyHunterTrustPoints,
   grannyHunterVisuals,
 } from "@/data/grannyHunterOffers";
@@ -304,6 +306,77 @@ export default function GrannyHunterLanding() {
           </div>
         </section>
 
+        {/* POPULAR MARKETS — geo keywords via internal review links */}
+        <section
+          id="popular-markets"
+          aria-labelledby="gh-popular-markets-heading"
+          className="border-b border-[#c9a87c]/10 bg-[#161014] px-5 py-16 lg:px-8 lg:py-20"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d4a574]">
+                Popular markets
+              </p>
+              <h2
+                id="gh-popular-markets-heading"
+                className="text-3xl font-black tracking-tight sm:text-4xl"
+              >
+                GrannyHunter in top-performing countries
+              </h2>
+              <p className="mt-4 text-sm leading-6 text-fog">
+                Strong interest from the USA, UK, Germany, Australia, and Canada.
+                Read country-specific listings or join via the main offer link.
+              </p>
+            </div>
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {grannyHunterTopPerformingMarkets.map((country) => {
+                const review = grannyHunterReviewBrowseLinks.find(
+                  (entry) => entry.country === country,
+                );
+                const CardInner = (
+                  <>
+                    <p className="text-sm font-bold text-cream">{country}</p>
+                    <p className="mt-2 text-xs leading-5 text-fog">
+                      {review
+                        ? "Country listing & mature dating context"
+                        : "Accepted market — visit provider to confirm signup"}
+                    </p>
+                    {review ? (
+                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-[#e8c9a8]">
+                        View listing
+                        <ArrowUpRight size={14} />
+                      </span>
+                    ) : null}
+                  </>
+                );
+
+                return (
+                  <li key={country}>
+                    {review ? (
+                      <Link
+                        href={review.href}
+                        className="flex h-full flex-col rounded-2xl border border-[#c9a87c]/12 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c9a87c]/30 hover:bg-white/[0.05]"
+                      >
+                        {CardInner}
+                      </Link>
+                    ) : (
+                      <div className="flex h-full flex-col rounded-2xl border border-[#c9a87c]/12 bg-white/[0.03] p-5">
+                        {CardInner}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-5 text-fog/80">
+              GrannyHunter is also available in many other accepted countries.
+              Use the availability check below or continue to the provider site.
+            </p>
+          </div>
+        </section>
+
         {/* HOW IT WORKS */}
         <section
           id="how-it-works"
@@ -407,6 +480,13 @@ export default function GrannyHunterLanding() {
                 <Globe2 size={14} className="text-[#c9a87c]" />
                 Accepted countries
               </span>
+            </div>
+
+            <div className="mx-auto mt-14 max-w-xl rounded-2xl border border-[#c9a87c]/12 bg-[#110c0e] p-6 sm:p-8">
+              <GrannyHunterCountryAvailability />
+              <div className="mt-6 flex justify-center">
+                <VisitCta href={affiliateUrl} placement="lp_availability" />
+              </div>
             </div>
           </div>
         </section>
@@ -588,9 +668,10 @@ export default function GrannyHunterLanding() {
         </section>
 
         <BrowseByCountrySection
-          links={getCountryBrowseLinks("mature")}
-          title="Mature dating listings by country"
-          description="Compare GrannyHunter and related mature dating offers across country-specific pages."
+          links={grannyHunterReviewBrowseLinks}
+          title="GrannyHunter listings by country"
+          description="Country-specific pages for mature dating and GrannyHunter — internal guides for top markets."
+          eyebrow="Country guides"
         />
       </main>
 

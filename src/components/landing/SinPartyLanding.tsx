@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
+  Globe2,
   Lock,
   MonitorSmartphone,
   Sparkles,
@@ -14,17 +15,23 @@ import {
 
 import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
+import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
+import SinPartyCamsWidget from "@/components/landing/SinPartyCamsWidget";
+import SinPartyCountryCheck from "@/components/landing/SinPartyCountryCheck";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
 import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 
 import {
+  sinpartyAcceptedRegionsNote,
   sinpartyFaqs,
   sinpartyFeatures,
+  sinpartyHubCountryLinks,
   sinpartyOffer,
   sinpartySparks,
   sinpartySteps,
+  sinpartyTopPerformingMarkets,
   sinpartyVisuals,
 } from "@/data/sinpartyOffers";
 
@@ -232,6 +239,10 @@ export default function SinPartyLanding() {
                   <MonitorSmartphone size={14} className="text-brand-rose/80" />
                   {sinpartyOffer.availability}
                 </span>
+                <span className="flex items-center gap-2">
+                  <Globe2 size={14} className="text-brand-rose/80" />
+                  {sinpartyAcceptedRegionsNote} countries accepted
+                </span>
               </div>
 
               <AffiliateNote className="mt-4 max-w-md text-[11px] leading-5 text-fog/60" />
@@ -270,6 +281,81 @@ export default function SinPartyLanding() {
             })}
           </div>
         </section>
+
+        <section
+          id="popular-markets"
+          aria-labelledby="sinparty-markets-heading"
+          className="border-b border-white/10 bg-[#1a0c12] px-5 py-16 lg:px-8 lg:py-20"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-rose-soft">
+                Popular markets
+              </p>
+              <h2
+                id="sinparty-markets-heading"
+                className="text-3xl font-black tracking-tight sm:text-4xl"
+              >
+                SinParty in top-performing countries
+              </h2>
+              <p className="mt-4 text-sm leading-6 text-fog">
+                Strong traffic from the USA, France, the UK, Canada, and Germany.
+                Compare other adult offers on our country pages, then continue to
+                SinParty.
+              </p>
+            </div>
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {sinpartyTopPerformingMarkets.map((country) => {
+                const hub = sinpartyHubCountryLinks.find(
+                  (entry) => entry.country === country,
+                );
+                const inner = (
+                  <>
+                    <p className="text-sm font-bold text-cream">{country}</p>
+                    <p className="mt-2 text-xs leading-5 text-fog">
+                      {hub
+                        ? "Country comparison hub"
+                        : "Confirm access on SinParty"}
+                    </p>
+                    {hub ? (
+                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-brand-rose-soft">
+                        Browse hub
+                        <ArrowUpRight size={14} />
+                      </span>
+                    ) : null}
+                  </>
+                );
+
+                return (
+                  <li key={country}>
+                    {hub ? (
+                      <Link
+                        href={hub.href}
+                        className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-rose/30"
+                      >
+                        {inner}
+                      </Link>
+                    ) : (
+                      <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                        {inner}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <SinPartyCountryCheck />
+
+            <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-5 text-fog/80">
+              SinParty is accepted in {sinpartyAcceptedRegionsNote} countries
+              worldwide. Always confirm eligibility on the provider site.
+            </p>
+          </div>
+        </section>
+
+        <SinPartyCamsWidget />
 
         <section
           id="how-it-works"
@@ -472,6 +558,13 @@ export default function SinPartyLanding() {
             <AffiliateNote className="mt-5 text-[11px] text-fog/60" />
           </div>
         </section>
+
+        <BrowseByCountrySection
+          links={sinpartyHubCountryLinks}
+          title="Explore adult offers by country"
+          description="Country hubs for the USA, UK, Germany, France, and Canada — compare listings, then return here for SinParty."
+          eyebrow="Country hubs"
+        />
       </main>
 
       <div

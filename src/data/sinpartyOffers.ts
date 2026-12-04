@@ -4,10 +4,78 @@ import { getOfferVisuals } from "@/data/adultOfferImages";
 /**
  * SinParty landing — /offers/sinparty
  * Public CTAs use /go/sinparty. The tracking URL stays in the go map.
- * Country names belong in the FAQ only. Payouts stay off the page.
+ * Do not render full accepted-country lists on the page (250+ geos).
  */
 
 export const SINPARTY_AFFILIATE_URL = "/go/sinparty";
+
+/** Network accepted geo count — copy and FAQ only, not a page keyword dump. */
+export const sinpartyAcceptedRegionsCount = 253;
+export const sinpartyAcceptedRegionsNote = "250+" as const;
+
+export const sinpartyTopPerformingMarkets = [
+  "United States",
+  "France",
+  "United Kingdom",
+  "Canada",
+  "Germany",
+] as const;
+
+export const sinpartyOptimizedMarkets = [
+  "Canada",
+  "Germany",
+  "United Kingdom",
+  "United States",
+] as const;
+
+export type SinPartyHubCountryLink = {
+  href: string;
+  label: string;
+  country: string;
+};
+
+export const sinpartyHubCountryLinks: SinPartyHubCountryLink[] = [
+  {
+    country: "United States",
+    href: "/usa",
+    label: "Adult offers in the USA",
+  },
+  {
+    country: "United Kingdom",
+    href: "/uk",
+    label: "Adult offers in the UK",
+  },
+  {
+    country: "Germany",
+    href: "/germany",
+    label: "Adult offers in Germany",
+  },
+  {
+    country: "France",
+    href: "/france",
+    label: "Adult offers in France",
+  },
+  {
+    country: "Canada",
+    href: "/canada",
+    label: "Adult offers in Canada",
+  },
+];
+
+/** Crak cams widget placement token (aff_sub4). */
+export const SINPARTY_CAM_WIDGET_PLACEMENT = "AT_0018";
+
+/** Outbound URL embedded in the im_jerky widget (includes aff_sub4 for widget clicks). */
+export function buildSinPartyCamWidgetOutlink(): string {
+  const url = new URL(SINPARTY_TRACKING_URL);
+  url.searchParams.set("aff_sub4", SINPARTY_CAM_WIDGET_PLACEMENT);
+  return url.toString();
+}
+
+export function getSinPartyCamWidgetScriptSrc(): string {
+  const outlink = encodeURIComponent(buildSinPartyCamWidgetOutlink());
+  return `https://crxcra.com/cams-widget-ext/im_jerky?lang=en&mode=prerecorded&outlinkUrl=${outlink}`;
+}
 
 export const sinpartyGoDestinations: Record<string, string> = {
   sinparty: SINPARTY_TRACKING_URL,
@@ -103,31 +171,19 @@ export const sinpartyFaqs = [
       "Yes. SinParty is for adults 18 and over. Confirm the age rule on the destination site before you continue.",
   },
   {
-    question:
-      "Is SinParty available in the United States, the United Kingdom, Canada, and Australia?",
+    question: "Where is SinParty available?",
     answer:
-      "Yes. This page lists SinParty for adults in the United States, the United Kingdom, Canada, and Australia. Features and access can still vary, so check the destination site for your location.",
-  },
-  {
-    question:
-      "Is SinParty available in Germany, the Netherlands, and Switzerland?",
-    answer:
-      "Yes. SinParty is also listed here for Germany, the Netherlands, and Switzerland.",
-  },
-  {
-    question: "Is SinParty available in France and other European countries?",
-    answer:
-      "Yes. SinParty is listed for France, Belgium, Ireland, Austria, Denmark, Finland, Spain, Sweden, Italy, Norway, Monaco, and Cyprus, as well as New Zealand and Israel.",
-  },
-  {
-    question: "Which countries can use this SinParty page?",
-    answer:
-      "This general page is for the United States, the United Kingdom, Germany, Canada, Australia, the Netherlands, Switzerland, Belgium, New Zealand, Monaco, Cyprus, Ireland, Austria, Israel, Denmark, France, Finland, Spain, Sweden, Italy, and Norway.",
+      "SinParty is accepted in more than 250 countries according to network listings. Top-performing markets include the United States, France, the United Kingdom, Canada, and Germany. Access and features can still vary by location — confirm on the SinParty site before you sign up.",
   },
   {
     question: "How much does SinParty cost?",
     answer:
       "TheDateCompass does not publish SinParty pricing. It is described as freemium. Current fees are shown only on the provider site.",
+  },
+  {
+    question: "What is the live preview widget on this page?",
+    answer:
+      "A third-party prerecorded cams widget may appear on this listing. Clicks from the widget use a separate affiliate outlink from the main Visit buttons. Adults 18+ only.",
   },
   {
     question: "Does TheDateCompass run SinParty?",

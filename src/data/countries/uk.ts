@@ -5,6 +5,7 @@
  */
 
 import {
+  CHEEKYCRUSH_TRACKING_URL,
   GRANNY_HUNTER_TRACKING_URL,
   MILFFINDER_TRACKING_URL,
   REAL_SEX_CLUB_TRACKING_URL,
@@ -47,6 +48,7 @@ const URLS = {
   milffinder: MILFFINDER_TRACKING_URL,
   realsexclub: REAL_SEX_CLUB_TRACKING_URL,
   transdate: TRANS_DATE_TRACKING_URL,
+  cheekycrush: CHEEKYCRUSH_TRACKING_URL,
 } as const;
 
 export const ukGoDestinations: Record<string, string> = { ...URLS };
@@ -108,9 +110,23 @@ export const ukOffers: UkOffer[] = [
   row("milffinder", "MilfFinder", "Mature dating", "An adult dating option for mature singles interested in genuine conversations and chemistry.", "Mature singles and genuine conversations", "MilfFinder logo – mature dating site in the UK", "M"),
   row("realsexclub", "RealSexClub", "Adult dating", "An adult social and dating option for people looking for direct connections.", "Direct adult social and dating connections", "RealSexClub logo – adult dating site in the UK", "R"),
   row("transdate", "TransDate", "Trans dating", "A dating option for people interested in transgender and inclusive connections.", "Transgender and inclusive connections", "TransDate logo – inclusive dating site in the UK", "T"),
+  row(
+    "cheekycrush",
+    "CheekyCrush",
+    "Casual dating",
+    "Casual adult dating for people exploring new, low-pressure connections.",
+    "Casual, low-pressure adult dating",
+    "CheekyCrush logo – casual dating site in the UK",
+    "C",
+  ),
 ];
 
 ukOffers[0].featured = true;
+
+const cheekyCrushUk = ukOffers.find((offer) => offer.slug === "cheekycrush");
+if (cheekyCrushUk) {
+  cheekyCrushUk.reviewReady = true;
+}
 
 export const ukFaqs = [
   {

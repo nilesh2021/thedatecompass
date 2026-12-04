@@ -5,6 +5,7 @@
  */
 
 import {
+  CHEEKYCRUSH_TRACKING_URL,
   DIRTYDATING_TRACKING_URL,
   FETISHPARTNER_TRACKING_URL,
   FUCKFINDER_TRACKING_URL,
@@ -59,6 +60,7 @@ const URLS = {
   fetishpartner: FETISHPARTNER_TRACKING_URL,
   fuckfinder: FUCKFINDER_TRACKING_URL,
   manfinder: MANFINDER_TRACKING_URL,
+  cheekycrush: CHEEKYCRUSH_TRACKING_URL,
 } as const;
 
 /** GoNaughty is Australia-only. Other slugs match USA/Germany destinations. */
@@ -121,6 +123,15 @@ export const australiaOffers: AustraliaOffer[] = [
   row("realsexclub", "RealSexClub", "Adult dating", "An adult social and dating option for people looking for direct connections.", "Direct adult social and dating connections", "RealSexClub logo – adult dating site in Australia", "R"),
   row("transdate", "TransDate", "Trans dating", "A dating option for people interested in transgender and inclusive connections.", "Transgender and inclusive connections", "TransDate logo – inclusive dating site in Australia", "T"),
   row("dirtydating", "DirtyDating", "Casual dating", "A casual adult dating option for people interested in meeting new connections.", "Casual adult dating and new connections", "DirtyDating logo – adult dating site in Australia", "D"),
+  row(
+    "cheekycrush",
+    "CheekyCrush",
+    "Casual dating",
+    "Casual adult dating for people exploring new, low-pressure connections.",
+    "Casual, low-pressure adult dating",
+    "CheekyCrush logo – casual dating site in Australia",
+    "C",
+  ),
   row("milffinder", "MilfFinder", "Mature dating", "An adult dating option for mature singles interested in genuine conversations and chemistry.", "Mature singles and genuine conversations", "MilfFinder logo – mature dating site in Australia", "M"),
   row("grannyhunter", "Grannyhunter", "Mature dating", "An adult dating option focused on mature connections and age-specific preferences.", "Mature connections and age-specific preferences", "Grannyhunter logo – mature dating site in Australia", "G"),
   row("fetishpartner", "FetishPartner", "Adult social", "An adult-focused platform for exploring connections around specific interests.", "Connections around specific adult interests", "FetishPartner logo – adult dating site in Australia", "F"),
@@ -129,6 +140,13 @@ export const australiaOffers: AustraliaOffer[] = [
 ];
 
 australiaOffers[0].featured = true;
+
+const cheekyCrushAustralia = australiaOffers.find(
+  (offer) => offer.slug === "cheekycrush",
+);
+if (cheekyCrushAustralia) {
+  cheekyCrushAustralia.reviewReady = true;
+}
 
 const fetishPartnerAustralia = australiaOffers.find((offer) => offer.slug === "fetishpartner");
 if (fetishPartnerAustralia) {

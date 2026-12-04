@@ -1,7 +1,11 @@
 import CheekyCrushLanding from "@/components/landing/CheekyCrushLanding";
 import JsonLd from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
-import { cheekycrushVisuals } from "@/data/cheekycrushOffers";
+import {
+  cheekycrushAcceptedCountries,
+  cheekycrushHubFaqs,
+  cheekycrushVisuals,
+} from "@/data/cheekycrushOffers";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 
 const PAGE_URL = "https://www.thedatecompass.com/offers/cheekycrush";
@@ -23,6 +27,7 @@ export const metadata: Metadata = {
     "flirty chat",
     "online dating",
     "adults 18+",
+    ...cheekycrushAcceptedCountries,
   ],
   alternates: {
     canonical: PAGE_URL,
@@ -73,11 +78,29 @@ export default function CheekyCrushPage() {
           name: TITLE,
           description: DESCRIPTION,
           url: PAGE_URL,
+          areaServed: cheekycrushAcceptedCountries.map((name) => ({
+            "@type": "Country",
+            name,
+          })),
           isPartOf: {
             "@type": "WebSite",
             name: "TheDateCompass",
             url: "https://www.thedatecompass.com",
           },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: cheekycrushHubFaqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
         }}
       />
     </div>
