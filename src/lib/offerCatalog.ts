@@ -157,6 +157,20 @@ const extras: CatalogOffer[] = [
     href: "/usa/gaybloom",
     path: "/usa/gaybloom",
   },
+  {
+    name: "HookUpFinder",
+    category: "Casual dating",
+    country: "South Africa",
+    href: "/offers/hookupfinder",
+    path: "/offers/hookupfinder",
+  },
+  {
+    name: "Horúci Sused",
+    category: "Casual dating",
+    country: "Slovakia",
+    href: "/offers/horucisused",
+    path: "/offers/horucisused",
+  },
 ];
 
 export const catalogOffers: CatalogOffer[] = [

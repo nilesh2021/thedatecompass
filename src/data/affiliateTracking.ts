@@ -21,6 +21,8 @@ export const GONOUGHTY_TRACKING_URL = `https://t.datsk5.com/358917/8570/0?po=645
 export const REAL_SEX_CLUB_TRACKING_URL = `https://t.datsk5.com/358917/7964?aff_sub5=${AFFILIATE_SUB5}`;
 export const TRANS_DATE_TRACKING_URL = `https://t.datsk5.com/358917/6497?aff_sub5=${AFFILIATE_SUB5}`;
 export const GRANNY_HUNTER_TRACKING_URL = `https://t.datsk5.com/358917/7570?aff_sub5=${AFFILIATE_SUB5}`;
+export const HOOKUPFINDER_TRACKING_URL = `https://t.datsk5.com/358917/7368?aff_sub5=${AFFILIATE_SUB5}`;
+export const HORUCISUSED_TRACKING_URL = `https://t.datsk5.com/358917/7738?aff_sub5=${AFFILIATE_SUB5}`;
 
 export type CrakTrackerHost = "aslr1" | "datsk3" | "datsk5" | "bbwafx" | "camsk5";
 

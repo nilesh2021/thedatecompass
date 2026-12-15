@@ -30,6 +30,8 @@ const OFFER_PHOTO_ID: Record<string, string> = {
   gonaughty: "photo-1518621736915-611b06952358",
   fremdgehen69: "photo-1465495966091-b86d1c68c461",
   beijosquentes: "photo-1516589178581-6cd7833ae3b2",
+  hookupfinder: "photo-1531123897727-8f129e1688ce",
+  horucisused: "photo-1502823403499-6ccfcf4fb453",
 };
 
 const DEFAULT_LANDING_ACCENTS = {
@@ -102,6 +104,14 @@ const OFFER_LANDING_ACCENTS: Record<string, { wide: string; side: string }> = {
   beijosquentes: {
     wide: "photo-1522673607800-1d9837241f65",
     side: "photo-1544005313-94ddf0286df2",
+  },
+  hookupfinder: {
+    wide: "photo-1529626455594-4ff0802cfb7e",
+    side: "photo-1524250502761-1ac6f2e30d43",
+  },
+  horucisused: {
+    wide: "photo-1512428559087-560fa5ceab42",
+    side: "photo-1509967419530-da38b4704bc6",
   },
 };
 

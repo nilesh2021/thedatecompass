@@ -8,6 +8,8 @@ import { franceGoDestinations } from "@/data/countries/france";
 import { ukGoDestinations } from "@/data/countries/uk";
 import { germanyGoDestinations } from "@/data/germanyOffers";
 import { beijosquentesGoDestinations } from "@/data/beijosquentesOffers";
+import { hookupfinderGoDestinations } from "@/data/hookupfinderOffers";
+import { horucisusedGoDestinations } from "@/data/horucisusedOffers";
 import { sinpartyGoDestinations } from "@/data/sinpartyOffers";
 import { singleflirtGoDestinations } from "@/data/singleflirtOffers";
 import { usaGoDestinations } from "@/data/usaOffers";
@@ -16,6 +18,8 @@ import { extraGoDestinations } from "@/data/extraGoDestinations";
 const GO_DESTINATION_MAPS: readonly Record<string, string>[] = [
   extraGoDestinations,
   beijosquentesGoDestinations,
+  hookupfinderGoDestinations,
+  horucisusedGoDestinations,
   sinpartyGoDestinations,
   singleflirtGoDestinations,
   usaGoDestinations,

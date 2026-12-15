@@ -82,6 +82,8 @@ const PUBLIC_ROUTES: string[] = [
   "/offers/gonaughty-australia",
   "/offers/gay-dating-sites",
   "/offers/grannyhunter",
+  "/offers/hookupfinder",
+  "/offers/horucisused",
   "/offers/manfinder",
   "/offers/gay-dating-usa",
   "/offers/milf-dating",
