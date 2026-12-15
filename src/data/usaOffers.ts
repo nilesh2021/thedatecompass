@@ -212,6 +212,30 @@ export const usaOffers: UsaOffer[] = [
   },
 ];
 
+/**
+ * Visible order on /usa (cards and comparison table). `usaOffers` above keeps
+ * its original order because it also feeds the page's ItemList schema.
+ */
+const USA_DISPLAY_ORDER = [
+  "cheekycrush",
+  "realsexclub",
+  "manfinder",
+  "grannyhunter",
+  "gaybloom",
+  "milffinder",
+  "naughtycharm",
+  "transdate",
+] as const;
+
+export const usaOffersDisplayOrder: UsaOffer[] = [...usaOffers].sort(
+  (a, b) =>
+    USA_DISPLAY_ORDER.indexOf(a.slug as (typeof USA_DISPLAY_ORDER)[number]) -
+    USA_DISPLAY_ORDER.indexOf(b.slug as (typeof USA_DISPLAY_ORDER)[number]),
+);
+
+/** Top 3 picks box on /usa (order matters). */
+export const USA_TOP_PICK_SLUGS = ["cheekycrush", "realsexclub", "manfinder"] as const;
+
 export const featuredUsaOffers = usaOffers.filter((offer) => offer.featured);
 
 export const usaCategories = [

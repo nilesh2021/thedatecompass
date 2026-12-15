@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ShieldCheck, Sparkles } from "lucide-react";
 import CountryAffiliateDisclaimer from "@/components/country/common/CountryAffiliateDisclaimer";
 import CountrySectionHeading from "@/components/country/common/CountrySectionHeading";
 import UsaAffiliateLink from "@/components/country/usa/UsaAffiliateLink";
-import { getUsaReviewHref, type UsaOffer } from "@/data/usaOffers";
+import { USA_VISIT_BUTTON } from "@/components/country/usa/usaButtons";
+import { USA_TOP_PICK_SLUGS, getUsaReviewHref, type UsaOffer } from "@/data/usaOffers";
 
 type USAOffersProps = {
   offers: UsaOffer[];
@@ -119,7 +120,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
   return (
     <section
       id="offers"
-      className="relative scroll-mt-20 px-6 py-20 sm:px-8 lg:px-12"
+      className="relative scroll-mt-20 px-6 py-10 sm:px-8 sm:py-20 lg:px-12"
     >
       {/* Background ambient lighting */}
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,#0c1230,#141a3d_60%,#0c1230)]" />
@@ -213,10 +214,10 @@ export default function USAOffers({ offers }: USAOffersProps) {
           id="usa-offers-grid"
           role="tabpanel"
           aria-labelledby={activeTabButtonId}
-          className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-6 grid gap-5 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {displayedOffers.map((offer) => {
-            const isFeatured = Boolean(offer.featured);
+            const isFeatured = USA_TOP_PICK_SLUGS.some((slug) => slug === offer.slug);
             const reviewHref = offer.guideHref ?? getUsaReviewHref(offer);
             const reviewLabel = offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
             const keyFocus = offer.keyFocus;
@@ -232,12 +233,14 @@ export default function USAOffers({ offers }: USAOffersProps) {
               >
                 {/* Visual Image & Floating Badges */}
                 <div>
-                  <div className="relative h-56 overflow-hidden rounded-t-3xl bg-ink-soft">
+                  <div className="relative h-44 overflow-hidden rounded-t-3xl bg-ink-soft sm:h-56">
                     <Image
                       src={offer.image}
                       alt={`${offer.name} — ${offer.category} platform listed for USA visitors`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      quality={70}
+                      loading="lazy"
                       className="object-cover object-top transition duration-700 group-hover:scale-105"
                     />
 
@@ -277,7 +280,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-6">
+                  <div className="p-5 sm:p-6">
                     {/* Offer Name */}
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="font-serif text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-brand-rose-soft">
@@ -301,14 +304,14 @@ export default function USAOffers({ offers }: USAOffersProps) {
                     </div>
 
                     {keyFocus ? (
-                      <p className="mt-3 text-xs font-medium text-white/75">
+                      <p className="mt-3 text-sm font-medium text-white/80">
                         <span className="text-white/60">Key focus: </span>
                         {keyFocus}
                       </p>
                     ) : null}
 
                     {/* Description */}
-                    <p className="mt-4 text-sm leading-relaxed text-white/65 line-clamp-3">
+                    <p className="mt-4 text-base leading-relaxed text-white/70 line-clamp-3">
                       {offer.description}
                     </p>
 
@@ -316,7 +319,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
                       {reviewHref ? (
                         <Link
                           href={reviewHref}
-                          className="text-sm font-semibold text-brand-rose-soft underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
+                          className="inline-flex min-h-11 items-center text-base font-semibold text-brand-rose-soft underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
                         >
                           {reviewLabel}
                         </Link>
@@ -330,19 +333,14 @@ export default function USAOffers({ offers }: USAOffersProps) {
                 </div>
 
                 {/* Card Footer & Direct Affiliate CTA */}
-                <div className="p-6 pt-0">
+                <div className="p-5 pt-0 sm:p-6 sm:pt-0">
                   <UsaAffiliateLink
                     href={offer.href}
                     offerName={offer.name}
-                    placement="card"
-                    className="group/btn flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
+                    placement="usa_offer_card"
+                    className={USA_VISIT_BUTTON}
                   >
-                    <span className="flex w-full items-center justify-center gap-2">
-                      <span>Open offer</span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/25 text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
-                        <ArrowUpRight size={16} aria-hidden />
-                      </span>
-                    </span>
+                    {`Visit ${offer.name}`}
                   </UsaAffiliateLink>
 
                   <p className="mt-2.5 text-center text-xs tracking-wide text-white/70">

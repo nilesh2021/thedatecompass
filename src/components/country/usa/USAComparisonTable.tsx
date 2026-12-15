@@ -29,7 +29,12 @@ import {
   usaOffers,
 } from "@/data/usaOffers";
 import CountrySectionHeading from "@/components/country/common/CountrySectionHeading";
+import { ChevronDown } from "lucide-react";
 import UsaAffiliateLink from "@/components/country/usa/UsaAffiliateLink";
+import {
+  USA_VISIT_BUTTON,
+  USA_VISIT_BUTTON_TABLE,
+} from "@/components/country/usa/usaButtons";
 
 function usaAvailabilityLabel(country?: string): string {
   return country === "USA" ? "Yes" : "—";
@@ -869,10 +874,12 @@ export default function USAComparisonTable({
                       <UsaAffiliateLink
                         href={offer.href}
                         offerName={offer.name}
-                        placement="table"
+                        placement="usa_comparison_table"
                         compact
-                        className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:border-brand-rose/50 hover:bg-brand-rose/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
-                      />
+                        className={USA_VISIT_BUTTON_TABLE}
+                      >
+                        {`Visit ${offer.name}`}
+                      </UsaAffiliateLink>
                     </td>
                   </tr>
                 );
@@ -881,63 +888,75 @@ export default function USAComparisonTable({
           </table>
         </div>
 
-        {/* Mobile cards */}
-        <ul className="mt-10 space-y-4 md:hidden">
-          {offers.map((offer) => {
-            const reviewHref = offer.guideHref ?? getUsaReviewHref(offer);
-            const reviewLabel = offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
-            return (
-              <li
-                key={offer.name}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-              >
-                <h3 className="font-serif text-xl font-bold text-white">
-                  {offer.name}
-                </h3>
-                <dl className="mt-4 space-y-3 text-sm">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-white/50">Category</dt>
-                    <dd className="text-right font-medium text-white/80">
-                      {offer.category}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-white/50">Available in USA</dt>
-                    <dd className="text-right font-medium text-white/80">
-                      {usaAvailabilityLabel(offer.country)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/50">Key focus</dt>
-                    <dd className="mt-1 text-white/75">
-                      {keyFocusForOffer(offer)}
-                    </dd>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    <div>
-                      <dt className="sr-only">Review</dt>
-                      <dd>
-                        {reviewHref ? (
-                          <Link href={reviewHref} className={`text-sm ${usaReviewLinkClass}`}>
-                            {reviewLabel}
-                          </Link>
-                        ) : (
-                          <span className="text-sm text-white/45">Review —</span>
-                        )}
+        {/* Mobile: same comparison content, collapsed so the cards above lead. */}
+        <details className="group mt-8 rounded-2xl border border-white/10 bg-white/[0.03] md:hidden">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+            Compare side by side
+            <ChevronDown
+              size={20}
+              className="shrink-0 text-brand-rose-soft transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <ul className="space-y-4 px-4 pb-4">
+            {offers.map((offer) => {
+              const reviewHref = offer.guideHref ?? getUsaReviewHref(offer);
+              const reviewLabel = offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
+              return (
+                <li
+                  key={offer.name}
+                  className="rounded-2xl border border-white/10 bg-[#0c1230]/60 p-5"
+                >
+                  <h3 className="font-serif text-xl font-bold text-white">
+                    {offer.name}
+                  </h3>
+                  <dl className="mt-4 space-y-3 text-base">
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-white/60">Category</dt>
+                      <dd className="text-right font-medium text-white/85">
+                        {offer.category}
                       </dd>
                     </div>
-                    <UsaAffiliateLink
-                      href={offer.href}
-                      offerName={offer.name}
-                      placement="table"
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-rose px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
-                    />
-                  </div>
-                </dl>
-              </li>
-            );
-          })}
-        </ul>
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-white/60">Available in USA</dt>
+                      <dd className="text-right font-medium text-white/85">
+                        {usaAvailabilityLabel(offer.country)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-white/60">Key focus</dt>
+                      <dd className="mt-1 text-white/80">
+                        {keyFocusForOffer(offer)}
+                      </dd>
+                    </div>
+                    <div className="space-y-3 border-t border-white/10 pt-4">
+                      <div>
+                        <dt className="sr-only">Review</dt>
+                        <dd>
+                          {reviewHref ? (
+                            <Link href={reviewHref} className={`inline-flex min-h-11 items-center text-base ${usaReviewLinkClass}`}>
+                              {reviewLabel}
+                            </Link>
+                          ) : (
+                            <span className="text-base text-white/45">Review —</span>
+                          )}
+                        </dd>
+                      </div>
+                      <UsaAffiliateLink
+                        href={offer.href}
+                        offerName={offer.name}
+                        placement="usa_comparison_table"
+                        className={USA_VISIT_BUTTON}
+                      >
+                        {`Visit ${offer.name}`}
+                      </UsaAffiliateLink>
+                    </div>
+                  </dl>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
 
         <p className="mt-8 text-center text-xs leading-relaxed text-white/55 sm:text-sm">
           TheDateCompass may earn a commission when visitors use certain links.

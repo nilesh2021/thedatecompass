@@ -7,12 +7,13 @@ import Image from "next/image";
 import CountryFaqSection from "@/components/country/common/CountryFaqSection";
 import USAComparisonTable from "@/components/country/usa/USAComparisonTable";
 import USAOffers from "@/components/country/usa/USAOffers";
-import { USA_PAGE_LAST_UPDATED, usaOffers } from "@/data/usaOffers";
+import UsaTopPicks from "@/components/country/usa/UsaTopPicks";
+import { USA_PAGE_LAST_UPDATED, usaOffers, usaOffersDisplayOrder } from "@/data/usaOffers";
 import { getHubSeo } from "@/lib/pageSeo";
 import { hubAlternates } from "@/lib/countryHubs";
 import CountryHubLinks from "@/components/country/common/CountryHubLinks";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
-import { CheckCircle2, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { CheckCircle2, Clock, ShieldCheck, Users } from "lucide-react";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/usa`;
@@ -262,18 +263,13 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const heroStats = [
+const heroBadges = [
+  { text: `${usaOffers.length} sites compared`, icon: Users },
+  { text: "Free to compare", icon: CheckCircle2 },
+  { text: "18+ only", icon: ShieldCheck },
   {
-    label: "Platforms Listed",
-    value: "Casual to mature",
-    icon: Sparkles,
-  },
-  { label: "Cost to Compare", value: "Free", icon: CheckCircle2 },
-  { label: "Audience", value: "Adults 18+", icon: ShieldCheck },
-  {
-    label: "Page Updated",
-    value: USA_PAGE_LAST_UPDATED.label,
-    icon: Users,
+    text: `Updated ${USA_PAGE_LAST_UPDATED.label.replace("September", "Sept")}`,
+    icon: Clock,
   },
 ];
 
@@ -369,31 +365,25 @@ export default function UsaPage() {
 
             </div>
 
-            {/* Quick Stats Bar */}
-            <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-14 sm:grid-cols-4 sm:gap-4">
-              {heroStats.map((stat) => {
-                const IconComponent = stat.icon;
+            {/* Quick facts */}
+            <ul className="mt-8 flex flex-wrap justify-center gap-2 sm:mt-10 sm:gap-3">
+              {heroBadges.map((badge) => {
+                const IconComponent = badge.icon;
                 return (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-colors hover:border-white/20 sm:p-4"
+                  <li
+                    key={badge.text}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-sm font-semibold text-white"
                   >
                     <IconComponent
-                      size={18}
-                      className="mb-1.5 hidden text-brand-rose-soft sm:block"
+                      size={16}
+                      className="text-brand-rose-soft"
                       aria-hidden
                     />
-                    <span className="text-sm font-bold text-white sm:text-base">
-                      {stat.value}
-                    </span>
-                    <span className="text-xs font-medium tracking-wide text-white/70">
-                      {stat.label}
-                    </span>
-                  </div>
+                    {badge.text}
+                  </li>
                 );
               })}
-            </div>
-
+            </ul>
             <p className="mx-auto mt-5 max-w-xl text-xs leading-5 text-white/70 sm:mt-6">
               18+ only. TheDateCompass contains sponsored links. Selecting an
               offer redirects you to an independent third-party provider site.
@@ -402,9 +392,11 @@ export default function UsaPage() {
         </section>
 
         {/* -------- OFFERS SECTION (Unified Tabs + Modern Grid) -------- */}
-        <USAOffers offers={usaOffers} />
+        <UsaTopPicks offers={usaOffers} />
 
-        <USAComparisonTable offers={usaOffers} />
+        <USAOffers offers={usaOffersDisplayOrder} />
+
+        <USAComparisonTable offers={usaOffersDisplayOrder} />
 
         <CountryFaqSection
           variant="usa"

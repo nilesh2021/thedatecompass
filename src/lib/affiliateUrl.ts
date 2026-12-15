@@ -15,6 +15,10 @@ export const GO_PLACEMENTS = [
   "lp_end",
   "lp_popup",
   "geo_top",
+  // /usa page (standardized names, also sent as the GA4 `placement` value)
+  "top_picks",
+  "usa_offer_card",
+  "usa_comparison_table",
 ] as const;
 
 const GO_PLACEMENT_SET: ReadonlySet<string> = new Set(GO_PLACEMENTS);

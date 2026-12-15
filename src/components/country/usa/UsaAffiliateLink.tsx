@@ -8,7 +8,15 @@ import { trackAffiliateClick } from "@/lib/analytics";
 type UsaAffiliateLinkProps = {
   href: string;
   offerName: string;
-  placement: "card" | "table" | "lp_hero" | "lp_end" | "geo_top";
+  placement:
+    | "card"
+    | "table"
+    | "lp_hero"
+    | "lp_end"
+    | "geo_top"
+    | "top_picks"
+    | "usa_offer_card"
+    | "usa_comparison_table";
   country?: "usa" | "germany" | "france" | "canada" | "australia" | "uk" | "denmark";
   className?: string;
   children?: ReactNode;
