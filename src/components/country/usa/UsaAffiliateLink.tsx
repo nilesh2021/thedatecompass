@@ -25,6 +25,11 @@ export default function UsaAffiliateLink({
   compact = false,
 }: UsaAffiliateLinkProps) {
   const label = children ?? (compact ? "Visit" : `Visit ${offerName}`);
+  // Accessible name starts with the visible text (WCAG 2.5.3 label in name).
+  const visibleText = typeof label === "string" ? label : "Visit";
+  const ariaLabel = visibleText.includes(offerName)
+    ? `${visibleText} (opens in new tab)`
+    : `${visibleText} ${offerName} (opens in new tab)`;
 
   return (
     <TrackedAffiliateLink
@@ -34,7 +39,7 @@ export default function UsaAffiliateLink({
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"
       onClick={() => trackAffiliateClick(offerName, placement, country)}
-      aria-label={`Visit ${offerName} on external site (opens in new tab)`}
+      aria-label={ariaLabel}
       className={className}
     >
       {label}

@@ -14,6 +14,7 @@ import { transDateOffer } from "@/data/transDateDatingOffers";
 import { fetishPartnerCountryPages } from "@/data/fetishPartnerCountryPages";
 import { fuckFinderCountryPages } from "@/data/fuckFinderCountryPages";
 import { manfinderCountryPages } from "@/data/manfinderCountryPages";
+import { realSexClubCountryPages } from "@/data/realSexClubCountryPages";
 import { usaOffers } from "@/data/usaOffers";
 import { hubOgLocale, isHubSlug } from "@/lib/countryHubs";
 
@@ -27,7 +28,8 @@ export type OgLocale =
   | "en_CA"
   | "de_DE"
   | "fr_FR"
-  | "da_DK";
+  | "da_DK"
+  | "pt_PT";
 
 const DESC_MIN = 120;
 const DESC_MAX = 155;
@@ -62,6 +64,7 @@ export function ogLocaleForCountry(country?: string): OgLocale {
   if (key === "australia" || key === "au") return "en_AU";
   if (key === "canada" || key === "ca") return "en_CA";
   if (key === "de" || key === "deutsch" || key === "deutschland") return "de_DE";
+  if (key === "pt" || key === "portugal") return "pt_PT";
   return "en_US";
 }
 
@@ -170,6 +173,10 @@ const INDEXABLE_OFFERS = new Set([
   "/offers/realsexclub-denmark",
   "/offers/gonaughty-australia",
   "/offers/transdate-dating-sites",
+  "/offers/hookupfinder",
+  "/offers/horucisused",
+  "/offers/wannahookup",
+  "/pt/beijosquentes",
   "/usa/gaybloom",
   "/de/fremdgehen69",
   "/de/fetishpartner",
@@ -177,6 +184,7 @@ const INDEXABLE_OFFERS = new Set([
   ...fetishPartnerCountryPages.map((page) => page.path),
   ...fuckFinderCountryPages.map((page) => page.path),
   ...manfinderCountryPages.map((page) => page.path),
+  ...realSexClubCountryPages.map((page) => page.path),
 ]);
 
 const brandPages: BrandPage[] = [
@@ -279,6 +287,34 @@ const brandPages: BrandPage[] = [
     category: fetishPartnerCanada?.category,
     localeHint: "canada",
   },
+  {
+    path: "/offers/hookupfinder",
+    brand: "HookUpFinder",
+    country: "South Africa",
+    category: "Casual dating",
+  },
+  {
+    path: "/offers/horucisused",
+    brand: "Horúci Sused",
+    country: "Slovakia",
+    category: "Casual dating",
+  },
+  {
+    path: "/offers/wannahookup",
+    brand: "WannaHookup",
+    country: "USA",
+    category: "Casual dating",
+    localeHint: "usa",
+  },
+  {
+    path: "/pt/beijosquentes",
+    brand: "BeijosQuentes",
+    country: "Portugal",
+    category: "Encontros casuais",
+    localeHint: "pt",
+    description:
+      "Descobre o BeijosQuentes em Portugal para maiores de 18 anos. Registo gratuito para chat e encontros casuais em Lisboa, Porto, Braga, Coimbra e Faro.",
+  },
   ...fetishPartnerCountryPages.map((page) => ({
     path: page.path,
     brand: "FetishPartner",
@@ -298,6 +334,15 @@ const brandPages: BrandPage[] = [
     country: page.ui.country,
     category: "Gay dating",
     german: false,
+  })),
+  ...realSexClubCountryPages.map((page) => ({
+    path: page.path,
+    brand: "RealSexClub",
+    country: page.areaServedCountry,
+    category: "Adult dating",
+    german: page.hreflang.startsWith("de"),
+    localeHint: page.countryToken,
+    description: page.description,
   })),
 ];
 

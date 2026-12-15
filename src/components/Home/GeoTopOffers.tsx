@@ -63,7 +63,7 @@ function GeoTopOffersFor({ country }: { country: string }) {
                 </div>
 
                 <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#ff2d87]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff2d87]">
                     {offer.category}
                   </p>
                   <h3 className="mt-2 text-2xl font-extrabold tracking-tight">
@@ -74,6 +74,9 @@ function GeoTopOffersFor({ country }: { country: string }) {
                   </p>
                   <span className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#ff2d87] px-6 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition group-hover:brightness-110">
                     Open offer
+                  </span>
+                  <span className="mt-2.5 block text-center text-xs text-cream/70">
+                    18+ · Sponsored link · Opens provider site
                   </span>
                 </div>
               </TrackedAffiliateLink>

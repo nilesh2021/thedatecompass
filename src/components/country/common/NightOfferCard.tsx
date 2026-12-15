@@ -84,24 +84,24 @@ function NightOfferCardV2({
           />
           <div className="absolute left-3 top-3 flex gap-2">
             {featured ? (
-              <span className="rounded-full bg-[#ff2d87] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              <span className="rounded-full bg-[#ff2d87] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
                 {featuredLabel}
               </span>
             ) : null}
-            <span className="rounded-full bg-[#0c1230]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            <span className="rounded-full bg-[#0c1230]/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
               18+
             </span>
           </div>
         </div>
         <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
           {kicker ? (
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-cream/80">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-cream/80">
               {kicker}
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h3 className="text-2xl font-extrabold tracking-tight sm:text-[1.65rem]">{name}</h3>
-            <span className="rounded-full border border-[#ff2d87]/40 bg-[#ff2d87]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ff8aa8]">
+            <span className="rounded-full border border-[#ff2d87]/40 bg-[#ff2d87]/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#ff8aa8]">
               {category}
             </span>
           </div>
@@ -181,17 +181,17 @@ export default function NightOfferCard(props: NightOfferCardProps) {
             className="absolute inset-0 bg-gradient-to-t from-[#141a3d] via-transparent to-transparent"
             aria-hidden="true"
           />
-          <span className="absolute left-3 top-3 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
             18+
           </span>
         </div>
         <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
           {kicker ? (
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-cream/75">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-cream/75">
               {kicker}
             </p>
           ) : null}
-          <p className="text-[10px] font-bold uppercase tracking-wider text-[#ff2d87]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff2d87]">
             {category}
           </p>
           <h3 className="mt-2 text-2xl font-extrabold tracking-tight">{name}</h3>

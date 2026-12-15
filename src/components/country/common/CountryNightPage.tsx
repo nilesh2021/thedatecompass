@@ -1,3 +1,4 @@
+import Flag from "@/components/common/Flag";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -14,7 +15,7 @@ const pillLinkClass =
   "inline-flex items-center rounded-full border border-[#ff2d87]/35 bg-[#141a3d] px-4 py-2.5 text-sm font-bold tracking-wide text-cream transition duration-200 hover:bg-[#ff2d87] hover:text-white";
 
 const heroCtaClass =
-  "group inline-flex items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110";
+  "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110";
 
 const offerBandStyle = {
   background:
@@ -122,7 +123,7 @@ export default function CountryNightPage({
       className={
         v2
           ? "mt-7 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center"
-          : "mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+          : "mt-8 flex flex-col items-stretch gap-4 sm:mt-10 sm:flex-row sm:items-center"
       }
     >
       {ctaHref.startsWith("/go/") ? (
@@ -169,10 +170,20 @@ export default function CountryNightPage({
               }}
             />
             <div
-              className={`relative mx-auto grid max-w-7xl items-center px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20 ${v2 ? "gap-8 py-8 sm:py-14" : "gap-12 py-16"}`}
+              className={`relative mx-auto grid max-w-7xl items-center px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20 ${v2 ? "gap-8 py-8 sm:py-14" : "gap-8 py-10 sm:gap-12 sm:py-16"}`}
             >
               {v2 ? (
                 <div>
+                  <div className="relative mb-6 h-40 overflow-hidden rounded-2xl border border-[#ff2d87]/30 sm:h-56 lg:hidden">
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 1px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c1230]/80 via-transparent to-transparent" aria-hidden />
+                </div>
                   <p className="mb-4 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff5ca3]">
                     <span className="h-px w-10 bg-[#ff2d87]" aria-hidden />
                     {eyebrow}
@@ -198,11 +209,21 @@ export default function CountryNightPage({
                 </div>
               ) : (
                 <div>
-                  <p className="mb-6 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff2d87]">
+                  <div className="relative mb-6 h-40 overflow-hidden rounded-2xl border border-[#ff2d87]/30 sm:h-56 lg:hidden">
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 1px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c1230]/80 via-transparent to-transparent" aria-hidden />
+                </div>
+                  <p className="mb-4 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff2d87] sm:mb-6">
                     <span className="h-px w-10 bg-[#ff2d87]" aria-hidden />
                     {eyebrow}
                   </p>
-                  <h1 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.045em] md:text-6xl">
+                  <h1 className="text-4xl font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-5xl md:text-6xl">
                     {title}
                   </h1>
                   {subtitle ? (
@@ -211,13 +232,13 @@ export default function CountryNightPage({
                     </p>
                   ) : null}
                   {lastUpdated ? (
-                    <p className="mt-4 text-sm text-cream/55">{lastUpdated}</p>
+                    <p className="mt-4 text-sm text-cream/70">{lastUpdated}</p>
                   ) : null}
-                  <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-cream/68">
+                  <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-cream/78 sm:mt-7 sm:text-lg">
                     {lede}
                   </p>
                   {note ? (
-                    <p className="mt-4 max-w-xl text-sm leading-7 text-cream/55">{note}</p>
+                    <p className="mt-4 max-w-xl text-sm leading-7 text-cream/70">{note}</p>
                   ) : null}
                   {heroCta}
                 </div>
@@ -229,7 +250,7 @@ export default function CountryNightPage({
                     alt={imageAlt}
                     width={1200}
                     height={800}
-                    priority={!v2}
+                    priority={false}
                     sizes={v2 ? "(min-width: 1024px) 600px, 1px" : undefined}
                     className="h-[520px] w-full object-cover object-top transition duration-700 group-hover:scale-[1.05]"
                   />
@@ -255,7 +276,7 @@ export default function CountryNightPage({
               </div>
               {offerBanner}
               <div className={`mt-8 grid sm:mt-10 sm:grid-cols-2 xl:grid-cols-3 ${v2 ? "gap-4 sm:gap-6" : "gap-5"}`}>{offers}</div>
-              <p className={`mx-auto mt-10 max-w-3xl text-center text-xs leading-6 ${v2 ? "text-cream/70" : "text-cream/45"}`}>
+              <p className={`mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-cream/70`}>
                 {disclaimer}
               </p>
               {afterOffers}
@@ -340,7 +361,7 @@ export default function CountryNightPage({
                   {countries.map((country) => (
                     <li key={country.href}>
                       <Link href={country.href} className={pillLinkClass}>
-                        {country.flag} {country.label}
+                        <span className="inline-flex items-center gap-2"><Flag emoji={country.flag} />{country.label}</span>
                       </Link>
                     </li>
                   ))}

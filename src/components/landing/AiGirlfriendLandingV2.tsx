@@ -35,7 +35,7 @@ const REL = "sponsored nofollow noopener noreferrer";
 
 function PaceBadge({ pace }: { pace: string }) {
   return (
-    <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
+    <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
       <span aria-hidden>🔥</span>
       {pace}
     </span>
@@ -129,7 +129,7 @@ export default function AiGirlfriendLandingV2() {
             >
               <CompanionMedia companion={featured} priority />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0710] via-[#0a0710]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#0a0710]/20 lg:to-[#0a0710]" />
-              <span className="absolute left-4 top-4 z-10 rounded-full bg-brand-rose px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
+              <span className="absolute left-4 top-4 z-10 rounded-full bg-brand-rose px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white">
                 Live
               </span>
               <div className="absolute inset-x-0 bottom-0 z-10 p-5 lg:hidden">

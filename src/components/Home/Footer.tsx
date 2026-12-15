@@ -1,3 +1,4 @@
+import Flag from "@/components/common/Flag";
 import Link from "next/link";
 import BrandLogo from "@/components/Home/BrandLogo";
 import { availableCountries } from "@/data/countries";
@@ -21,10 +22,10 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
             <BrandLogo dark icon="heart" />
             <span className="hidden h-4 w-px bg-white/15 sm:block" />
             <div className="flex gap-1.5">
-              <span className="rounded-full border border-[#E83E9B]/30 bg-[#E83E9B]/10 px-2 py-0.5 text-[10px] font-medium text-pink-300">
+              <span className="rounded-full border border-[#E83E9B]/30 bg-[#E83E9B]/10 px-2 py-0.5 text-[11px] font-medium text-pink-300">
                 18+
               </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-white/60">
+              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-white/60">
                 Affiliate
               </span>
             </div>
@@ -37,7 +38,7 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
                 href={`/${country.slug}`}
                 className="text-white/55 transition hover:text-[#E83E9B]"
               >
-                {country.flag} {country.name}
+                <span className="inline-flex items-center gap-2"><Flag emoji={country.flag} />{country.name}</span>
               </Link>
             ))}
             {Object.values(LOCAL_HUBS).map((hub) => (

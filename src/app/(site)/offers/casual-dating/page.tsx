@@ -1,5 +1,4 @@
-import Script from "next/script";
-
+import OnInteractionScript from "@/components/common/OnInteractionScript";
 import CasualDatingLanding from "@/components/landing/CasualDatingLanding";
 import FixedOfferCta from "@/components/landing/FixedOfferCta";
 import type { Metadata } from "next";
@@ -78,14 +77,10 @@ export default function CasualDatingPage() {
         ctaLabel="Visit FuckFinder →"
       />
 
-      <Script id="fuckfinder-popup-config" strategy="afterInteractive">
-        {`var ad_idzone = "3589177346",
-ad_popup_fallback = false,
-ad_popup_force = false;`}
-      </Script>
-      <Script
+      {/* Ad popup script loads only after the first real interaction. */}
+      <OnInteractionScript
         src="https://a.magsrv.com/popup.js"
-        strategy="afterInteractive"
+        inline={`var ad_idzone = "3589177346", ad_popup_fallback = false, ad_popup_force = false;`}
       />
 
       <script

@@ -31,7 +31,7 @@ export default function RelatedOffers({ path }: { path?: string }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="block rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:border-[#E83E9B]/50"
+                    className="block rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:border-[#ff2d87]/50"
                   >
                     <span className="block font-semibold">{item.name}</span>
                     <span className="mt-1 block text-sm text-white/55">
@@ -46,7 +46,7 @@ export default function RelatedOffers({ path }: { path?: string }) {
         ) : null}
         {moreReviews ? (
           <p className={items.length > 0 ? "mt-6 text-sm" : "text-sm"}>
-            <Link href={moreReviews.href} className="font-semibold text-[#E83E9B] hover:underline">
+            <Link href={moreReviews.href} className="font-semibold text-[#ff2d87] hover:underline">
               More reviews in {moreReviews.name}
             </Link>
           </p>

@@ -28,7 +28,7 @@ const featured = dreamzCompanions.find((c) => c.featured) ?? dreamzCompanions[0]
 
 function PaceBadge({ pace }: { pace: string }) {
   return (
-    <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg">
+    <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-lg">
       <span aria-hidden>🔥</span>
       {pace}
     </span>
@@ -224,14 +224,14 @@ export default function AiGirlfriendLanding() {
               <div className="relative aspect-[3/4] bg-[#0d0d12]">
                 <CompanionMedia companion={featured} priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <span className="absolute right-2 top-2 z-10 rounded-full bg-brand-rose px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+                <span className="absolute right-2 top-2 z-10 rounded-full bg-brand-rose px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                   Live
                 </span>
                 <div className="absolute inset-x-0 bottom-0 z-10 p-2.5">
                   <p className="text-xs font-bold text-white">
                     {featured.name}, {featured.age}
                   </p>
-                  <p className="text-[10px] text-white/70">Tap to chat →</p>
+                  <p className="text-[11px] text-white/70">Tap to chat →</p>
                 </div>
               </div>
             </a>

@@ -5,7 +5,7 @@ const unsplash = (id: string, width = 1600) =>
 
 export const germanyPageVisuals = {
   hero: {
-    src: unsplash("photo-1528728329032-2972f65dfb3f", 2200),
+    src: unsplash("photo-1528728329032-2972f65dfb3f", 1600),
     alt: "Berlin skyline and Fernsehturm at night",
   },
   og: unsplash("photo-1560969184-10fe8719e047", 1200),

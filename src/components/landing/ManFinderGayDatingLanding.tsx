@@ -68,7 +68,7 @@ export default function ManFinderGayDatingLanding() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#0a0709] font-sans text-[#f6f1ee]">
       {/* Top bar */}
-      <div className="relative z-20 border-b border-white/10 bg-[#0a0709]/80 backdrop-blur-md">
+      <div className="relative z-20 border-b border-white/10 bg-[#0a0709]/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
           <ManFinderLogo size="sm" />
           <a
@@ -78,7 +78,7 @@ export default function ManFinderGayDatingLanding() {
             onClick={() =>
               trackAffiliateClick(manFinderOffer.name, "lp_hero")
             }
-            className="hidden text-[10px] font-bold uppercase tracking-[0.22em] text-white/55 transition hover:text-[#ff6b93] sm:inline"
+            className="hidden text-[11px] font-bold uppercase tracking-[0.22em] text-white/55 transition hover:text-[#ff6b93] sm:inline"
           >
             Open ManFinder →
           </a>
@@ -89,7 +89,7 @@ export default function ManFinderGayDatingLanding() {
       <section className="relative">
         <div className="mx-auto grid min-h-[720px] max-w-6xl lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col justify-center px-5 py-16 lg:px-8 lg:py-24">
-            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#c82a5c]/40 bg-[#c82a5c]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#ff6b93]">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#c82a5c]/40 bg-[#c82a5c]/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff6b93]">
               Gay dating · Adults 18+
             </p>
 
@@ -110,7 +110,7 @@ export default function ManFinderGayDatingLanding() {
               {signals.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-white/55"
+                  className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-white/55"
                 >
                   {item}
                 </span>
@@ -121,7 +121,7 @@ export default function ManFinderGayDatingLanding() {
               <ExploreCta label="Explore ManFinder" placement="lp_hero" />
             </div>
 
-            <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/30">
+            <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-white/30">
               External destination · Affiliate disclosure
             </p>
           </div>
@@ -136,8 +136,8 @@ export default function ManFinderGayDatingLanding() {
               className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0709] via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:via-[#0a0709]/20 lg:to-[#0a0709]" />
-            <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-black/45 px-5 py-4 backdrop-blur-md">
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#ff6b93]">
+            <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-black/45 px-5 py-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff6b93]">
                 ManFinder
               </p>
               <p className="mt-1 text-sm text-white/75">
@@ -152,7 +152,7 @@ export default function ManFinderGayDatingLanding() {
       <section className="border-y border-white/10 bg-[#120b10]">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:px-8">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
               A focused dating experience
             </p>
             <h2 className="mt-4 text-3xl font-black uppercase leading-[1.05] tracking-tight sm:text-4xl">
@@ -185,7 +185,7 @@ export default function ManFinderGayDatingLanding() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
                 Why explore
               </p>
               <h2 className="mt-3 text-3xl font-black uppercase tracking-tight sm:text-4xl">
@@ -234,7 +234,7 @@ export default function ManFinderGayDatingLanding() {
 
           <div className="flex items-center bg-[#0e090c] px-5 py-16 lg:px-14">
             <div className="max-w-xl">
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
                 Online gay dating
               </p>
               <h2 className="mt-4 text-3xl font-black uppercase leading-tight tracking-tight sm:text-4xl">
@@ -265,7 +265,7 @@ export default function ManFinderGayDatingLanding() {
       {/* SEO CONTENT */}
       <section className="px-5 py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
             Explore your options
           </p>
           <h2 className="mt-4 text-3xl font-black uppercase tracking-tight sm:text-4xl">
@@ -308,8 +308,8 @@ export default function ManFinderGayDatingLanding() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0709] via-[#0a0709]/40 to-transparent" />
 
           <div className="relative mx-auto flex min-h-[520px] max-w-6xl items-center px-5 py-20 lg:px-8">
-            <div className="max-w-2xl rounded-3xl border border-white/10 bg-black/35 p-8 backdrop-blur-md sm:p-12">
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
+            <div className="max-w-2xl rounded-3xl border border-white/10 bg-black/35 p-8 sm:p-12">
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff6b93]">
                 Your next connection could be closer than you think
               </p>
               <h2 className="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
@@ -331,7 +331,7 @@ export default function ManFinderGayDatingLanding() {
       </section>
 
       <footer className="px-5 py-8">
-        <p className="mx-auto max-w-5xl text-center text-[10px] leading-5 text-white/25">
+        <p className="mx-auto max-w-5xl text-center text-[11px] leading-5 text-white/25">
           Affiliate disclosure: TheDateCompass may earn a commission if you
           visit ManFinder through links on this page. Adults 18+ only.
           Availability, features, and terms are determined by the destination

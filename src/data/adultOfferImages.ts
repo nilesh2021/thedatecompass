@@ -6,7 +6,7 @@
 type UnsplashOpts = { w?: number; h?: number; q?: number };
 
 export function unsplashPhoto(photoId: string, opts: UnsplashOpts = {}): string {
-  const { w = 900, h, q = 80 } = opts;
+  const { w = 800, h, q = 78 } = opts;
   let url = `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${w}&q=${q}`;
   if (h != null) url += `&h=${h}`;
   return url;
@@ -32,6 +32,7 @@ const OFFER_PHOTO_ID: Record<string, string> = {
   beijosquentes: "photo-1516589178581-6cd7833ae3b2",
   hookupfinder: "photo-1531123897727-8f129e1688ce",
   horucisused: "photo-1502823403499-6ccfcf4fb453",
+  wannahookup: "photo-1516589091380-5d8e87df6999",
 };
 
 const DEFAULT_LANDING_ACCENTS = {
@@ -113,6 +114,10 @@ const OFFER_LANDING_ACCENTS: Record<string, { wide: string; side: string }> = {
     wide: "photo-1512428559087-560fa5ceab42",
     side: "photo-1509967419530-da38b4704bc6",
   },
+  wannahookup: {
+    wide: "photo-1513151233558-d860c5398176",
+    side: "photo-1504196606672-aef5c9cefc92",
+  },
 };
 
 export type OfferVisualSet = {
@@ -128,9 +133,9 @@ export function getOfferVisuals(slug: string): OfferVisualSet {
   const accents = OFFER_LANDING_ACCENTS[key] ?? DEFAULT_LANDING_ACCENTS;
 
   return {
-    hero: unsplashPhoto(photoId, { w: 1800 }),
+    hero: unsplashPhoto(photoId, { w: 1600 }),
     portrait: unsplashPhoto(photoId, { w: 900, h: 1200 }),
-    wide: unsplashPhoto(accents.wide, { w: 1800, h: 900 }),
+    wide: unsplashPhoto(accents.wide, { w: 1600, h: 800 }),
     side: unsplashPhoto(accents.side, { w: 900, h: 1200 }),
   };
 }

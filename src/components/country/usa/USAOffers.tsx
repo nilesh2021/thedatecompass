@@ -122,9 +122,9 @@ export default function USAOffers({ offers }: USAOffersProps) {
       className="relative scroll-mt-20 px-6 py-20 sm:px-8 lg:px-12"
     >
       {/* Background ambient lighting */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,#0a0b0d,#16181c_60%,#0a0b0d)]" />
-      <div className="absolute -left-20 top-1/4 -z-10 h-80 w-80 rounded-full bg-brand-rose/10 blur-[120px]" />
-      <div className="absolute -right-20 bottom-1/3 -z-10 h-80 w-80 rounded-full bg-brand-mint/5 blur-[120px]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,#0c1230,#141a3d_60%,#0c1230)]" />
+      <div className="absolute -left-20 top-1/4 -z-10 hidden h-80 w-80 rounded-full bg-brand-rose/10 blur-[100px] md:block" />
+      <div className="absolute -right-20 bottom-1/3 -z-10 hidden h-80 w-80 rounded-full bg-brand-mint/5 blur-[100px] md:block" />
 
       {/* Anchor targets for hash deep links */}
       <span id="offers-casual" className="pointer-events-none absolute top-0" aria-hidden />
@@ -158,11 +158,13 @@ export default function USAOffers({ offers }: USAOffersProps) {
 
         {/* Smart Category Tabs */}
         <div className="mt-10">
+          {/* Single scrolling row; stays under the site header while the grid scrolls. */}
+          <div className="sticky top-[3.625rem] z-30 -mx-6 bg-[#0c1230]/95 px-6 py-2.5 sm:-mx-8 sm:px-8 lg:top-16 lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0 lg:static">
           <div
             id={TABLIST_ID}
             role="tablist"
             aria-label="Filter USA dating offers by category"
-            className="inline-flex max-w-full flex-wrap gap-2 rounded-2xl border border-white/10 bg-black/40 p-1.5 backdrop-blur-md"
+            className="flex max-w-full snap-x snap-mandatory gap-2 overflow-x-auto rounded-2xl border border-white/10 bg-[#0c1230]/80 p-1.5 [-ms-overflow-style:none] [scrollbar-width:none] lg:inline-flex lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden"
           >
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -178,9 +180,9 @@ export default function USAOffers({ offers }: USAOffersProps) {
                   aria-selected={isActive}
                   aria-controls="usa-offers-grid"
                   onClick={() => selectTab(tab)}
-                  className={`group inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose sm:text-sm ${
+                  className={`group inline-flex min-h-11 shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose sm:text-sm ${
                     isActive
-                      ? "bg-brand-rose text-white shadow-[0_8px_24px_rgba(255,61,110,0.4)] ring-1 ring-white/30"
+                      ? "bg-brand-rose text-white shadow-[0_8px_24px_rgba(255,45,135,0.4)] ring-1 ring-white/30"
                       : "bg-white/[0.03] text-white/60 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
@@ -189,7 +191,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
                     className={`rounded-full px-2 py-0.5 text-[11px] font-semibold transition ${
                       isActive
                         ? "bg-black/25 text-white"
-                        : "bg-white/10 text-white/50 group-hover:text-white"
+                        : "bg-white/10 text-white/70 group-hover:text-white"
                     }`}
                   >
                     {count}
@@ -198,8 +200,9 @@ export default function USAOffers({ offers }: USAOffersProps) {
               );
             })}
           </div>
+          </div>
 
-          <p className="mt-4 text-xs tracking-wide text-white/50 sm:text-sm">
+          <p className="mt-4 text-xs tracking-wide text-white/70 sm:text-sm">
             Showing offers in{" "}
             <span className="font-semibold text-white/80">{activeTab}</span>
           </p>
@@ -221,9 +224,9 @@ export default function USAOffers({ offers }: USAOffersProps) {
             return (
               <article
                 key={offer.name}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(255,61,110,0.18)] ${
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,45,135,0.18)] ${
                   isFeatured
-                    ? "border-brand-rose/40 bg-gradient-to-b from-brand-rose/[0.08] via-white/[0.03] to-white/[0.02] shadow-[0_12px_36px_rgba(255,61,110,0.12)] hover:border-brand-rose/70"
+                    ? "border-brand-rose/40 bg-gradient-to-b from-brand-rose/[0.08] via-white/[0.03] to-white/[0.02] shadow-[0_12px_36px_rgba(255,45,135,0.12)] hover:border-brand-rose/70"
                     : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
                 }`}
               >
@@ -239,21 +242,21 @@ export default function USAOffers({ offers }: USAOffersProps) {
                     />
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-black/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c1230] via-black/30 to-transparent" />
 
                     {/* Top Floating Badges */}
                     <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-mint/90 backdrop-blur-md">
+                      <span className="rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-mint">
                         {offer.category}
                       </span>
 
                       {isFeatured ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-rose px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/40">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-rose px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/40">
                           <Sparkles size={11} aria-hidden />
                           Top Pick
                         </span>
                       ) : (
-                        <span className="rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/70 backdrop-blur-md">
+                        <span className="rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white/80">
                           Listed for USA
                         </span>
                       )}
@@ -261,11 +264,12 @@ export default function USAOffers({ offers }: USAOffersProps) {
 
                     {/* Bottom badge on image */}
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs">
-                      <div className="rounded-full border border-white/20 bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-sm">
+                      <div className="rounded-full border border-white/20 bg-black/70 px-2.5 py-1 text-xs font-medium text-white/85">
                         {offer.badge}
                       </div>
 
-                      <div className="flex items-center gap-1 text-[11px] font-medium text-white/75">
+                      {/* Same message as the top-right pill: kept for screen readers, not repeated visually. */}
+                      <div className="sr-only">
                         <ShieldCheck size={13} className="text-brand-mint/80" aria-hidden />
                         <span>Listed for USA</span>
                       </div>
@@ -279,7 +283,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
                       <h3 className="font-serif text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-brand-rose-soft">
                         {offer.name}
                       </h3>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-white/70">
                         {offer.country ?? "USA"}
                       </span>
                     </div>
@@ -289,7 +293,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
                       {offer.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/60"
+                          className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-white/75"
                         >
                           {tag}
                         </span>
@@ -297,8 +301,8 @@ export default function USAOffers({ offers }: USAOffersProps) {
                     </div>
 
                     {keyFocus ? (
-                      <p className="mt-3 text-xs font-medium text-white/55">
-                        <span className="text-white/40">Key focus: </span>
+                      <p className="mt-3 text-xs font-medium text-white/75">
+                        <span className="text-white/60">Key focus: </span>
                         {keyFocus}
                       </p>
                     ) : null}
@@ -341,7 +345,7 @@ export default function USAOffers({ offers }: USAOffersProps) {
                     </span>
                   </UsaAffiliateLink>
 
-                  <p className="mt-2.5 text-center text-[10px] tracking-wide text-white/55">
+                  <p className="mt-2.5 text-center text-xs tracking-wide text-white/70">
                     18+ adults only · External third-party site
                   </p>
                 </div>

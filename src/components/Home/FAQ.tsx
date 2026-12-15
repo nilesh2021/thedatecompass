@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, HelpCircle } from "lucide-react";
@@ -50,10 +47,8 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section id="faq" className="bg-[#0c1230] py-24 font-display text-cream">
+    <section id="faq" className="tdc-defer bg-[#0c1230] py-24 font-display text-cream">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
           <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff2d87] flex items-center justify-center gap-2">
@@ -92,41 +87,20 @@ export default function FAQ() {
         </div>
 
         <div className="mt-14 divide-y divide-cream/10 border-y border-cream/10">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
-            return (
-              <div key={faq.question}>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left sm:py-6"
-                >
-                  <span className="text-lg font-bold sm:text-xl">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    size={22}
-                    className={`shrink-0 text-[#ff2d87] transition duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`grid transition-all duration-300 ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pb-6 leading-7 text-cream/65">{faq.answer}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {faqs.map((faq, index) => (
+            <details key={faq.question} className="group" open={index === 0}>
+              <summary className="flex min-h-12 w-full cursor-pointer list-none items-center justify-between gap-4 py-5 text-left sm:py-6 [&::-webkit-details-marker]:hidden">
+                <span className="text-lg font-bold sm:text-xl">{faq.question}</span>
+                <ChevronDown
+                  size={22}
+                  className="shrink-0 text-[#ff2d87] transition duration-300 group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <p className="pb-6 leading-7 text-cream/75">{faq.answer}</p>
+            </details>
+          ))}
         </div>
-
         <div className="mt-10 text-center">
           <Link
             href="#countries"

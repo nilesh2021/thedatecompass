@@ -4,6 +4,7 @@ import CountryFaqSection from "@/components/country/common/CountryFaqSection";
 import type { CountryFaqItem } from "@/components/country/common/CountryFaqSection";
 import CountrySectionHeading from "@/components/country/common/CountrySectionHeading";
 import UsaAffiliateLink from "@/components/country/usa/UsaAffiliateLink";
+import FixedOfferCta from "@/components/landing/FixedOfferCta";
 import RelatedOffers from "@/components/seo/RelatedOffers";
 import { USA_PAGE_LAST_UPDATED, type UsaOffer } from "@/data/usaOffers";
 
@@ -109,12 +110,12 @@ export default function UsaProviderReviewPage({
     : "Information not provided on the available source.";
 
   return (
-    <>
+    <div className="pb-24 lg:pb-0">
       <nav
         aria-label="Breadcrumb"
         className="border-b border-white/10 bg-ink px-6 py-4 sm:px-8 lg:px-12"
       >
-        <ol className="mx-auto flex max-w-4xl flex-wrap items-center gap-2 text-sm text-white/60">
+        <ol className="mx-auto flex max-w-4xl flex-wrap items-center gap-2 text-sm text-white/75">
           <li>
             <Link
               href="/"
@@ -139,7 +140,7 @@ export default function UsaProviderReviewPage({
       </nav>
 
       <section className="relative isolate overflow-hidden px-6 pb-14 pt-10 sm:px-8 lg:px-12 lg:pb-20 lg:pt-14">
-        <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(255,61,110,0.2),transparent_42%),linear-gradient(145deg,#070709_0%,#131018_55%,#0a0b0d_100%)]" />
+        <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(255,45,135,0.2),transparent_42%),linear-gradient(145deg,#0c1230_0%,#141a3d_55%,#0c1230_100%)]" />
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-rose-soft">
@@ -176,13 +177,13 @@ export default function UsaProviderReviewPage({
                 offerName={offer.name}
                 placement={country.heroPlacement}
                 country={country.slug}
-                className={`inline-flex items-center justify-center rounded-xl bg-brand-rose px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/25 transition hover:bg-brand-rose-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose`}
+                className={`inline-flex min-h-12 items-center justify-center rounded-full bg-brand-rose px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/25 transition hover:bg-brand-rose-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose`}
               >
                 Visit {offer.name}
               </UsaAffiliateLink>
               <Link
                 href={country.backHref}
-                className={`inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/[0.04] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-white/90 transition hover:border-brand-rose/50 hover:bg-white/[0.08] ${linkFocus}`}
+                className={`inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-white/90 transition hover:border-brand-rose/50 hover:bg-white/[0.08] ${linkFocus}`}
               >
                 {country.backLabel}
               </Link>
@@ -294,7 +295,7 @@ export default function UsaProviderReviewPage({
 
       <section
         aria-labelledby="key-information-heading"
-        className="border-t border-white/10 bg-[#0a0a0d] px-6 py-14 sm:px-8 lg:px-12"
+        className="border-t border-white/10 bg-[#0c1230] px-6 py-14 sm:px-8 lg:px-12"
       >
         <div className="mx-auto max-w-4xl">
           <h2
@@ -443,12 +444,12 @@ export default function UsaProviderReviewPage({
         </p>
       </section>
 
-      <section className="border-t border-white/10 bg-[#070709] px-6 py-16 sm:px-8 lg:px-12">
+      <section className="border-t border-white/10 bg-[#0c1230] px-6 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
           <h2 className="font-serif text-2xl font-bold text-white sm:text-3xl">
             Ready to visit {offer.name}?
           </h2>
-          <p className="text-sm text-white/60">
+          <p className="text-sm text-white/75">
             You will leave TheDateCompass and open the provider site in a new
             tab.
           </p>
@@ -458,13 +459,13 @@ export default function UsaProviderReviewPage({
               offerName={offer.name}
               placement={country.footerPlacement}
               country={country.slug}
-              className={`inline-flex items-center justify-center rounded-xl bg-brand-rose px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/25 transition hover:bg-brand-rose-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose`}
+              className={`inline-flex min-h-12 items-center justify-center rounded-full bg-brand-rose px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/25 transition hover:bg-brand-rose-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose`}
             >
               Visit {offer.name}
             </UsaAffiliateLink>
             <Link
               href={country.backHref}
-              className={`inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/[0.04] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-white/90 transition hover:border-brand-rose/50 ${linkFocus}`}
+              className={`inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] px-7 py-4 text-xs font-extrabold uppercase tracking-wider text-white/90 transition hover:border-brand-rose/50 ${linkFocus}`}
             >
               {country.compareOtherLabel}
             </Link>
@@ -472,6 +473,12 @@ export default function UsaProviderReviewPage({
         </div>
       </section>
       <RelatedOffers />
-    </>
+      <FixedOfferCta
+        offer={{ name: offer.name, url: offer.href, promo: `Listed for ${country.label} · 18+` }}
+        placement={country.footerPlacement}
+        country={country.slug}
+        ctaLabel={`Visit ${offer.name}`}
+      />
+    </div>
   );
 }

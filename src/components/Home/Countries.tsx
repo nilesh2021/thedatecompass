@@ -1,3 +1,4 @@
+import Flag from "@/components/common/Flag";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Globe2, CheckCircle2, Clock3 } from "lucide-react";
@@ -14,14 +15,6 @@ const countryImages: Record<string, string> = {
   france: adultImages.portraitE,
   denmark: adultImages.portraitA,
 };
-
-function getFlagEmoji(countryCode: string) {
-  return countryCode
-    .toUpperCase()
-    .replace(/./g, (char) =>
-      String.fromCodePoint(127397 + char.charCodeAt(0))
-    );
-}
 
 const comingSoonCountries = countries.filter((c) => !c.isAvailable);
 
@@ -78,10 +71,10 @@ export default function Countries() {
                 <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ff2d87]/30 bg-[#ff2d87]/10 text-3xl">
-                    {getFlagEmoji(country.code)}
+                    <Flag code={country.code} className="text-2xl" />
                   </div>
 
-                  <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#ff2d87]">
+                  <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#ff2d87]">
                     <CheckCircle2 size={14} />
                     Live
                   </span>
@@ -107,7 +100,7 @@ export default function Countries() {
                     <p className="text-sm font-bold text-[#ff2d87]">
                       Offers live
                     </p>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-cream/40">
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-cream/40">
                       Status
                     </p>
                   </div>
@@ -141,7 +134,7 @@ export default function Countries() {
                   key={country.slug}
                   className="inline-flex items-center gap-2 rounded-full border border-[#ff2d87]/25 bg-[#0c1230] px-3 py-2 text-sm text-white/75"
                 >
-                  <span aria-hidden>{getFlagEmoji(country.code)}</span>
+                  <Flag code={country.code} />
                   <span>{country.name}</span>
                 </li>
               ))}

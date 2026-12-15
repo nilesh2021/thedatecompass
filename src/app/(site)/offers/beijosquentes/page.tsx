@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: PAGE_URL,
+    languages: {
+      en: PAGE_URL,
+      "pt-PT": "https://www.thedatecompass.com/pt/beijosquentes",
+    },
   },
   openGraph: {
     title: TITLE,

@@ -134,7 +134,7 @@ function renderNightComparison(
                       placement={copy.placement}
                       country={copy.country}
                       compact
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#ff2d87]/40 bg-[#ff2d87]/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-cream transition hover:border-[#ff2d87] hover:bg-[#ff2d87]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
+                      className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ff2d87]/40 bg-[#ff2d87]/15 px-4 py-2 text-xs font-bold uppercase tracking-wide text-cream transition hover:border-[#ff2d87] hover:bg-[#ff2d87]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
                     />
                   </td>
                 </tr>
@@ -286,7 +286,7 @@ function renderNightComparisonV2(
                       <div className="min-w-0">
                         <span className="block text-base font-extrabold">{offer.name}</span>
                         {offer.featured ? (
-                          <span className="mt-1 inline-flex rounded-full bg-[#ff2d87] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                          <span className="mt-1 inline-flex rounded-full bg-[#ff2d87] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                             {featuredLabel}
                           </span>
                         ) : null}
@@ -348,7 +348,7 @@ function renderNightComparisonV2(
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-xl font-extrabold text-cream">{offer.name}</h3>
                 {offer.featured ? (
-                  <span className="rounded-full bg-[#ff2d87] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                  <span className="rounded-full bg-[#ff2d87] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                     {featuredLabel}
                   </span>
                 ) : null}
@@ -539,7 +539,7 @@ export default function USAComparisonTable({
                         placement="table"
                         country="france"
                         compact
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#ff2d87]/40 bg-[#ff2d87]/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-cream transition hover:border-[#ff2d87] hover:bg-[#ff2d87]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
+                        className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ff2d87]/40 bg-[#ff2d87]/15 px-4 py-2 text-xs font-bold uppercase tracking-wide text-cream transition hover:border-[#ff2d87] hover:bg-[#ff2d87]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
                       />
                     </td>
                   </tr>
@@ -679,7 +679,7 @@ export default function USAComparisonTable({
                     <th scope="row" className="px-4 py-3.5 font-semibold text-cream">
                       <span className="block">{offer.name}</span>
                       {offer.sponsored ? (
-                        <span className="mt-1 inline-flex rounded-full border border-cream/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-cream/75">
+                        <span className="mt-1 inline-flex rounded-full border border-cream/30 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cream/75">
                           {GERMANY_SPONSORED_LABEL} · DE & AT
                         </span>
                       ) : null}
@@ -704,7 +704,7 @@ export default function USAComparisonTable({
                         placement="table"
                         country="germany"
                         compact
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#ff2d87]/40 bg-[#ff2d87]/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-cream transition hover:border-[#ff2d87] hover:bg-[#ff2d87]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
+                        className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ff2d87]/40 bg-[#ff2d87]/15 px-4 py-2 text-xs font-bold uppercase tracking-wide text-cream transition hover:border-[#ff2d87] hover:bg-[#ff2d87]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff2d87]"
                       />
                     </td>
                   </tr>
@@ -727,7 +727,7 @@ export default function USAComparisonTable({
               >
                 <h3 className="text-xl font-extrabold text-cream">{offer.name}</h3>
                 {offer.sponsored ? (
-                  <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-cream/70">
+                  <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-cream/70">
                     {GERMANY_SPONSORED_LABEL} · DE & AT
                   </p>
                 ) : null}
@@ -871,7 +871,7 @@ export default function USAComparisonTable({
                         offerName={offer.name}
                         placement="table"
                         compact
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition hover:border-brand-rose/50 hover:bg-brand-rose/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
+                        className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:border-brand-rose/50 hover:bg-brand-rose/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
                       />
                     </td>
                   </tr>

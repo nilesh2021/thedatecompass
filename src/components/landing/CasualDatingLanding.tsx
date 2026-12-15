@@ -44,7 +44,7 @@ const primaryButton =
   "group inline-flex min-h-[58px] items-stretch overflow-hidden rounded-xl border border-red-500/50 bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white shadow-[0_12px_40px_rgba(220,38,38,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(220,38,38,0.45)]";
 
 const secondaryButton =
-  "inline-flex min-h-[58px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 text-sm font-bold uppercase tracking-[0.1em] text-cream backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-red-500/40 hover:bg-white/[0.08]";
+  "inline-flex min-h-[58px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 text-sm font-bold uppercase tracking-[0.1em] text-cream transition duration-300 hover:-translate-y-1 hover:border-red-500/40 hover:bg-white/[0.08]";
 
 function FuckFinderLogo({
   className = "",
@@ -132,7 +132,7 @@ function CrimsonGlow({
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute rounded-full blur-[110px] ${
+      className={`pointer-events-none absolute hidden rounded-full blur-[90px] md:block ${
         tone === "rose" ? "bg-rose-600/20" : "bg-red-600/18"
       } ${className}`}
     />
@@ -171,7 +171,7 @@ export default function CasualDatingLanding() {
             <div className="max-w-2xl">
               <div className="mb-7 flex flex-wrap items-center gap-3">
                 <FuckFinderLogo size="lg" />
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/35 bg-red-600/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-red-200 backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/35 bg-red-600/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-red-200">
                   <Flame size={11} />
                   Adults 18+
                 </span>
@@ -197,7 +197,7 @@ export default function CasualDatingLanding() {
                 {casualDatingOffer.highlights.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-red-500/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-cream/85 backdrop-blur-md"
+                    className="rounded-full border border-red-500/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-cream/85"
                   >
                     {item}
                   </span>
@@ -247,11 +247,11 @@ export default function CasualDatingLanding() {
                     className="object-cover object-center transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09080a] via-transparent to-[#09080a]/10" />
-                  <span className="absolute left-4 top-4 rounded-full bg-red-600 px-3 py-1.5 text-[10px] font-bold uppercase text-white shadow-lg shadow-red-600/30">
+                  <span className="absolute left-4 top-4 rounded-full bg-red-600 px-3 py-1.5 text-[11px] font-bold uppercase text-white shadow-lg shadow-red-600/30">
                     {casualDatingOffer.badge}
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-5">
-                    <div className="rounded-xl border border-red-500/15 bg-black/40 p-4 backdrop-blur-md">
+                    <div className="rounded-xl border border-red-500/15 bg-black/40 p-4">
                       <p className="text-xs font-bold uppercase tracking-[0.15em]">
                         Explore FuckFinder
                       </p>
@@ -502,7 +502,7 @@ export default function CasualDatingLanding() {
                     className="object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09080a]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-5 left-5 rounded-full border border-red-500/20 bg-black/40 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-md">
+                  <div className="absolute bottom-5 left-5 rounded-full border border-red-500/20 bg-black/40 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em]">
                     Casual dating platform
                   </div>
                 </div>

@@ -32,12 +32,12 @@ export default function GermanySponsoredStrip({
 
   const shellClass =
     variant === "embedded"
-      ? "rounded-3xl border border-[#ff2d87]/35 bg-[#141a3d] py-8 font-display text-cream"
-      : "border-y border-[#ff2d87]/20 bg-[#141a3d] py-10 font-display text-cream";
+      ? "rounded-3xl border border-[#ff2d87]/35 bg-[#141a3d] py-5 font-display sm:py-8 text-cream"
+      : "border-y border-[#ff2d87]/20 bg-[#141a3d] py-6 font-display sm:py-10 text-cream";
 
   return (
     <section className={shellClass}>
-      <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 lg:grid-cols-[160px_1fr_auto]">
+      <div className="mx-auto grid max-w-7xl items-center gap-4 px-5 sm:px-6 lg:grid-cols-[160px_1fr_auto] lg:gap-6">
         <div className="relative hidden h-28 overflow-hidden rounded-2xl lg:block">
           <Image
             src={image ?? offer.image}
@@ -53,9 +53,9 @@ export default function GermanySponsoredStrip({
           </p>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight">{offer.name}</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-cream/70">{offer.description}</p>
-          <p className="mt-2 max-w-2xl text-xs leading-5 text-cream/50">{GERMANY_GEO_NOTE}</p>
+          <p className="mt-2 max-w-2xl text-xs leading-5 text-cream/70">{GERMANY_GEO_NOTE}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
+        <div className="flex flex-col gap-2 sm:flex-row lg:flex-col [&>a]:min-h-12">
           <TrackedAffiliateLink
             href={getGermanyTrackedHref(offer, placement)}
             placement={placement}

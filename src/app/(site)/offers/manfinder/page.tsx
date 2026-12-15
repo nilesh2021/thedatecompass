@@ -1,7 +1,6 @@
 import ManFinderLanding from "@/components/landing/ManFinderLanding";
-import FixedOfferCta from "@/components/landing/FixedOfferCta";
 import type { Metadata } from "next";
-import { manFinderFaqs, manFinderOffer } from "@/data/manFinderOffers";
+import { manFinderFaqs } from "@/data/manFinderOffers";
 import { manfinderLanguageAlternates } from "@/data/manfinderCountryPages";
 import { getBrandSeo } from "@/lib/pageSeo";
 
@@ -46,13 +45,8 @@ export default function ManFinderPage() {
   return (
     <div className="pb-24 font-sans lg:pb-0">
 
+      {/* ManFinderLanding already renders the mobile FixedOfferCta. */}
       <ManFinderLanding />
-
-      <FixedOfferCta
-        offer={manFinderOffer}
-        placement="lp_end"
-        ctaLabel="Visit ManFinder →"
-      />
 
       {/* Breadcrumb Schema */}
       <script

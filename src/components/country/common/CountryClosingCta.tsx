@@ -67,11 +67,11 @@ export default function CountryClosingCta({
               }`}
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff8aa8]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff8aa8]">
                   {offer.category}
                 </span>
                 {offer.featured ? (
-                  <span className="rounded-full bg-[#ff2d87] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                  <span className="rounded-full bg-[#ff2d87] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                     {featuredLabel}
                   </span>
                 ) : null}

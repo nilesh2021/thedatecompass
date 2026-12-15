@@ -3,16 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0b0d;
+  --background: #0c1230;
   --foreground: #faf9f7;
-  --font-heading: var(--font-playfair), "Figtree", Georgia, serif;
-  --font-body: var(--font-figtree), "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --ink: #0a0b0d;
   --ink-soft: #16181c;
   --stone: #ece8e2;
   --fog: #b8b3ab;
-  --rose: #ff3d6e;
-  --rose-soft: #ff6b8f;
+  --rose: #ff2d87;
+  --rose-soft: #ff6aa8;
+  /* Shared surface tokens for the night theme used across hubs and landings. */
+  --night: #0c1230;
+  --night-raised: #141a3d;
   --mint: #7dffc3;
   --cream: #faf9f7;
 }
@@ -21,11 +24,11 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.tracking-tight {
-  letter-spacing: 0;
-}
+
 h1,
 h2,
 h3,
@@ -33,6 +36,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
+  letter-spacing: -0.02em;
 }
 
 @layer components {
@@ -49,15 +53,15 @@ h6 {
   }
 
   .tdc-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-none bg-brand-rose px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-rose-soft;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-rose px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-rose-soft;
   }
 
   .tdc-btn-line {
-    @apply inline-flex items-center justify-center gap-2 rounded-none border border-[#d4af87]/40 bg-transparent px-6 py-3.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-[#f3e6d4] transition duration-300 hover:-translate-y-0.5 hover:border-brand-rose hover:text-cream;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#d4af87]/40 bg-transparent px-6 py-3.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-[#f3e6d4] transition duration-300 hover:-translate-y-0.5 hover:border-brand-rose hover:text-cream;
   }
 
   .tdc-btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-none bg-[#d4af87] px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-[#e4c9a0];
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#d4af87] px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-[#e4c9a0];
   }
 
   .tdc-section-dark {
@@ -80,6 +84,33 @@ h6 {
       radial-gradient(ellipse 55% 45% at 80% 10%, rgba(255, 61, 110, 0.16), transparent 60%),
       linear-gradient(180deg, #0b0709 0%, #14090e 100%);
   }
+}
+
+/*
+ * Mobile bottom stack (lowest to highest):
+ *   z-40 sticky offer bar  <  z-50 scroll-to-top  <  z-[60] noise (decorative)  <  z-[70] cookie banner  <  z-[80] popups.
+ * Scroll-to-top sits above the sticky bar when one is present and hides while the cookie banner is open.
+ */
+.tdc-scroll-top {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+body[data-sticky-cta] .tdc-scroll-top {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  body[data-sticky-cta] .tdc-scroll-top {
+    bottom: 1.5rem;
+  }
+}
+body[data-cookie-open] .tdc-scroll-top {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Skip layout/paint work for below-the-fold sections until they near the viewport. */
+.tdc-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
 
 @layer utilities {

@@ -11,6 +11,7 @@ export function routeToAppFile(route: string): string {
     `src/app/(site)${page}`,
     `src/app/(de)${page}`,
     `src/app/(fr)${page}`,
+    `src/app/(pt)${page}`,
     `src/app/(cs)${page}`,
     `src/app/(hu)${page}`,
     `src/app/(it)${page}`,

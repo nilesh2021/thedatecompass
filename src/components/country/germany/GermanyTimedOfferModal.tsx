@@ -11,7 +11,33 @@ import {
 } from "@/data/germanyOffers";
 
 const REL = "sponsored nofollow noopener noreferrer";
-const OPEN_AFTER_MS = 3000;
+const SCROLL_TRIGGER = 0.6;
+const SEEN_KEY = "tdc_de_offer_popup_seen";
+const CONSENT_KEY = "tdc_analytics_consent";
+
+function cookieBannerOpen(): boolean {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === null;
+  } catch {
+    return false;
+  }
+}
+
+function alreadySeen(): boolean {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    // Ignore blocked storage; the popup then simply may show once per page view.
+  }
+}
 
 type GermanyTimedOfferModalProps = {
   offer: GermanyOffer;
@@ -26,9 +52,36 @@ export default function GermanyTimedOfferModal({
 }: GermanyTimedOfferModalProps) {
   const [open, setOpen] = useState(false);
 
+  // Never interrupt the first view. Show once per session, only after the visitor
+  // has scrolled most of the page or is about to leave (desktop), and never while
+  // the cookie banner is still open.
   useEffect(() => {
-    const timer = window.setTimeout(() => setOpen(true), OPEN_AFTER_MS);
-    return () => window.clearTimeout(timer);
+    if (alreadySeen()) return;
+
+    const show = () => {
+      if (cookieBannerOpen()) return;
+      cleanup();
+      markSeen();
+      setOpen(true);
+    };
+
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= SCROLL_TRIGGER) show();
+    };
+
+    const onMouseOut = (event: MouseEvent) => {
+      if (event.clientY <= 0 && !event.relatedTarget) show();
+    };
+
+    function cleanup() {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("mouseout", onMouseOut);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("mouseout", onMouseOut);
+    return cleanup;
   }, []);
 
   useEffect(() => {
@@ -38,14 +91,8 @@ export default function GermanyTimedOfferModal({
       if (event.key === "Escape") setOpen(false);
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-    };
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   if (!open) return null;

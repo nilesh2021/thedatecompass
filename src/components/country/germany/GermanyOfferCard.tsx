@@ -67,11 +67,11 @@ export default function GermanyOfferCard({
             className="absolute inset-0 bg-gradient-to-t from-[#141a3d] via-[#141a3d]/10 to-transparent"
             aria-hidden
           />
-          <span className="absolute left-3 top-3 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
             18+
           </span>
           {visual?.city ? (
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-cream">
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-cream">
               <MapPin size={11} aria-hidden />
               {visual.city}
             </span>
@@ -83,11 +83,11 @@ export default function GermanyOfferCard({
           }`}
         >
           {offer.sponsored ? (
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ff8aa8]">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff8aa8]">
               {GERMANY_SPONSORED_LABEL} · DE & AT
             </p>
           ) : null}
-          <p className="text-[10px] font-bold uppercase tracking-wider text-[#ff2d87]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff2d87]">
             {offer.category}
           </p>
           <h3

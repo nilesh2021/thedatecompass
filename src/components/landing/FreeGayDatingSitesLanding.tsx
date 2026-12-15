@@ -79,16 +79,16 @@ export default function FreeGayDatingSitesLanding({
     <div className="max-w-2xl">
 
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <span className="rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
+        <span className="rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
           Adults 18+
         </span>
 
-        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-fog">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-fog">
           Free Gay Dating
         </span>
       </div>
 
-      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-accent">
+      <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-accent">
         Online dating for gay singles
       </p>
 
@@ -109,7 +109,7 @@ export default function FreeGayDatingSitesLanding({
 
         <a
           href="#offers"
-          className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-accent-soft"
+          className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[11px] font-extrabold uppercase tracking-[0.15em] text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-accent-soft"
         >
           Explore Gay Dating
           <ArrowRight
@@ -120,7 +120,7 @@ export default function FreeGayDatingSitesLanding({
 
         <a
           href="#how-it-works"
-          className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-cream/10 bg-ink-soft px-6 text-[10px] font-bold uppercase tracking-[0.14em] text-cream transition hover:border-accent/40 hover:text-accent"
+          className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-cream/10 bg-ink-soft px-6 text-[11px] font-bold uppercase tracking-[0.14em] text-cream transition hover:border-accent/40 hover:text-accent"
         >
           How It Works
         </a>
@@ -135,7 +135,7 @@ export default function FreeGayDatingSitesLanding({
             18+
           </p>
 
-          <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-fog">
+          <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-fog">
             Adults only
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function FreeGayDatingSitesLanding({
             Free
           </p>
 
-          <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-fog">
+          <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-fog">
             Explore options
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function FreeGayDatingSitesLanding({
             Online
           </p>
 
-          <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-fog">
+          <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-fog">
             Gay dating
           </p>
         </div>
@@ -209,7 +209,7 @@ export default function FreeGayDatingSitesLanding({
 
       <div>
 
-        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
+        <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
           Featured platforms
         </p>
 
@@ -257,13 +257,13 @@ export default function FreeGayDatingSitesLanding({
 
               <div className="absolute left-4 top-4">
 
-                <span className="rounded-full bg-black/55 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
+                <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
                   {accessLabel(offer)}
                 </span>
 
               </div>
 
-              <span className="absolute bottom-4 left-4 text-[9px] font-bold uppercase tracking-[0.15em] text-white/70">
+              <span className="absolute bottom-4 left-4 text-[11px] font-bold uppercase tracking-[0.15em] text-white/70">
                 18+ Dating
               </span>
 
@@ -276,11 +276,11 @@ export default function FreeGayDatingSitesLanding({
 
               <div className="flex items-center justify-between">
 
-                <span className="text-[9px] font-bold uppercase tracking-[0.17em] text-accent">
+                <span className="text-[11px] font-bold uppercase tracking-[0.17em] text-accent">
                   {offer.badge}
                 </span>
 
-                <span className="text-[10px] text-fog">
+                <span className="text-[11px] text-fog">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
@@ -304,7 +304,7 @@ export default function FreeGayDatingSitesLanding({
                   offer={offer}
                   href={offer.url}
                   placement="card"
-                  className="group/cta inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white transition hover:bg-accent-soft"
+                  className="group/cta inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white transition hover:bg-accent-soft"
                 >
                   Explore {offer.name}
 
@@ -328,7 +328,7 @@ export default function FreeGayDatingSitesLanding({
     </div>
 
 
-    <p className="mt-5 text-center text-[10px] text-fog">
+    <p className="mt-5 text-center text-[11px] text-fog">
       Availability, features and pricing are determined by each
       destination platform.
     </p>
@@ -346,7 +346,7 @@ export default function FreeGayDatingSitesLanding({
 
     <div className="max-w-2xl">
 
-      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
+      <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
         Why explore
       </p>
 
@@ -394,7 +394,7 @@ export default function FreeGayDatingSitesLanding({
               <Icon size={18} />
             </div>
 
-            <span className="text-[10px] font-bold tracking-[0.2em] text-fog">
+            <span className="text-[11px] font-bold tracking-[0.2em] text-fog">
               {number}
             </span>
 
@@ -427,7 +427,7 @@ export default function FreeGayDatingSitesLanding({
 
     <div className="rounded-2xl border border-cream/10 bg-ink-soft p-6 sm:p-8 lg:p-10">
 
-      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
+      <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
         Gay dating guide
       </p>
 
@@ -479,7 +479,7 @@ export default function FreeGayDatingSitesLanding({
 
     <div className="max-w-2xl">
 
-      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
+      <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
         How it works
       </p>
 
@@ -515,7 +515,7 @@ export default function FreeGayDatingSitesLanding({
           className="relative border-l-2 border-accent/30 pl-5"
         >
 
-          <span className="text-[10px] font-bold tracking-[0.2em] text-accent">
+          <span className="text-[11px] font-bold tracking-[0.2em] text-accent">
             {item.step}
           </span>
 
@@ -550,7 +550,7 @@ export default function FreeGayDatingSitesLanding({
 
       <div className="relative">
 
-        <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-accent">
           Your next connection
         </p>
 
@@ -572,7 +572,7 @@ export default function FreeGayDatingSitesLanding({
             offer={featured}
             href={featured.url}
             placement="lp_end"
-            className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-accent px-7 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white shadow-sm transition hover:bg-accent-soft"
+            className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-accent px-7 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white shadow-sm transition hover:bg-accent-soft"
           >
             Explore {featured.name}
             <ArrowRight size={15} />
@@ -580,7 +580,7 @@ export default function FreeGayDatingSitesLanding({
 
           <a
             href="#offers"
-            className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-cream/10 bg-ink px-7 text-[10px] font-bold uppercase tracking-[0.14em] text-cream transition hover:border-accent/40 hover:text-accent"
+            className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-cream/10 bg-ink px-7 text-[11px] font-bold uppercase tracking-[0.14em] text-cream transition hover:border-accent/40 hover:text-accent"
           >
             Compare Listings
           </a>
@@ -600,7 +600,7 @@ export default function FreeGayDatingSitesLanding({
 
 <section className="px-5 pb-14 lg:px-8">
 
-  <p className="mx-auto max-w-3xl text-center text-[10px] leading-5 text-fog">
+  <p className="mx-auto max-w-3xl text-center text-[11px] leading-5 text-fog">
 
     Affiliate disclosure: TheDateCompass is an independent
     comparison site. We may earn a commission if you visit

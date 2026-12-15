@@ -42,7 +42,7 @@ const primaryButton =
   "group inline-flex min-h-[56px] items-stretch overflow-hidden rounded-xl border border-amber-400/40 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-400 text-ink shadow-[0_12px_35px_rgba(201,169,98,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(201,169,98,0.4)]";
 
 const secondaryButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 text-sm font-bold uppercase tracking-[0.1em] text-cream backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.08]";
+  "inline-flex min-h-[56px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 text-sm font-bold uppercase tracking-[0.1em] text-cream transition duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.08]";
 
 function MilfFinderLogo({
   className = "",
@@ -131,7 +131,7 @@ function WarmGlow({
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute rounded-full blur-[110px] ${
+      className={`pointer-events-none absolute hidden rounded-full blur-[90px] md:block ${
         tone === "wine" ? "bg-rose-900/20" : "bg-amber-500/15"
       } ${className}`}
     />
@@ -171,7 +171,7 @@ export default function MilfDatingLanding() {
               <div className="mb-7 flex flex-wrap items-center gap-3">
                 <MilfFinderLogo size="lg" />
 
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-200 backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200">
                   <Crown size={11} />
                   Adults 18+
                 </span>
@@ -197,7 +197,7 @@ export default function MilfDatingLanding() {
                 {milfDatingOffer.highlights.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-amber-400/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-cream/85 backdrop-blur-md"
+                    className="rounded-full border border-amber-400/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-cream/85"
                   >
                     {item}
                   </span>
@@ -250,12 +250,12 @@ export default function MilfDatingLanding() {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a09] via-transparent to-[#0c0a09]/10" />
 
-                  <span className="absolute left-4 top-4 rounded-full bg-amber-500 px-3 py-1.5 text-[10px] font-bold uppercase text-ink shadow-lg shadow-amber-500/30">
+                  <span className="absolute left-4 top-4 rounded-full bg-amber-500 px-3 py-1.5 text-[11px] font-bold uppercase text-ink shadow-lg shadow-amber-500/30">
                     {milfDatingOffer.badge}
                   </span>
 
                   <div className="absolute inset-x-0 bottom-0 p-5">
-                    <div className="rounded-xl border border-amber-400/15 bg-black/35 p-4 backdrop-blur-md">
+                    <div className="rounded-xl border border-amber-400/15 bg-black/35 p-4">
                       <p className="text-xs font-bold uppercase tracking-[0.15em]">
                         Explore MilfFinder
                       </p>
@@ -406,7 +406,7 @@ export default function MilfDatingLanding() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">
                         0{index + 1}
                       </span>
                       <h3 className="mt-1 text-lg font-black uppercase tracking-wide">
@@ -443,7 +443,7 @@ export default function MilfDatingLanding() {
                     className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a09]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-5 left-5 rounded-full border border-amber-400/20 bg-black/40 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-md">
+                  <div className="absolute bottom-5 left-5 rounded-full border border-amber-400/20 bg-black/40 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em]">
                     Mature dating platform
                   </div>
                 </div>

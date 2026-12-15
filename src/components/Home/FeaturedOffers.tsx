@@ -214,18 +214,18 @@ export default function FeaturedOffers() {
                         className="object-cover object-top transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#141a3d] via-transparent to-transparent" />
-                      <span className="absolute left-3 top-3 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                      <span className="absolute left-3 top-3 rounded-full bg-[#0c1230]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                         18+
                       </span>
                       {offer.featured ? (
-                        <span className="absolute right-3 top-3 rounded-full bg-[#ff2d87] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                        <span className="absolute right-3 top-3 rounded-full bg-[#ff2d87] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                           Featured
                         </span>
                       ) : null}
                     </div>
 
                     <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#ff2d87]">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff2d87]">
                         {offer.category}
                         {offer.countryLabel ? ` · ${offer.countryLabel}` : ""}
                       </p>
@@ -239,6 +239,9 @@ export default function FeaturedOffers() {
                         Open offer
                         <ArrowUpRight size={16} />
                         <span className="sr-only"> (opens in a new tab)</span>
+                      </span>
+                      <span className="mt-2.5 block text-center text-xs text-cream/70">
+                        18+ · Sponsored link · Opens provider site
                       </span>
                     </div>
                   </TrackedAffiliateLink>

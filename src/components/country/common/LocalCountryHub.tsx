@@ -188,13 +188,13 @@ export default function LocalCountryHub({ slug }: { slug: LocalHubSlug }) {
                         className="object-cover object-top"
                       />
                       {offer.sponsored ? (
-                        <span className="absolute right-3 top-3 rounded-full bg-[#0c1230]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                        <span className="absolute right-3 top-3 rounded-full bg-[#0c1230]/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                           {hub.sponsoredLabel}
                         </span>
                       ) : null}
                     </div>
                     <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#ff2d87]">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff2d87]">
                         {offer.category}
                       </p>
                       <h3 className="mt-2 text-2xl font-extrabold tracking-tight">{offer.name}</h3>

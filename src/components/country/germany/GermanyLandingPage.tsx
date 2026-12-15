@@ -1,3 +1,4 @@
+import Flag from "@/components/common/Flag";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -72,7 +73,7 @@ export default function GermanyLandingPage() {
       <div className="relative bg-[#0c1230]">
         <NoiseOverlay />
         <main className="relative overflow-hidden font-display text-cream">
-          <section className="relative min-h-[88vh]">
+          <section className="relative min-h-[80svh] lg:min-h-[88vh]">
             <Image
               src={germanyPageVisuals.hero.src}
               alt={germanyPageVisuals.hero.alt}
@@ -89,32 +90,32 @@ export default function GermanyLandingPage() {
               className="absolute inset-0 bg-gradient-to-t from-[#0c1230] via-transparent to-[#070b1c]/20"
               aria-hidden
             />
-            <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-end px-6 pb-16 pt-28 lg:justify-center lg:pb-24 lg:pt-20">
+            <div className="relative mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-end px-6 pb-10 pt-20 sm:pb-16 sm:pt-28 lg:min-h-[88vh] lg:justify-center lg:pb-24 lg:pt-20">
               <p className="flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#ff2d87]">
                 <span className="h-px w-10 bg-[#ff2d87]" aria-hidden />
                 Deutschland · Adults 18+
               </p>
-              <h1 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[0.92] tracking-[-0.045em] md:text-7xl">
+              <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-[0.95] sm:mt-5 sm:text-5xl tracking-[-0.045em] md:text-7xl">
                 Dating sites in Germany
               </h1>
               <p className="mt-5 max-w-xl font-serif-accent text-2xl italic leading-snug text-[#ff8aa8] sm:text-3xl">
                 Berlin, München, Hamburg — find the spark close to home.
               </p>
-              <p className="mt-4 text-sm text-cream/55">
+              <p className="mt-3 text-sm text-cream/75 sm:mt-4">
                 Last updated:{" "}
                 <time dateTime={GERMANY_PAGE_LAST_UPDATED.iso}>
                   {GERMANY_PAGE_LAST_UPDATED.label}
                 </time>
               </p>
-              <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-cream/75">
+              <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-cream/85 sm:mt-6 sm:text-lg">
                 Adult platforms compared for Germany visitors. Fremdgehen69 is a paid
                 placement for Germany and Austria.
               </p>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-cream/55">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-cream/75 sm:mt-4 sm:leading-7">
                 18+ only. Selecting an offer redirects you to an independent third-party site.
                 TheDateCompass may earn a commission.
               </p>
-              <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <div className="mt-6 flex flex-col items-stretch gap-4 sm:mt-10 sm:flex-row sm:items-center">
                 {fremdgehenOffer ? (
                   <CountryHeroCta
                     href={getGermanyTrackedHref(fremdgehenOffer, "lp_hero")}
@@ -132,7 +133,7 @@ export default function GermanyLandingPage() {
                   See listed offers
                 </a>
               </div>
-              <ul className="mt-10 flex flex-wrap gap-2">
+              <ul className="mt-6 flex flex-wrap gap-2 sm:mt-10">
                 {germanyPageVisuals.cities.map((city) => (
                   <li
                     key={city.name}
@@ -198,13 +199,13 @@ export default function GermanyLandingPage() {
                 ))}
               </div>
 
-              <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-cream/45">
+              <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-cream/70">
                 TheDateCompass is an independent comparison site. We may earn a commission when
                 you visit a platform through our links. All listed services are third-party
                 providers for adults 18+. Always confirm current terms and eligibility on the
                 destination site.
               </p>
-              <p className="mx-auto mt-4 max-w-3xl text-center text-[11px] leading-5 text-cream/55">
+              <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-5 text-cream/70">
                 Listings marked {GERMANY_SPONSORED_LABEL} are paid placements. Fremdgehen69 is
                 listed for Germany and Austria only.{" "}
                 <Link
@@ -350,7 +351,7 @@ export default function GermanyLandingPage() {
                   {otherCountries.map((country) => (
                     <li key={country.href}>
                       <Link href={country.href} className={pillClass}>
-                        {country.flag} {country.label}
+                        <span className="inline-flex items-center gap-2"><Flag emoji={country.flag} />{country.label}</span>
                       </Link>
                     </li>
                   ))}

@@ -180,7 +180,7 @@ export default function TransDateNorwayLanding() {
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-14 pt-24 sm:px-8 sm:pb-16 lg:justify-center lg:pb-20 lg:pt-28">
           <div className="max-w-2xl animate-fade-up">
-            <div className="mb-6 flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em] text-fog">
+            <div className="mb-6 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-fog">
               <span className="inline-flex items-center gap-2">
                 <NorwayFlag className="h-3.5 w-[19px]" />
                 Norway
@@ -265,7 +265,7 @@ export default function TransDateNorwayLanding() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-rose">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-rose">
                 Adults only
               </p>
               <p className="mt-2 max-w-xs font-serif-accent text-2xl leading-tight">
@@ -287,7 +287,7 @@ export default function TransDateNorwayLanding() {
           <div className="mt-12 grid gap-0 border-y border-cream/10 sm:grid-cols-3 sm:divide-x sm:divide-cream/10">
             {benefits.map((item, i) => (
               <div key={item.title} className="border-b border-cream/10 px-0 py-8 last:border-b-0 sm:border-b-0 sm:px-7 sm:py-10 lg:px-9">
-                <span className="text-[10px] font-bold tracking-[0.18em] text-brand-rose">
+                <span className="text-[11px] font-bold tracking-[0.18em] text-brand-rose">
                   0{i + 1}
                 </span>
                 <h3 className="mt-4 font-serif-accent text-2xl leading-tight">
@@ -332,7 +332,7 @@ export default function TransDateNorwayLanding() {
                       className="object-cover transition duration-700 group-hover:scale-105"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-cream backdrop-blur-sm">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-cream">
                       <span className="relative flex h-1.5 w-1.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-mint opacity-60" />
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-mint" />
@@ -370,7 +370,7 @@ export default function TransDateNorwayLanding() {
         />
         <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <div>
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-fog">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-fog">
               <NorwayFlag className="h-3.5 w-[19px]" />
               Norge · Norway
             </div>
@@ -392,7 +392,7 @@ export default function TransDateNorwayLanding() {
           </div>
 
           <div className="self-end border-t border-cream/10 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5BCEFA]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#5BCEFA]">
               A wider dating circle
             </p>
             <div className="mt-8 space-y-8">
@@ -447,7 +447,7 @@ export default function TransDateNorwayLanding() {
                 key={step.number}
                 className="px-0 py-8 sm:px-7 sm:py-10 lg:px-10"
               >
-                <span className="text-[10px] font-bold tracking-[0.18em] text-brand-rose">
+                <span className="text-[11px] font-bold tracking-[0.18em] text-brand-rose">
                   {step.number}
                 </span>
                 <h3 className="mt-5 font-serif-accent text-2xl">{step.title}</h3>
@@ -477,7 +477,7 @@ export default function TransDateNorwayLanding() {
               Visit TransDate
             </VisitTransDate>
           </div>
-          <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-fog/70">
+          <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-fog/70">
             Adults 18+ · Third-party platform
           </p>
         </div>
@@ -486,7 +486,7 @@ export default function TransDateNorwayLanding() {
       {/* Disclosure */}
       <section className="border-t border-cream/10 px-5 py-10 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-rose">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-rose">
             Affiliate disclosure
           </p>
           <p className="mt-4 text-[13px] leading-6 text-fog">

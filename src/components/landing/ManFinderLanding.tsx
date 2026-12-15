@@ -83,7 +83,7 @@ export default function ManFinderGayDatingLanding() {
 
             <div className="mt-8 flex items-center gap-3">
               <span className="h-px w-10 bg-[#d5b06a]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
                 Gay Dating · Adults 18+
               </span>
             </div>
@@ -105,7 +105,7 @@ export default function ManFinderGayDatingLanding() {
               <ExploreCta label="Explore ManFinder →" placement="lp_hero" />
             </div>
 
-            <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/35">
+            <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-white/35">
               Adults 18+ · External destination · Affiliate disclosure
             </p>
           </div>
@@ -118,7 +118,7 @@ export default function ManFinderGayDatingLanding() {
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
 
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
                 A focused dating experience
               </p>
 
@@ -156,7 +156,7 @@ export default function ManFinderGayDatingLanding() {
         <div className="mx-auto max-w-6xl">
 
           <div className="mb-12 max-w-xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
               Why explore
             </p>
 
@@ -212,7 +212,7 @@ export default function ManFinderGayDatingLanding() {
 
             <div className="max-w-xl">
 
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
                 Online gay dating
               </p>
 
@@ -250,7 +250,7 @@ export default function ManFinderGayDatingLanding() {
       <section className="px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-4xl">
 
-          <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
+          <p className="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#d5b06a]">
             Explore your options
           </p>
 
@@ -303,7 +303,7 @@ export default function ManFinderGayDatingLanding() {
 
             <div className="max-w-2xl">
 
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#d5b06a]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-[#d5b06a]">
                 Your next connection could be closer than you think
               </p>
 
@@ -331,7 +331,7 @@ export default function ManFinderGayDatingLanding() {
 
       {/* DISCLOSURE */}
       <footer className="px-6 py-8">
-        <p className="mx-auto max-w-5xl text-center text-[10px] leading-5 text-white/25">
+        <p className="mx-auto max-w-5xl text-center text-[11px] leading-5 text-white/25">
           Affiliate disclosure: TheDateCompass may earn a commission if you
           visit ManFinder through links on this page. Adults 18+ only.
           Availability, features, and terms are determined by the destination

@@ -30,11 +30,11 @@ function HoruciSusedWordmark({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
 
   return (
     <span
-      className={`font-serif-accent inline-flex items-baseline font-normal italic tracking-tight text-white ${sizeClass}`}
+      className={`font-serif-accent inline-flex items-baseline font-normal italic tracking-normal text-white ${sizeClass}`}
       aria-label="Horúci Sused"
     >
       Horúci{" "}
-      <span className="ml-1 text-[#f05c76]">Sused</span>
+      <span className="ml-1.5 text-[#f05c76]">Sused</span>
     </span>
   );
 }
@@ -415,7 +415,7 @@ export default function HoruciSusedLanding() {
               </p>
               <h2
                 id="hs-regions-heading"
-                className="mt-2 font-display text-2xl font-black tracking-tight text-white sm:text-4xl"
+                className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl"
               >
                 Online Dating in Slovakia by City &amp; Region
               </h2>
@@ -489,7 +489,7 @@ export default function HoruciSusedLanding() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#f05c76]">
                 Slovakia FAQ
               </p>
-              <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
                 Common questions about Horúci Sused
               </h2>
             </div>
@@ -515,7 +515,7 @@ export default function HoruciSusedLanding() {
               <div className="mb-3 flex justify-center">
                 <SlovakiaFlagBadge className="h-9 w-9" />
               </div>
-              <h2 className="font-display text-2xl font-black tracking-tight text-white sm:text-3xl">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 Ready to explore Horúci Sused in Slovakia?
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-neutral-300">

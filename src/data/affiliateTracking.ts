@@ -23,6 +23,8 @@ export const TRANS_DATE_TRACKING_URL = `https://t.datsk5.com/358917/6497?aff_sub
 export const GRANNY_HUNTER_TRACKING_URL = `https://t.datsk5.com/358917/7570?aff_sub5=${AFFILIATE_SUB5}`;
 export const HOOKUPFINDER_TRACKING_URL = `https://t.datsk5.com/358917/7368?aff_sub5=${AFFILIATE_SUB5}`;
 export const HORUCISUSED_TRACKING_URL = `https://t.datsk5.com/358917/7738?aff_sub5=${AFFILIATE_SUB5}`;
+export const WANNAHOOKUP_TRACKING_URL = `https://t.datsk5.com/358917/7009?aff_sub5=${AFFILIATE_SUB5}`;
+export const BEIJOSQUENTES_TRACKING_URL = `https://t.datsk5.com/358917/10495/0?po=6456&aff_sub5=${AFFILIATE_SUB5}`;
 
 export type CrakTrackerHost = "aslr1" | "datsk3" | "datsk5" | "bbwafx" | "camsk5";
 

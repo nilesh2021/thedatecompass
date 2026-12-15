@@ -49,6 +49,16 @@ export default function AnalyticsConsent() {
     setReady(true);
   }, []);
 
+  const bannerOpen = ready && consent === null;
+
+  useEffect(() => {
+    if (bannerOpen) document.body.dataset.cookieOpen = "1";
+    else delete document.body.dataset.cookieOpen;
+    return () => {
+      delete document.body.dataset.cookieOpen;
+    };
+  }, [bannerOpen]);
+
   const choose = (value: Consent) => {
     storeConsent(value);
     setConsent(value);
@@ -110,14 +120,14 @@ export default function AnalyticsConsent() {
               <button
                 type="button"
                 onClick={() => choose("rejected")}
-                className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:text-white"
+                className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:text-white"
               >
                 Reject
               </button>
               <button
                 type="button"
                 onClick={() => choose("accepted")}
-                className="rounded-full bg-[#ff3d6e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ff5d86]"
+                className="rounded-full bg-[#ff2d87] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ff5aa3]"
               >
                 Accept
               </button>

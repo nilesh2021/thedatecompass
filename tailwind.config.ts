@@ -10,24 +10,25 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          "var(--font-figtree)",
-          "Figtree",
+          "var(--font-inter)",
+          "Inter",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
         ],
         display: [
-          "var(--font-syne)",
-          "Syne",
+          "var(--font-jakarta)",
+          "Plus Jakarta Sans",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
         ],
         serif: [
-          "var(--font-playfair)",
-          "Playfair Display",
-          "Georgia",
-          "serif",
+          "var(--font-jakarta)",
+          "Plus Jakarta Sans",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
         ],
         "serif-accent": [
           "var(--font-instrument-serif)",
@@ -38,21 +39,21 @@ const config: Config = {
       },
       colors: {
         ink: {
-          DEFAULT: "#0a0b0d",
-          soft: "#16181c",
-          deep: "#050506",
+          DEFAULT: "#0c1230",
+          soft: "#141a3d",
+          deep: "#070b1c",
         },
         stone: "#ece8e2",
         fog: "#b8b3ab",
         cream: "#faf9f7",
         brand: {
-          rose: "#ff3d6e",
-          "rose-soft": "#ff6b8f",
+          rose: "#ff2d87",
+          "rose-soft": "#ff6aa8",
           mint: "#7dffc3",
         },
         accent: {
-          DEFAULT: "#ff3d6e",
-          soft: "#ff6b8f",
+          DEFAULT: "#ff2d87",
+          soft: "#ff6aa8",
         },
       },
       boxShadow: {

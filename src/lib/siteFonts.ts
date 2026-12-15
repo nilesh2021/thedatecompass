@@ -1,30 +1,28 @@
-import { Figtree, Instrument_Serif, Playfair_Display, Syne } from "next/font/google";
+import {
+  Instrument_Serif,
+  Inter,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 
-const figtree = Figtree({
-  subsets: ["latin"],
-  variable: "--font-figtree",
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
+const jakarta = Plus_Jakarta_Sans({
+  // Variable font: one file per subset instead of four static weights.
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
 
-export const siteFontClassName = `${figtree.variable} ${playfair.variable} ${syne.variable} ${instrumentSerif.variable}`;
+export const siteFontClassName = `${inter.variable} ${jakarta.variable} ${instrumentSerif.variable}`;

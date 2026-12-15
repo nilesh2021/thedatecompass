@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Home/Footer";
 import Header from "@/components/Home/Header";
@@ -311,29 +311,29 @@ export default function UsaPage() {
       <NoiseOverlay />
       <main className="relative min-h-screen bg-[#0c1230] font-display text-cream antialiased">
         {/* -------- HERO SECTION -------- */}
-        <section className="relative isolate overflow-hidden bg-ink px-6 pb-16 pt-8 sm:px-8 lg:px-12 lg:pb-24 lg:pt-12">
+        <section className="relative isolate overflow-hidden bg-[#0c1230] px-6 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12 lg:pb-24 lg:pt-12">
           {/* Ambient Lighting Gradients */}
-          <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(255,61,110,0.25),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(125,255,195,0.06),transparent_40%),linear-gradient(145deg,#070709_0%,#131018_55%,#0a0b0d_100%)]" />
-          <div className="absolute -left-32 top-24 -z-10 h-[450px] w-[450px] rounded-full bg-brand-rose/15 blur-[140px]" />
-          <div className="absolute -right-28 bottom-0 -z-10 h-[450px] w-[450px] rounded-full bg-brand-rose-soft/10 blur-[140px]" />
+          <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(255,45,135,0.25),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(125,255,195,0.06),transparent_40%),linear-gradient(145deg,#0c1230_0%,#141a3d_55%,#0c1230_100%)]" />
+          <div className="absolute -left-32 top-24 -z-10 hidden h-[450px] w-[450px] rounded-full bg-brand-rose/15 blur-[100px] md:block" />
+          <div className="absolute -right-28 bottom-0 -z-10 hidden h-[450px] w-[450px] rounded-full bg-brand-rose-soft/10 blur-[100px] md:block" />
 
-          <div className="mx-auto max-w-6xl pb-4 pt-12 text-center sm:pt-16 lg:pt-20">
+          <div className="mx-auto max-w-6xl pb-2 pt-6 text-center sm:pb-4 sm:pt-16 lg:pt-20">
             {/* Trust Pill */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-brand-rose/30 bg-brand-rose/10 px-5 py-2 text-xs font-bold uppercase tracking-wider text-brand-rose-soft backdrop-blur-md">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-brand-rose/30 bg-brand-rose/10 px-5 py-2 text-xs font-bold uppercase tracking-wider text-brand-rose-soft">
               <span className="h-2 w-2 animate-pulse rounded-full bg-brand-rose" />
               Adults-Only Dating Discovery · USA Guide
             </div>
 
             {/* Headline */}
-            <h1 className="mx-auto mt-8 max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:mt-8 sm:text-6xl lg:text-7xl">
               Adult dating sites
               <br />
-              <span className="bg-gradient-to-r from-brand-rose via-[#ff6b8f] to-amber-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand-rose via-[#ff6aa8] to-amber-300 bg-clip-text text-transparent">
                 in the USA.
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 text-sm text-white/55">
+            <p className="mx-auto mt-3 text-sm text-white/70 sm:mt-4">
               Last updated:{" "}
               <time dateTime={USA_PAGE_LAST_UPDATED.iso}>
                 {USA_PAGE_LAST_UPDATED.label}
@@ -341,14 +341,14 @@ export default function UsaPage() {
             </p>
 
             {/* Description */}
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:mt-6 sm:text-lg">
               Compare adult dating sites in the USA by category and
               focus—casual connections, gay dating, mature singles, adult
               encounters, and trans-inclusive listings. Use this guide to
               shortlist options before you visit any third-party provider.
             </p>
 
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/60">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/70 sm:mt-4">
               TheDateCompass helps adults compare platforms listed for US
               visitors, side by side, before visiting any provider. Browsing our
               comparison is free; signup and fees are handled on each
@@ -356,10 +356,10 @@ export default function UsaPage() {
             </p>
 
             {/* Fast Action Buttons */}
-            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+            <div className="mt-6 flex flex-col justify-center gap-4 sm:mt-8 sm:flex-row">
               <a
                 href="#offers"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition hover:-translate-y-0.5 hover:brightness-110"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(255,45,135,0.28)] transition hover:-translate-y-0.5 hover:brightness-110"
               >
                 <span>Explore USA options</span>
                 <span className="text-base transition-transform duration-300 group-hover:translate-y-0.5">
@@ -370,23 +370,23 @@ export default function UsaPage() {
             </div>
 
             {/* Quick Stats Bar */}
-            <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-14 sm:grid-cols-4 sm:gap-4">
               {heroStats.map((stat) => {
                 const IconComponent = stat.icon;
                 return (
                   <div
                     key={stat.label}
-                    className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-md transition-colors hover:border-white/20"
+                    className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-colors hover:border-white/20 sm:p-4"
                   >
                     <IconComponent
                       size={18}
-                      className="text-brand-rose-soft mb-1.5"
+                      className="mb-1.5 hidden text-brand-rose-soft sm:block"
                       aria-hidden
                     />
                     <span className="text-sm font-bold text-white sm:text-base">
                       {stat.value}
                     </span>
-                    <span className="text-[11px] font-medium tracking-wide text-white/50">
+                    <span className="text-xs font-medium tracking-wide text-white/70">
                       {stat.label}
                     </span>
                   </div>
@@ -394,7 +394,7 @@ export default function UsaPage() {
               })}
             </div>
 
-            <p className="mx-auto mt-6 max-w-xl text-[11px] leading-5 text-white/55">
+            <p className="mx-auto mt-5 max-w-xl text-xs leading-5 text-white/70 sm:mt-6">
               18+ only. TheDateCompass contains sponsored links. Selecting an
               offer redirects you to an independent third-party provider site.
             </p>
@@ -416,7 +416,7 @@ export default function UsaPage() {
         {/* -------- HOW WE COMPARE -------- */}
         <section
           id="how-we-compare"
-          className="scroll-mt-20 border-t border-white/10 bg-[linear-gradient(180deg,#0a0b0d,#131018_50%,#0a0b0d)] px-6 py-20 sm:px-8 lg:px-12"
+          className="tdc-defer scroll-mt-20 border-t border-white/10 bg-[linear-gradient(180deg,#0c1230,#141a3d_50%,#0c1230)] px-6 py-20 sm:px-8 lg:px-12"
         >
           <div className="mx-auto max-w-7xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-rose">
@@ -435,7 +435,7 @@ export default function UsaPage() {
               {howWeCompareItems.map((item) => (
                 <li
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md"
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
                 >
                   <h3 className="font-serif text-lg font-bold text-white">
                     {item.title}
@@ -458,7 +458,7 @@ export default function UsaPage() {
         {/* -------- INTENTIONS SECTION (Dark Modern Cards) -------- */}
         <section
           id="how-it-works"
-          className="relative scroll-mt-20 border-t border-white/10 bg-[linear-gradient(180deg,#0a0b0d,#131018_50%,#0a0b0d)] px-6 py-20 sm:px-8 lg:px-12"
+          className="tdc-defer relative scroll-mt-20 border-t border-white/10 bg-[linear-gradient(180deg,#0c1230,#141a3d_50%,#0c1230)] px-6 py-20 sm:px-8 lg:px-12"
         >
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -481,7 +481,7 @@ export default function UsaPage() {
                 <a
                   key={intention.title}
                   href={`#${intentionHashes[intention.filter]}`}
-                  className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-brand-rose/50 hover:bg-white/[0.06] hover:shadow-[0_20px_50px_rgba(255,61,110,0.18)] ${linkFocus}`}
+                  className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-2 hover:border-brand-rose/50 hover:bg-white/[0.06] hover:shadow-[0_20px_50px_rgba(255,45,135,0.18)] ${linkFocus}`}
                 >
                   <div className="relative h-48 overflow-hidden bg-ink-soft">
                     <Image
@@ -491,8 +491,8 @@ export default function UsaPage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover object-top transition duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-black/35 to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-bold tracking-widest text-white/90 backdrop-blur-md">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c1230] via-black/35 to-transparent" />
+                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-bold tracking-widest text-white/90">
                       {intention.number}
                     </span>
                   </div>
@@ -523,9 +523,9 @@ export default function UsaPage() {
         {/* -------- SEO EDITORIAL (Frosted Dark Container) -------- */}
         <section
           id="usa-dating-guide"
-          className="border-t border-white/10 bg-ink px-6 py-20 sm:px-8 lg:px-12"
+          className="tdc-defer border-t border-white/10 bg-ink px-6 py-20 sm:px-8 lg:px-12"
         >
-          <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 shadow-2xl backdrop-blur-md sm:p-12">
+          <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 shadow-2xl sm:p-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-rose">
               USA Dating Guide
             </p>
@@ -605,9 +605,9 @@ export default function UsaPage() {
         <section
           id="safety"
           aria-labelledby="usa-safety-heading"
-          className="scroll-mt-20 border-t border-white/10 bg-[#070709] px-6 py-20 text-white sm:px-8 lg:px-12"
+          className="tdc-defer scroll-mt-20 border-t border-white/10 bg-[#0c1230] px-6 py-20 text-white sm:px-8 lg:px-12"
         >
-          <div className="mx-auto grid max-w-7xl gap-10 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.01] p-8 shadow-2xl backdrop-blur-md md:grid-cols-[0.85fr_1.15fr] md:p-12">
+          <div className="mx-auto grid max-w-7xl gap-10 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.01] p-8 shadow-2xl md:grid-cols-[0.85fr_1.15fr] md:p-12">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-rose">
                 Safety & Discretion
@@ -629,7 +629,7 @@ export default function UsaPage() {
               {safetyNotes.map((item, index) => (
                 <div
                   key={item}
-                  className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm font-medium leading-relaxed text-white/80 shadow-sm backdrop-blur-sm transition-colors hover:border-white/20"
+                  className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm font-medium leading-relaxed text-white/80 shadow-sm transition-colors hover:border-white/20"
                 >
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-rose/20 text-sm font-extrabold text-brand-rose-soft ring-1 ring-brand-rose/40">
                     {index + 1}

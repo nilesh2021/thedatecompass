@@ -1,4 +1,5 @@
-﻿import Image from "next/image";
+import Flag from "@/components/common/Flag";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Header from "@/components/Home/Header";
@@ -342,7 +343,7 @@ export default function UKLandingPage() {
                   {otherCountries.map((country) => (
                     <li key={country.href}>
                       <Link href={country.href} className={pillLinkClass}>
-                        {country.flag} {country.label}
+                        <span className="inline-flex items-center gap-2"><Flag emoji={country.flag} />{country.label}</span>
                       </Link>
                     </li>
                   ))}

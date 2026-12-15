@@ -1,15 +1,15 @@
+import { BEIJOSQUENTES_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals } from "@/data/adultOfferImages";
 
 /**
- * BeijosQuentes landing — /offers/beijosquentes
+ * BeijosQuentes landing — /offers/beijosquentes and /pt/beijosquentes
  * Public CTAs use /go/beijosquentes. The tracking URL stays in the go map.
  */
 
 export const BEIJOSQUENTES_AFFILIATE_URL = "/go/beijosquentes";
 
 export const beijosquentesGoDestinations: Record<string, string> = {
-  beijosquentes:
-    "https://t.datsk3.com/358917/10495/0?po=6456&aff_sub5=SF_006OG000004lmDN",
+  beijosquentes: BEIJOSQUENTES_TRACKING_URL,
 };
 
 export const beijosquentesOffer = {

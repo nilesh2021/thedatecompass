@@ -61,13 +61,13 @@ export default function ManFinderLandingV2() {
               <div className="mb-6 flex items-center gap-3">
                 <ManFinderLogo size="lg" />
 
-                <span className="flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
+                <span className="flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-2 text-[11px] uppercase tracking-[0.18em] text-white/70 backdrop-blur">
                   <Flame size={11} />
                   18+
                 </span>
               </div>
 
-              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#d93468]">
+              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-[#d93468]">
                 Gay dating · Men seeking men
               </p>
 
@@ -90,7 +90,7 @@ export default function ManFinderLandingV2() {
                   .map((item) => (
                     <span
                       key={item}
-                      className="border border-white/10 bg-black/30 px-3 py-2 text-[10px] uppercase tracking-wider text-white/60"
+                      className="border border-white/10 bg-black/30 px-3 py-2 text-[11px] uppercase tracking-wider text-white/60"
                     >
                       {item}
                     </span>
@@ -118,7 +118,7 @@ export default function ManFinderLandingV2() {
                 </a>
               </div>
 
-              <p className="mt-4 text-[10px] text-white/30">
+              <p className="mt-4 text-[11px] text-white/30">
                 Adults 18+ · Affiliate link · Availability may vary.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function ManFinderLandingV2() {
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex items-end justify-between gap-6">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d93468]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#d93468]">
                   The experience
                 </p>
 
@@ -198,7 +198,7 @@ export default function ManFinderLandingV2() {
                         {card.title}
                       </h3>
 
-                      <p className="mt-1 text-[10px] leading-4 text-white/50">
+                      <p className="mt-1 text-[11px] leading-4 text-white/50">
                         {card.text}
                       </p>
                     </div>
@@ -224,7 +224,7 @@ export default function ManFinderLandingV2() {
             </div>
 
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d93468]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#d93468]">
                 Why explore it
               </p>
 
@@ -290,7 +290,7 @@ export default function ManFinderLandingV2() {
 
             <div className="relative mx-auto flex min-h-[430px] max-w-7xl items-center px-5 lg:px-8">
               <div className="max-w-lg">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d93468]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#d93468]">
                   Ready?
                 </p>
 
@@ -317,7 +317,7 @@ export default function ManFinderLandingV2() {
                   <ArrowUpRight size={17} />
                 </a>
 
-                <p className="mt-4 text-[10px] text-white/30">
+                <p className="mt-4 text-[11px] text-white/30">
                   Affiliate link · Adults 18+
                 </p>
               </div>

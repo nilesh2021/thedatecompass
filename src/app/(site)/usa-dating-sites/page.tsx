@@ -115,15 +115,15 @@ export default function UsaDatingSitesPage() {
       <Header />
       <main className="relative min-h-screen overflow-x-hidden bg-[#05060c] text-white antialiased">
         <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -left-24 top-0 h-[32rem] w-[32rem] rounded-full bg-fuchsia-600/25 blur-[140px]" />
-          <div className="absolute right-[-8rem] top-40 h-[28rem] w-[28rem] rounded-full bg-indigo-600/30 blur-[130px]" />
-          <div className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] rounded-full bg-rose-500/15 blur-[120px]" />
+          <div className="absolute -left-24 top-0 hidden h-[32rem] w-[32rem] rounded-full bg-fuchsia-600/25 blur-[100px] md:block" />
+          <div className="absolute right-[-8rem] top-40 hidden h-[28rem] w-[28rem] rounded-full bg-indigo-600/30 blur-[100px] md:block" />
+          <div className="absolute bottom-0 left-1/3 hidden h-[24rem] w-[24rem] rounded-full bg-rose-500/15 blur-[100px] md:block" />
         </div>
 
         <section className="relative isolate px-5 pb-20 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-20">
           <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-pink-200/90 backdrop-blur-md">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-pink-200/90">
                 🇺🇸 USA Dating
               </p>
               <h1 className="mt-7 max-w-xl font-serif text-[2.7rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
@@ -148,7 +148,7 @@ export default function UsaDatingSitesPage() {
 
             <div className="relative mx-auto w-full max-w-lg">
               <div className="absolute -inset-6 rounded-[2.2rem] bg-gradient-to-br from-pink-500/30 via-violet-500/20 to-sky-500/20 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-3 shadow-2xl backdrop-blur-xl">
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-3 shadow-2xl">
                 <div className="relative h-[22rem] overflow-hidden rounded-[1.5rem] sm:h-[28rem]">
                   <Image
                     src={adultImages.alt}
@@ -159,7 +159,7 @@ export default function UsaDatingSitesPage() {
                     className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#05060c] via-transparent to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-black/40 px-4 py-3 backdrop-blur-md">
+                  <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-black/40 px-4 py-3">
                     <p className="text-xs uppercase tracking-[0.18em] text-pink-200/80">
                       Curated for USA
                     </p>
@@ -185,7 +185,7 @@ export default function UsaDatingSitesPage() {
               {featuredOffers.map((offer) => (
                 <article
                   key={offer.name}
-                  className="group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.04] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-pink-400/40 hover:shadow-[0_0_40px_rgba(236,72,153,0.18)]"
+                  className="group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.04] shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-500 hover:-translate-y-2 hover:border-pink-400/40 hover:shadow-[0_0_40px_rgba(236,72,153,0.18)]"
                 >
                   <div className="relative h-48 overflow-hidden">
                     <Image
@@ -206,7 +206,7 @@ export default function UsaDatingSitesPage() {
                       {offer.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-white/70"
+                          className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide text-white/70"
                         >
                           {tag}
                         </span>
@@ -241,7 +241,7 @@ export default function UsaDatingSitesPage() {
               {categories.map(({ title, description, Icon, offer }) => (
                 <div
                   key={title}
-                  className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 backdrop-blur-xl"
+                  className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6"
                 >
                   <div className="grid h-11 w-11 place-items-center rounded-2xl bg-pink-500/15 text-pink-200">
                     <Icon className="h-5 w-5" />
@@ -296,7 +296,7 @@ export default function UsaDatingSitesPage() {
               ].map((step) => (
                 <div
                   key={step.n}
-                  className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-xl"
+                  className="rounded-3xl border border-white/10 bg-white/[0.03] p-7"
                 >
                   <p className="text-sm font-bold tracking-[0.2em] text-fuchsia-300/80">
                     {step.n}

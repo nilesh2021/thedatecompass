@@ -4,7 +4,7 @@ import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import { adultImages } from "@/data/adultOfferImages";
 import { usaOffers, type UsaOffer } from "@/data/usaOffers";
 
-const PINK = "#fb2f83";
+const PINK = "#ff2d87";
 const REL = "sponsored nofollow noopener noreferrer";
 
 /** Names confirmed as “free to join” in existing offer datasets. */

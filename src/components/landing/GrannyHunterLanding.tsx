@@ -131,7 +131,7 @@ function VelvetGlow({
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute rounded-full blur-[110px] ${
+      className={`pointer-events-none absolute hidden rounded-full blur-[90px] md:block ${
         tone === "copper" ? "bg-[#c9a87c]/12" : "bg-[#8b4d63]/20"
       } ${className}`}
     />

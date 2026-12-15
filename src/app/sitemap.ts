@@ -7,6 +7,7 @@ import { ukOffers } from "@/data/countries/uk";
 import { fetishPartnerCountryPages } from "@/data/fetishPartnerCountryPages";
 import { fuckFinderCountryPages } from "@/data/fuckFinderCountryPages";
 import { manfinderCountryPages } from "@/data/manfinderCountryPages";
+import { realSexClubCountryPages } from "@/data/realSexClubCountryPages";
 import { germanyOffers } from "@/data/germanyOffers";
 import { USA_REVIEW_SLUGS } from "@/data/usaOffers";
 import { SITE_URL } from "@/lib/sitemap";
@@ -93,6 +94,8 @@ const PUBLIC_ROUTES: string[] = [
   "/offers/singleflirt",
   "/offers/transdate-dating",
   "/offers/transdate-dating-sites",
+  "/offers/wannahookup",
+  "/pt/beijosquentes",
   "/privacy-policy",
   "/terms-and-conditions",
   "/top-offers",
@@ -105,6 +108,7 @@ const PUBLIC_ROUTES: string[] = [
   ...fetishPartnerCountryPages.map((page) => page.path),
   ...fuckFinderCountryPages.map((page) => page.path),
   ...manfinderCountryPages.map((page) => page.path),
+  ...realSexClubCountryPages.map((page) => page.path),
 ];
 
 const ROUTE_META: Record<string, RouteMeta> = {
@@ -149,6 +153,12 @@ const ROUTE_META: Record<string, RouteMeta> = {
       { priority: 0.85, changeFrequency: "weekly" as const },
     ]),
   ),
+  ...Object.fromEntries(
+    realSexClubCountryPages.map((page) => [
+      page.path,
+      { priority: 0.85, changeFrequency: "weekly" as const },
+    ]),
+  ),
   "/privacy-policy": { priority: 0.3, changeFrequency: "yearly" },
   "/terms-and-conditions": { priority: 0.3, changeFrequency: "yearly" },
   "/cookie-policy": { priority: 0.3, changeFrequency: "yearly" },
@@ -170,6 +180,10 @@ function getRouteMeta(route: string): RouteMeta {
   }
 
   if (route.startsWith("/offers/")) {
+    return { priority: 0.85, changeFrequency: "weekly" };
+  }
+
+  if (route.startsWith("/pt/")) {
     return { priority: 0.85, changeFrequency: "weekly" };
   }
 

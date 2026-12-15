@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   keywords: horucisusedSeoKeywords,
+  category: "Online Dating",
   alternates: {
     canonical: PAGE_URL,
   },
@@ -48,6 +49,10 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     images: [horucisusedVisuals.ogImage],
+  },
+  other: {
+    "geo.region": "SK",
+    "geo.placename": "Slovakia",
   },
   robots: {
     index: true,
@@ -83,6 +88,18 @@ export default function HoruciSusedPage() {
           description: DESCRIPTION,
           url: PAGE_URL,
           inLanguage: "en",
+          datePublished: "2026-12-15",
+          dateModified: "2026-12-15",
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: horucisusedVisuals.ogImage,
+            width: 1200,
+            height: 630,
+          },
+          audience: {
+            "@type": "PeopleAudience",
+            suggestedMinAge: 18,
+          },
           about: [
             { "@type": "Thing", name: "Slovakia dating sites" },
             { "@type": "Thing", name: "Online dating Slovakia" },
