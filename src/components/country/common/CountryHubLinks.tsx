@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getReadyNicheHubsForCountry } from "@/data/seo/seoNicheHubs";
+import { getReadySeoBestLists } from "@/data/seo/seoBestLists";
 import {
   HUB_COUNTRY_LINKS,
   getHubGuideLinks,
@@ -40,6 +42,16 @@ export default function CountryHubLinks({
   const guides = getHubGuideLinks(hub);
   const reviews = getHubReviewLinks(hub);
   const otherHubs = HUB_COUNTRY_LINKS.filter((link) => link.slug !== hub);
+  const nicheHubs: HubLink[] = getReadyNicheHubsForCountry(hub).map((entry) => ({
+    href: entry.path,
+    label: `${entry.niche} dating`,
+  }));
+  const bestLists: HubLink[] = getReadySeoBestLists()
+    .filter((entry) => entry.country === hub)
+    .map((entry) => ({
+      href: entry.path,
+      label: entry.h1,
+    }));
   const headingId = `${hub}-hub-links`;
 
   return (
@@ -66,6 +78,8 @@ export default function CountryHubLinks({
             </Link>
           </p>
         ) : null}
+        <LinkGroup title={`Niche hubs for ${countryName}`} links={nicheHubs} />
+        <LinkGroup title={`Best lists for ${countryName}`} links={bestLists} />
         <LinkGroup title={`Guides for ${countryName}`} links={guides} />
         <LinkGroup title="Reviews" links={reviews} />
         <LinkGroup title="Other countries" links={otherHubs} />

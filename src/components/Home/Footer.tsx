@@ -2,6 +2,7 @@ import Flag from "@/components/common/Flag";
 import Link from "next/link";
 import BrandLogo from "@/components/Home/BrandLogo";
 import { availableCountries } from "@/data/countries";
+import { getReadySeoGuides } from "@/data/seo/seoGuides";
 import { LOCAL_HUBS } from "@/lib/countryHubs";
 
 const legalLinks = [
@@ -14,6 +15,7 @@ const legalLinks = [
 
 export default function Footer({ tone = "default" }: { tone?: "default" | "home" }) {
   const home = tone === "home";
+  const showGuidesLink = getReadySeoGuides().length > 0;
   return (
     <footer className={`border-t border-white/10 text-white ${home ? "bg-[#0c1230]" : "bg-[#050505]"}`}>
       <div className="mx-auto max-w-7xl px-5 py-5">
@@ -54,6 +56,14 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
             {availableCountries.length > 0 && (
               <span className="hidden h-3 w-px bg-white/15 sm:inline-block" />
             )}
+            {showGuidesLink ? (
+              <Link
+                href="/guides"
+                className="text-white/55 transition hover:text-[#E83E9B]"
+              >
+                Guides
+              </Link>
+            ) : null}
             {legalLinks.map((link) => (
               <Link
                 key={link.href}

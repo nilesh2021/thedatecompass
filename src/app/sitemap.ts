@@ -9,6 +9,7 @@ import { fuckFinderCountryPages } from "@/data/fuckFinderCountryPages";
 import { manfinderCountryPages } from "@/data/manfinderCountryPages";
 import { realSexClubCountryPages } from "@/data/realSexClubCountryPages";
 import { germanyOffers } from "@/data/germanyOffers";
+import { getReadySeoSitemapRoutes } from "@/data/seo/seoReadyRoutes";
 import { USA_REVIEW_SLUGS } from "@/data/usaOffers";
 import { SITE_URL } from "@/lib/sitemap";
 import {
@@ -179,6 +180,16 @@ function getRouteMeta(route: string): RouteMeta {
     return { priority: 0.8, changeFrequency: "weekly" };
   }
 
+  if (
+    route.startsWith("/alternatives/") ||
+    route.startsWith("/compare/") ||
+    route.startsWith("/guides") ||
+    route.endsWith("-dating") ||
+    route.includes("/best-")
+  ) {
+    return { priority: 0.8, changeFrequency: "weekly" };
+  }
+
   if (route.startsWith("/offers/")) {
     return { priority: 0.85, changeFrequency: "weekly" };
   }
@@ -227,6 +238,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...AUSTRALIA_REVIEW_ROUTES,
     ...UK_REVIEW_ROUTES,
     ...DENMARK_REVIEW_ROUTES,
+    ...getReadySeoSitemapRoutes(),
   ];
 
   return routes.map((route) => {

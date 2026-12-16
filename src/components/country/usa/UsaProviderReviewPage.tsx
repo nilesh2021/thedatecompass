@@ -7,6 +7,7 @@ import UsaAffiliateLink from "@/components/country/usa/UsaAffiliateLink";
 import { CompareMoreCountrySites } from "@/components/country/common/CountryHubCrossLinks";
 import FixedOfferCta from "@/components/landing/FixedOfferCta";
 import RelatedOffers from "@/components/seo/RelatedOffers";
+import SeoCompareLinks from "@/components/seo/SeoCompareLinks";
 import { USA_PAGE_LAST_UPDATED, type UsaOffer } from "@/data/usaOffers";
 
 const linkFocus =
@@ -631,6 +632,8 @@ export default function UsaProviderReviewPage({
           </p>
         </div>
       </section>
+
+      {offer.slug ? <SeoCompareLinks offerSlug={offer.slug} /> : null}
 
       <CountryFaqSection
         variant="usa"
