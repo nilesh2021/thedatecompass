@@ -15,7 +15,6 @@ const IGNORED_SLUGS = new Set([
   "slug",
   "dreamz",
   "sex-emulator",
-  "litlatinz",
   "pridepair",
 ]);
 

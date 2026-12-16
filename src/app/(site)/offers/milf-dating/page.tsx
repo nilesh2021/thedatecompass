@@ -73,13 +73,13 @@ export default function MilfDatingPage() {
               {
                 "@type": "ListItem",
                 position: 2,
-                name: "Mature Dating",
-                item: "https://www.thedatecompass.com/top-offers/mature",
+                name: "Offers",
+                item: "https://www.thedatecompass.com/top-offers",
               },
               {
                 "@type": "ListItem",
                 position: 3,
-                name: "MilfFinder Dating",
+                name: "MilfFinder",
                 item: "https://www.thedatecompass.com/offers/milf-dating",
               },
             ],

@@ -15,6 +15,7 @@ import {
   Sparkles,
   Star,
   Users,
+  X,
 } from "lucide-react";
 
 import Header from "@/components/Home/Header";
@@ -28,11 +29,20 @@ import { appendGoPlacement } from "@/lib/affiliateUrl";
 import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
 
 import {
+  milfDatingAlternatives,
+  milfDatingAvailability,
+  milfDatingCons,
   milfDatingExploreCards,
   milfDatingFaqs,
   milfDatingFeatures,
+  milfDatingLastUpdated,
+  milfDatingLegitPoints,
   milfDatingOffer,
+  milfDatingPros,
+  milfDatingSafetyTips,
+  milfDatingSignupSteps,
   milfDatingTrustPoints,
+  milfDatingVerdict,
   milfDatingVisuals,
 } from "@/data/milfDatingOffers";
 
@@ -43,6 +53,9 @@ const primaryButton =
 
 const secondaryButton =
   "inline-flex min-h-[56px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 text-sm font-bold uppercase tracking-[0.1em] text-cream transition duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.08]";
+
+const crumbLink =
+  "font-semibold text-amber-200/90 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400";
 
 function MilfFinderLogo({
   className = "",
@@ -77,11 +90,13 @@ function VisitCta({
   placement,
   className = primaryButton,
   label,
+  offerName = milfDatingOffer.name,
 }: {
   href: string;
   placement: string;
   className?: string;
   label?: string;
+  offerName?: string;
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
@@ -90,7 +105,7 @@ function VisitCta({
       target="_blank"
       rel={REL}
       className={className}
-      onClick={() => trackAffiliateClick(milfDatingOffer.name, placement)}
+      onClick={() => trackAffiliateClick(offerName, placement)}
     >
       <span className="flex flex-1 items-center justify-center px-7 text-sm font-extrabold uppercase tracking-[0.1em]">
         {label ?? milfDatingOffer.ctaLabel}
@@ -147,6 +162,35 @@ export default function MilfDatingLanding() {
 
       <main className="relative overflow-hidden bg-[#0c0a09] text-cream">
         <NoiseOverlay />
+
+        <nav
+          aria-label="Breadcrumb"
+          className="border-b border-amber-400/10 bg-[#12100e] px-5 py-4 lg:px-8"
+        >
+          <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 text-sm text-cream/70">
+            <li>
+              <Link href="/" className={crumbLink}>
+                Home
+              </Link>
+            </li>
+            <li aria-hidden className="text-cream/30">
+              /
+            </li>
+            <li>
+              <Link href="/top-offers" className={crumbLink}>
+                Offers
+              </Link>
+            </li>
+            <li aria-hidden className="text-cream/30">
+              /
+            </li>
+            <li>
+              <span className="font-medium text-cream" aria-current="page">
+                MilfFinder
+              </span>
+            </li>
+          </ol>
+        </nav>
 
         {/* HERO */}
         <section className="relative min-h-[760px] overflow-hidden lg:min-h-[820px]">
@@ -270,6 +314,108 @@ export default function MilfDatingLanding() {
           </div>
         </section>
 
+        {/* LAST UPDATED + QUICK VERDICT */}
+        <section
+          id="verdict"
+          className="border-b border-amber-400/10 bg-[#12100e] px-5 py-12 lg:px-8 lg:py-14"
+        >
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-fog/70">
+              Last updated{" "}
+              <time dateTime={milfDatingLastUpdated.iso}>
+                {milfDatingLastUpdated.label}
+              </time>
+            </p>
+
+            <div className="rounded-2xl border border-amber-400/20 bg-[#0c0a09] p-6 sm:p-8 lg:p-10">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+                Quick verdict
+              </p>
+              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
+                Honest summary of MilfFinder
+              </h2>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-fog sm:text-base">
+                {milfDatingVerdict.summary}
+              </p>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-amber-400/15 bg-white/[0.03] p-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">
+                    Best for
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-cream/90">
+                    {milfDatingVerdict.bestFor}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-fog">
+                    Not for
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-cream/80">
+                    {milfDatingVerdict.notFor}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <VisitCta href={affiliateUrl} placement="verdict" />
+              </div>
+              <AffiliateNote className="mt-4 max-w-md text-[11px] leading-5 text-fog/60" />
+            </div>
+          </div>
+        </section>
+
+        {/* PROS & CONS */}
+        <section
+          id="pros-cons"
+          className="border-b border-amber-400/10 px-5 py-14 lg:px-8 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+              At a glance
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+              Pros and cons
+            </h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-amber-400/15 bg-[#12100e] p-6">
+                <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-amber-300">
+                  Pros
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {milfDatingPros.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-6 text-fog">
+                      <Check
+                        size={16}
+                        className="mt-1 shrink-0 text-amber-400"
+                        aria-hidden
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-[#12100e]/80 p-6">
+                <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-cream/80">
+                  Cons
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {milfDatingCons.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-6 text-fog">
+                      <X
+                        size={16}
+                        className="mt-1 shrink-0 text-fog/70"
+                        aria-hidden
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* QUICK BENEFITS */}
         <section
           id="benefits"
@@ -303,6 +449,122 @@ export default function MilfDatingLanding() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* IS MILFFINDER LEGIT */}
+        <section
+          id="legit"
+          className="border-b border-amber-400/10 px-5 py-14 lg:px-8 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+              Trust check
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+              Is MilfFinder legit?
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-fog">
+              Here is what we can verify from our listing data—not ratings or
+              invented membership stats.
+            </p>
+
+            <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              {milfDatingLegitPoints.map((point) => (
+                <li
+                  key={point}
+                  className="flex gap-3 rounded-xl border border-amber-400/10 bg-[#12100e] p-4 text-sm leading-6 text-fog"
+                >
+                  <ShieldCheck
+                    size={18}
+                    className="mt-0.5 shrink-0 text-amber-400"
+                    aria-hidden
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-10 text-lg font-bold">Practical safety tips</h3>
+            <ul className="mt-4 space-y-3">
+              {milfDatingSafetyTips.map((tip, index) => (
+                <li key={tip} className="flex gap-3 text-sm leading-6 text-fog">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500/10 text-[11px] font-bold text-amber-300">
+                    {index + 1}
+                  </span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* HOW TO SIGN UP */}
+        <section
+          id="signup"
+          className="border-b border-amber-400/10 bg-[#12100e]/60 px-5 py-14 lg:px-8 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+              Getting started
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+              How to sign up
+            </h2>
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+              {milfDatingSignupSteps.map((step, index) => (
+                <li
+                  key={step}
+                  className="rounded-2xl border border-amber-400/10 bg-[#0c0a09] p-5"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">
+                    Step {index + 1}
+                  </span>
+                  <p className="mt-2 text-sm leading-6 text-fog">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* WHERE AVAILABLE */}
+        <section
+          id="availability"
+          className="border-b border-amber-400/10 px-5 py-14 lg:px-8 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+              Country pages
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+              Where MilfFinder is available
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-fog">
+              TheDateCompass currently lists MilfFinder with country hubs and
+              indexed reviews for these markets:
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {milfDatingAvailability.map((item) => (
+                <div
+                  key={item.country}
+                  className="rounded-2xl border border-amber-400/15 bg-[#12100e] p-5"
+                >
+                  <p className="text-lg font-black">{item.country}</p>
+                  <ul className="mt-3 space-y-2 text-sm">
+                    <li>
+                      <Link href={item.hubHref} className={crumbLink}>
+                        {item.hubLabel}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={item.reviewHref} className={crumbLink}>
+                        {item.reviewLabel}
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -574,6 +836,57 @@ export default function MilfDatingLanding() {
 
                 <AffiliateNote className="mt-5 text-[11px] leading-5 text-fog/60" />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ALTERNATIVES */}
+        <section
+          id="alternatives"
+          className="border-b border-amber-400/10 px-5 py-14 lg:px-8 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+              Compare options
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+              MilfFinder alternatives
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-fog">
+              Other mature or adult listings on TheDateCompass if you want a
+              side-by-side comparison before you join.
+            </p>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {milfDatingAlternatives.map((alt) => (
+                <div
+                  key={alt.slug}
+                  className="flex flex-col rounded-2xl border border-amber-400/15 bg-[#12100e] p-6"
+                >
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                    {alt.category}
+                  </p>
+                  <h3 className="mt-2 text-xl font-black">{alt.name}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-fog">
+                    {alt.text}
+                  </p>
+                  <Link
+                    href={alt.reviewHref}
+                    className={`mt-4 inline-flex text-sm ${crumbLink}`}
+                  >
+                    Read {alt.name} review
+                  </Link>
+                  <div className="mt-5">
+                    <VisitCta
+                      href={alt.href}
+                      placement="alternatives"
+                      offerName={alt.name}
+                      label={`Visit ${alt.name}`}
+                      className={`${primaryButton} w-full`}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
