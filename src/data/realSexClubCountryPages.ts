@@ -1634,13 +1634,19 @@ const REALSEXCLUB_HREFLANG_MAP: Record<string, string> = {
 export function realSexClubCountryMetadata(
   page: RealSexClubCountryPage,
 ): Metadata {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy load; pageSeo imports this file
+  const { getBrandSeo } = require("@/lib/pageSeo") as typeof import("@/lib/pageSeo");
+  const seo = getBrandSeo(page.path);
+  const metaTitle = seo?.title ?? page.title;
+  const metaDescription = seo?.description ?? page.description;
+
   const canonicalUrl = `${REALSEXCLUB_SITE_URL}${page.path}`;
 
   return {
     title: {
-      absolute: page.title,
+      absolute: metaTitle,
     },
-    description: page.description,
+    description: metaDescription,
     keywords: page.keywords,
     category: "Online Dating",
     alternates: {
@@ -1648,8 +1654,8 @@ export function realSexClubCountryMetadata(
       languages: REALSEXCLUB_HREFLANG_MAP,
     },
     openGraph: {
-      title: page.title,
-      description: page.description,
+      title: metaTitle,
+      description: metaDescription,
       url: canonicalUrl,
       siteName: "TheDateCompass",
       locale: page.ogLocale,
@@ -1665,8 +1671,8 @@ export function realSexClubCountryMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
-      description: page.description,
+      title: metaTitle,
+      description: metaDescription,
       images: [realSexClubCountryVisuals.ogImage],
     },
     other: {

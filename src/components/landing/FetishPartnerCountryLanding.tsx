@@ -10,6 +10,7 @@ import {
   Search,
   KeyRound,
 } from "lucide-react";
+import { CompareMoreCountrySites } from "@/components/country/common/CountryHubCrossLinks";
 import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
@@ -361,6 +362,9 @@ export default function FetishPartnerCountryLanding({
               ))}
             </div>
           </section>
+          {page.hubHref ? (
+            <CompareMoreCountrySites hubPath={page.hubHref} className="!px-6" />
+          ) : null}
         </main>
       </div>
       <Footer />

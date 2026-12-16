@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import {
+  CompareMoreUsaSites,
+  UsaHubBreadcrumb,
+} from "@/components/country/usa/UsaHubCrossLinks";
 import GayBloomUsaLanding from "@/components/landing/GayBloomUsaLanding";
 import { gayBloomUsaFaqs } from "@/data/gayBloomUsa";
 import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
@@ -65,7 +69,9 @@ export const metadata: Metadata = {
 export default function GayBloomUsaPage() {
   return (
     <div className="pb-24 font-sans lg:pb-0">
+      <UsaHubBreadcrumb currentPageLabel="GayBloom" />
       <GayBloomUsaLanding />
+      <CompareMoreUsaSites className="bg-[#0a0709]" />
 
       <script
         type="application/ld+json"

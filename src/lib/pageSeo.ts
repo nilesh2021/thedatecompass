@@ -9,6 +9,7 @@ import { germanyOffers } from "@/data/germanyOffers";
 import { grannyHunterOffer } from "@/data/grannyHunterOffers";
 import { manFinderOffer } from "@/data/manFinderOffers";
 import { milfDatingOffer } from "@/data/milfDatingOffers";
+import { naughtycharmOffer } from "@/data/naughtycharmOffers";
 import { realSexClubOffer } from "@/data/realSexClubOffer";
 import { transDateOffer } from "@/data/transDateDatingOffers";
 import { fetishPartnerCountryPages } from "@/data/fetishPartnerCountryPages";
@@ -20,6 +21,8 @@ import { hubOgLocale, isHubSlug } from "@/lib/countryHubs";
 
 export const SITE_NAME = "TheDateCompass";
 export const SITE_URL = "https://www.thedatecompass.com";
+
+export const SEO_YEAR = new Date().getFullYear();
 
 export type OgLocale =
   | "en_US"
@@ -33,6 +36,7 @@ export type OgLocale =
 
 const DESC_MIN = 120;
 const DESC_MAX = 155;
+const TITLE_MAX = 60;
 
 export type BrandSeo = {
   title: string;
@@ -46,9 +50,9 @@ type BrandPage = {
   brand: string;
   country?: string;
   category?: string;
+  keyFocus?: string;
   german?: boolean;
   localeHint?: string;
-  description?: string;
 };
 
 type OfferLike = {
@@ -56,7 +60,38 @@ type OfferLike = {
   slug?: string;
   category: string;
   country?: string;
+  keyFocus?: string;
 };
+
+const COUNTRY_TOKEN_LABELS: Record<string, string> = {
+  australia: "Australia",
+  austria: "Austria",
+  canada: "Canada",
+  "czech-republic": "Czech Republic",
+  denmark: "Denmark",
+  finland: "Finland",
+  france: "France",
+  germany: "Germany",
+  hungary: "Hungary",
+  ireland: "Ireland",
+  italy: "Italy",
+  netherlands: "Netherlands",
+  "new-zealand": "New Zealand",
+  norway: "Norway",
+  sweden: "Sweden",
+  switzerland: "Switzerland",
+  uk: "UK",
+  usa: "USA",
+};
+
+export function seoCountryLabel(token: string): string {
+  const key = token.trim().toLowerCase();
+  if (COUNTRY_TOKEN_LABELS[key]) return COUNTRY_TOKEN_LABELS[key];
+  return key
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
 
 export function ogLocaleForCountry(country?: string): OgLocale {
   const key = (country ?? "").trim().toLowerCase();
@@ -103,37 +138,74 @@ export function fitDescription(sentences: string[]): string {
   return text;
 }
 
-function plainTitle(page: BrandPage): string {
-  if (page.german) {
-    return `${page.brand} Erfahrungen (Deutschland) | ${SITE_NAME}`;
+function keyFocusSnippet(page: BrandPage): string {
+  if (page.keyFocus) {
+    const focus = page.keyFocus.replace(/\s+/g, " ").trim();
+    if (focus.length <= 48) return focus.charAt(0).toLowerCase() + focus.slice(1);
+    const cut = focus.slice(0, 45).replace(/\s+\S*$/, "");
+    return cut.charAt(0).toLowerCase() + cut.slice(1);
   }
-  const countryPart = page.country ? ` – ${page.country}` : "";
-  return `${page.brand} Review${countryPart} | ${SITE_NAME}`;
+  if (page.category) {
+    const cat = page.category.replace(/\s+/g, " ").trim().toLowerCase();
+    if (cat.length <= 40) return cat;
+    return cat.slice(0, 40).replace(/\s+\S*$/, "");
+  }
+  return "how signup works";
 }
 
-function categoryTitle(page: BrandPage): string {
-  if (!page.category) return plainTitle(page);
-  if (page.german) {
-    return `${page.brand} Erfahrungen (Deutschland) (${page.category}) | ${SITE_NAME}`;
-  }
-  const countryPart = page.country ? ` – ${page.country}` : "";
-  return `${page.brand} Review${countryPart} (${page.category}) | ${SITE_NAME}`;
+function isHungarianProviderPage(page: BrandPage): boolean {
+  return page.path.startsWith("/hu/");
 }
 
-function brandDescription(page: BrandPage): string {
-  if (page.german) {
+function trimTitleToMax(title: string): string {
+  if (title.length <= TITLE_MAX) return title;
+  const withoutSite = title.replace(` | ${SITE_NAME}`, "").trim();
+  if (withoutSite.length <= TITLE_MAX) return withoutSite;
+  const withoutLegit = withoutSite.replace(/: Is It Legit\?/, "").replace(/: Megbízható\?/, "");
+  if (withoutLegit.length <= TITLE_MAX) return withoutLegit;
+  return withoutLegit.slice(0, TITLE_MAX).replace(/\s+\S*$/, "").trim();
+}
+
+export function buildReviewProviderTitle(
+  page: BrandPage,
+  year: number = SEO_YEAR,
+  disambiguator?: string,
+): string {
+  const hu = isHungarianProviderPage(page);
+  const suffix = disambiguator ? ` (${disambiguator})` : "";
+  const countryPart = page.country ? ` ${page.country}` : "";
+
+  let core: string;
+  if (hu) {
+    core = `${page.brand} értékelés${countryPart} ${year}: Megbízható?${suffix}`;
+  } else if (page.country) {
+    core = `${page.brand} Review${countryPart} ${year}: Is It Legit?${suffix}`;
+  } else {
+    core = `${page.brand} Review ${year}: Is It Legit?${suffix}`;
+  }
+
+  return trimTitleToMax(`${core} | ${SITE_NAME}`);
+}
+
+export function buildReviewProviderDescription(page: BrandPage, year: number = SEO_YEAR): string {
+  const focus = keyFocusSnippet(page);
+
+  if (isHungarianProviderPage(page)) {
+    const huFocus =
+      page.keyFocus && /[áéíóöőúüű]/i.test(page.keyFocus)
+        ? page.keyFocus
+        : "réteg- és fétisérdeklődésű kapcsolatok";
     return fitDescription([
-      `Erfahrungen zu ${page.brand} in Deutschland.`,
-      page.category ? `Kategorie: ${page.category}.` : "",
-      "Die Seite beschreibt die Einordnung, bevor du den Anbieter besuchst.",
+      `Megbízható a ${page.brand}? ${year}-es értékelésünk bemutatja, kinek szól, a ${huFocus} fókuszt és mit érdemes ellenőrizni.`,
+      "Csak 18 éven felülieknek. A feltételeket a szolgáltatónál ellenőrizze.",
     ]);
   }
 
-  const place = page.country ? ` for visitors in ${page.country}` : "";
+  const core = `Is ${page.brand} legit? Our ${year} ${page.brand} review covers who it's for, ${focus}, and what to check before joining. 18+ only.`;
+  if (core.length <= DESC_MAX && core.length >= DESC_MIN) return core;
   return fitDescription([
-    `Read the ${page.brand} review${place}.`,
-    page.category ? `Category: ${page.category}.` : "",
-    "See what this listing covers before you visit the provider site.",
+    `Is ${page.brand} legit? Our ${year} ${page.brand} review covers who it's for, ${focus}, and what to check before joining.`,
+    "18+ only.",
   ]);
 }
 
@@ -146,6 +218,7 @@ function reviewPages(offers: OfferLike[], hub: string, fallbackCountry: string):
         brand: offer.name,
         country: offer.country || fallbackCountry,
         category: offer.category,
+        keyFocus: offer.keyFocus,
         localeHint: hub,
       },
     ];
@@ -176,6 +249,7 @@ const INDEXABLE_OFFERS = new Set([
   "/offers/hookupfinder",
   "/offers/horucisused",
   "/offers/wannahookup",
+  "/offers/naughtycharm",
   "/pt/beijosquentes",
   "/usa/gaybloom",
   "/de/fremdgehen69",
@@ -199,37 +273,56 @@ const brandPages: BrandPage[] = [
     path: "/offers/manfinder",
     brand: manFinderOffer.name,
     category: manFinderOffer.category,
+    keyFocus: "gay men seeking connections",
+  },
+  {
+    path: "/offers/manfinder-v2",
+    brand: manFinderOffer.name,
+    category: manFinderOffer.category,
+    keyFocus: "gay men seeking connections",
   },
   {
     path: "/offers/grannyhunter",
     brand: grannyHunterOffer.name,
     category: grannyHunterOffer.category,
+    keyFocus: "mature dating preferences",
   },
   {
     path: "/offers/milf-dating",
     brand: milfDatingOffer.name,
     category: milfDatingOffer.category,
+    keyFocus: "mature singles and low-pressure dating",
   },
   {
     path: "/offers/casual-dating",
     brand: casualDatingOffer.name,
     category: casualDatingOffer.category,
+    keyFocus: "casual adult connections",
   },
   {
     path: "/offers/transdate-dating",
     brand: transDateOffer.name,
     category: transDateOffer.category,
+    keyFocus: "inclusive transgender connections",
   },
   {
     path: "/offers/realsexclub",
     brand: realSexClubOffer.name,
     category: realSexClubOffer.category,
+    keyFocus: "adult dating and social listings",
+  },
+  {
+    path: "/offers/naughtycharm",
+    brand: naughtycharmOffer.name,
+    category: naughtycharmOffer.category,
+    keyFocus: "discreet casual dating for US adults",
   },
   {
     path: "/offers/realsexclub-denmark",
     brand: realSexClubOffer.name,
     country: "Denmark",
     category: realSexClubOffer.category,
+    keyFocus: "adult dating and social listings",
     localeHint: "denmark",
   },
   {
@@ -237,6 +330,7 @@ const brandPages: BrandPage[] = [
     brand: gonaughty?.name ?? "GoNaughty",
     country: gonaughty?.country ?? "Australia",
     category: gonaughty?.category,
+    keyFocus: gonaughty?.keyFocus,
     localeHint: "australia",
   },
   {
@@ -244,39 +338,45 @@ const brandPages: BrandPage[] = [
     brand: transDateOffer.name,
     country: "Norway",
     category: transDateOffer.category,
+    keyFocus: "inclusive transgender connections",
   },
   {
     path: "/offers/free-dating-sites-for-gay",
     brand: manFinderOffer.name,
     category: manFinderOffer.category,
+    keyFocus: "gay men seeking connections",
   },
   {
     path: "/offers/gay-dating-usa",
     brand: manFinderOffer.name,
     country: "USA",
     category: manFinderOffer.category,
+    keyFocus: "gay men seeking connections",
     localeHint: "usa",
   },
   {
     path: "/usa/gaybloom",
     brand: gayBloom?.name ?? "GayBloom",
-    country: gayBloom?.country ?? "USA",
+    country: "USA",
     category: gayBloom?.category,
+    keyFocus: gayBloom?.keyFocus,
     localeHint: "usa",
-    description:
-      "GayBloom is listed for gay dating in the USA. See category focus and listed features before you visit the provider.",
   },
   {
     path: "/de/fremdgehen69",
     brand: fremdgehen?.name ?? "Fremdgehen69",
+    country: "Germany",
     category: fremdgehen?.category,
+    keyFocus: fremdgehen?.keyFocus,
     german: true,
     localeHint: "de",
   },
   {
     path: "/de/fetishpartner",
     brand: fetishPartner?.name ?? "FetishPartner",
+    country: "Germany",
     category: fetishPartner?.category,
+    keyFocus: fetishPartner?.keyFocus,
     german: true,
     localeHint: "de",
   },
@@ -285,6 +385,7 @@ const brandPages: BrandPage[] = [
     brand: fetishPartnerCanada?.name ?? "FetishPartner",
     country: "Canada",
     category: fetishPartnerCanada?.category,
+    keyFocus: fetishPartnerCanada?.keyFocus,
     localeHint: "canada",
   },
   {
@@ -292,18 +393,21 @@ const brandPages: BrandPage[] = [
     brand: "HookUpFinder",
     country: "South Africa",
     category: "Casual dating",
+    keyFocus: "casual dating connections",
   },
   {
     path: "/offers/horucisused",
     brand: "Horúci Sused",
     country: "Slovakia",
     category: "Casual dating",
+    keyFocus: "casual dating connections",
   },
   {
     path: "/offers/wannahookup",
     brand: "WannaHookup",
     country: "USA",
     category: "Casual dating",
+    keyFocus: "casual hookups and messaging",
     localeHint: "usa",
   },
   {
@@ -311,28 +415,36 @@ const brandPages: BrandPage[] = [
     brand: "BeijosQuentes",
     country: "Portugal",
     category: "Encontros casuais",
+    keyFocus: "casual dating in Portugal",
     localeHint: "pt",
-    description:
-      "Descobre o BeijosQuentes em Portugal para maiores de 18 anos. Registo gratuito para chat e encontros casuais em Lisboa, Porto, Braga, Coimbra e Faro.",
   },
   ...fetishPartnerCountryPages.map((page) => ({
     path: page.path,
     brand: "FetishPartner",
-    country: page.ui.country,
+    country:
+      page.countryToken === "hungary"
+        ? "Magyarország"
+        : seoCountryLabel(page.countryToken),
     category: "Adult social",
+    keyFocus:
+      page.countryToken === "hungary"
+        ? "réteg- és fétisérdeklődésű kapcsolatok"
+        : "niche adult interests and connections",
   })),
   ...fuckFinderCountryPages.map((page) => ({
     path: page.path,
     brand: "FuckFinder",
-    country: page.ui.country,
+    country: seoCountryLabel(page.countryToken),
     category: "Casual dating",
+    keyFocus: "casual adult encounters and messaging",
     german: false,
   })),
   ...manfinderCountryPages.map((page) => ({
     path: page.path,
     brand: "Manfinder",
-    country: page.ui.country,
+    country: seoCountryLabel(page.countryToken),
     category: "Gay dating",
+    keyFocus: "men looking to meet other men",
     german: false,
   })),
   ...realSexClubCountryPages.map((page) => ({
@@ -340,9 +452,9 @@ const brandPages: BrandPage[] = [
     brand: "RealSexClub",
     country: page.areaServedCountry,
     category: "Adult dating",
+    keyFocus: "adult dating and social listings",
     german: page.hreflang.startsWith("de"),
     localeHint: page.countryToken,
-    description: page.description,
   })),
 ];
 
@@ -352,12 +464,21 @@ function pageRank(page: BrandPage): number {
   return 2;
 }
 
+function shortCategory(category?: string): string | undefined {
+  if (!category) return undefined;
+  const trimmed = category.trim();
+  if (trimmed.length <= 24) return trimmed;
+  return trimmed.slice(0, 24).replace(/\s+\S*$/, "");
+}
+
 const titleByPath = new Map<string, string>();
 const seenTitles = new Set<string>();
 
 for (const page of [...brandPages].sort((a, b) => pageRank(a) - pageRank(b))) {
-  let title = plainTitle(page);
-  if (seenTitles.has(title)) title = categoryTitle(page);
+  let title = buildReviewProviderTitle(page);
+  if (seenTitles.has(title)) {
+    title = buildReviewProviderTitle(page, SEO_YEAR, shortCategory(page.category));
+  }
   seenTitles.add(title);
   titleByPath.set(page.path, title);
 }
@@ -373,9 +494,7 @@ export function getBrandSeo(path: string): BrandSeo | null {
   return {
     title,
     headline,
-    description: page.description
-      ? fitDescription([page.description])
-      : brandDescription(page),
+    description: buildReviewProviderDescription(page),
     locale: ogLocaleForCountry(page.german ? "de" : page.localeHint ?? page.country),
   };
 }

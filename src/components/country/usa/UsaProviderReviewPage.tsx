@@ -4,6 +4,7 @@ import CountryFaqSection from "@/components/country/common/CountryFaqSection";
 import type { CountryFaqItem } from "@/components/country/common/CountryFaqSection";
 import CountrySectionHeading from "@/components/country/common/CountrySectionHeading";
 import UsaAffiliateLink from "@/components/country/usa/UsaAffiliateLink";
+import { CompareMoreCountrySites } from "@/components/country/common/CountryHubCrossLinks";
 import FixedOfferCta from "@/components/landing/FixedOfferCta";
 import RelatedOffers from "@/components/seo/RelatedOffers";
 import { USA_PAGE_LAST_UPDATED, type UsaOffer } from "@/data/usaOffers";
@@ -472,6 +473,9 @@ export default function UsaProviderReviewPage({
           </div>
         </div>
       </section>
+
+      <CompareMoreCountrySites hubPath={country.backHref} />
+
       <RelatedOffers />
       <FixedOfferCta
         offer={{ name: offer.name, url: offer.href, promo: `Listed for ${country.label} · 18+` }}

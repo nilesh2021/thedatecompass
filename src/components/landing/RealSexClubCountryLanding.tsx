@@ -13,6 +13,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import {
+  CompareMoreCountrySites,
+  CountryHubBreadcrumb,
+} from "@/components/country/common/CountryHubCrossLinks";
 import Footer from "@/components/Home/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
@@ -179,6 +183,14 @@ export default function RealSexClubCountryLanding({
           </a>
         </div>
       </header>
+
+      {page.hubHref ? (
+        <CountryHubBreadcrumb
+          hubPath={page.hubHref}
+          currentPageLabel={page.ui.breadcrumbLabel}
+          className="border-[#8b1115]/40 bg-[#07080a]"
+        />
+      ) : null}
 
       <main>
         {/* SECTION 1: FULL-BLEED SMOKY CHARCOAL HERO + FLOATING BLACK VELVET CARD */}
@@ -603,6 +615,13 @@ export default function RealSexClubCountryLanding({
             </nav>
           </div>
         </section>
+
+        {page.hubHref ? (
+          <CompareMoreCountrySites
+            hubPath={page.hubHref}
+            className="border-[#8b1115]/30 bg-[#080d14]"
+          />
+        ) : null}
       </main>
 
       {/* MOBILE STICKY DEEP-CRIMSON CTA */}

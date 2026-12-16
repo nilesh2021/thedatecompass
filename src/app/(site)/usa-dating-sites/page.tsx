@@ -135,6 +135,16 @@ export default function UsaDatingSitesPage() {
               <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 sm:text-lg">
                 Explore dating sites and platforms available across the USA.
               </p>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-white/65 sm:text-lg">
+                See our full comparison of{" "}
+                <Link
+                  href="/usa"
+                  className="font-semibold text-pink-300 underline-offset-4 hover:text-pink-200 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-400"
+                >
+                  adult dating sites in the USA
+                </Link>
+                .
+              </p>
               <a
                 href="#featured"
                 className="group mt-9 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-indigo-500 px-7 py-4 text-[0.78rem] font-bold uppercase tracking-[0.14em] text-white shadow-[0_0_40px_rgba(236,72,153,0.35)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_55px_rgba(168,85,247,0.45)]"

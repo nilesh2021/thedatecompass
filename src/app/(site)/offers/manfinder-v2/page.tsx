@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import ManFinderLandingV2 from "@/components/landing/ManFinderLandingV2";
+import { getBrandSeo } from "@/lib/pageSeo";
+
+const PAGE_PATH = "/offers/manfinder-v2";
+const seo = getBrandSeo(PAGE_PATH)!;
 
 export const metadata: Metadata = {
-  title: "ManFinder | Gay Dating for Men",
-  description:
-    "Meet men looking for men. Discover ManFinder, a gay dating platform for men seeking connections, conversations, and casual dating.",
+  title: {
+    absolute: seo.title,
+  },
+  description: seo.description,
   keywords: [
     "ManFinder",
     "gay dating",
@@ -18,9 +23,8 @@ export const metadata: Metadata = {
     canonical: "https://www.thedatecompass.com/offers/manfinder",
   },
   openGraph: {
-    title: "ManFinder | Gay Dating for Men",
-    description:
-      "Meet men looking for men. Explore ManFinder and discover new connections.",
+    title: seo.title,
+    description: seo.description,
     url: "https://www.thedatecompass.com/offers/manfinder",
     siteName: "TheDateCompass",
     type: "website",

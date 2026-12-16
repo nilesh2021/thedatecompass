@@ -2,20 +2,18 @@ import NaughtyCharmLanding from "@/components/landing/NaughtyCharmLanding";
 import JsonLd from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { naughtycharmVisuals } from "@/data/naughtycharmOffers";
+import { getBrandSeo } from "@/lib/pageSeo";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 
-const PAGE_URL = "https://www.thedatecompass.com/offers/naughtycharm";
-
-const TITLE = "NaughtyCharm: Discreet Dates, Without the Wait | TheDateCompass";
-
-const DESCRIPTION =
-  "Casual dating for adults in the USA. Confirm you are 18 or older, then continue to NaughtyCharm. Adults 18+.";
+const PAGE_PATH = "/offers/naughtycharm";
+const PAGE_URL = `https://www.thedatecompass.com${PAGE_PATH}`;
+const seo = getBrandSeo(PAGE_PATH)!;
 
 export const metadata: Metadata = {
   title: {
-    absolute: TITLE,
+    absolute: seo.title,
   },
-  description: DESCRIPTION,
+  description: seo.description,
   keywords: [
     "NaughtyCharm",
     "casual dating",
@@ -28,8 +26,8 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: seo.title,
+    description: seo.description,
     locale: "en_US",
     url: PAGE_URL,
     siteName: "TheDateCompass",
@@ -45,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: seo.title,
+    description: seo.description,
     images: [naughtycharmVisuals.hero],
   },
   robots: {
@@ -55,31 +53,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NaughtyCharmPage() {
+export default function NaughtyCharmOfferPage() {
   return (
-    <div className="font-sans">
-      <NaughtyCharmLanding />
+    <>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "https://www.thedatecompass.com" },
-          { name: "Offers", url: "https://www.thedatecompass.com/top-offers" },
           { name: "NaughtyCharm", url: PAGE_URL },
         ])}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: TITLE,
-          description: DESCRIPTION,
-          url: PAGE_URL,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "TheDateCompass",
-            url: "https://www.thedatecompass.com",
-          },
-        }}
-      />
-    </div>
+      <NaughtyCharmLanding />
+    </>
   );
 }

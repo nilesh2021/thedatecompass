@@ -1317,19 +1317,26 @@ export function fetishPartnerLanguageAlternates(): Record<string, string> {
 }
 
 export function fetishPartnerCountryMetadata(page: FetishPartnerCountryPage): Metadata {
+  // Lazy require avoids circular import: pageSeo loads this module for brandPages.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- see above
+  const { getBrandSeo } = require("@/lib/pageSeo") as typeof import("@/lib/pageSeo");
+  const seo = getBrandSeo(page.path);
+  const metaTitle = seo?.title ?? page.title;
+  const metaDescription = seo?.description ?? page.description;
+
   const url = `${FETISHPARTNER_SITE_URL}${page.path}`;
   const image = getAbsoluteOfferImageUrl("fetishpartner", FETISHPARTNER_SITE_URL);
   return {
-    title: { absolute: page.title },
-    description: page.description,
+    title: { absolute: metaTitle },
+    description: metaDescription,
     keywords: [...page.keywords],
     alternates: {
       canonical: url,
       languages: fetishPartnerLanguageAlternates(),
     },
     openGraph: {
-      title: page.title,
-      description: page.description,
+      title: metaTitle,
+      description: metaDescription,
       url,
       siteName: "TheDateCompass",
       locale: page.ogLocale,
@@ -1338,8 +1345,8 @@ export function fetishPartnerCountryMetadata(page: FetishPartnerCountryPage): Me
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
-      description: page.description,
+      title: metaTitle,
+      description: metaDescription,
       images: [image],
     },
     robots: { index: true, follow: true },

@@ -96,7 +96,7 @@ function row(
     imageAlt,
     href: getDenmarkGoHref(slug),
     affiliateLink: URLS[slug],
-    reviewReady: false,
+    reviewReady: true,
     tags: [category, "Adults 18+", "Denmark"],
     buttonText: `Visit ${name}`,
     points,
@@ -106,7 +106,6 @@ function row(
     // TODO: Replace with verified privacy features when available.
     privacyNote: PRIVACY_NOTE,
     // TODO: Add a verified rating when available. Do not invent scores.
-    // TODO: Set reviewReady true only after this listing has real review content.
     rating: null,
     ...extra,
   };

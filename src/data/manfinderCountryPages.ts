@@ -1137,19 +1137,25 @@ export function manfinderLanguageAlternates(): Record<string, string> {
 }
 
 export function manfinderCountryMetadata(page: ManfinderCountryPage): Metadata {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy load; pageSeo imports this file
+  const { getBrandSeo } = require("@/lib/pageSeo") as typeof import("@/lib/pageSeo");
+  const seo = getBrandSeo(page.path);
+  const metaTitle = seo?.title ?? page.title;
+  const metaDescription = seo?.description ?? page.description;
+
   const url = `${MANFINDER_SITE_URL}${page.path}`;
   const image = `${MANFINDER_SITE_URL}${getOfferAdultImage("manfinder")}`;
   return {
-    title: { absolute: page.title },
-    description: page.description,
+    title: { absolute: metaTitle },
+    description: metaDescription,
     keywords: [...page.keywords],
     alternates: {
       canonical: url,
       languages: manfinderLanguageAlternates(),
     },
     openGraph: {
-      title: page.title,
-      description: page.description,
+      title: metaTitle,
+      description: metaDescription,
       url,
       siteName: "TheDateCompass",
       locale: page.ogLocale,
@@ -1158,8 +1164,8 @@ export function manfinderCountryMetadata(page: ManfinderCountryPage): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
-      description: page.description,
+      title: metaTitle,
+      description: metaDescription,
       images: [image],
     },
     robots: { index: true, follow: true },
