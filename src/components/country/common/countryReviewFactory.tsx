@@ -16,6 +16,8 @@ type ReviewOffer = ProviderReviewOffer & {
   points: string[];
   keyFocus: string;
   reviewReady: boolean;
+  pros?: string[];
+  cons?: string[];
 };
 
 export function createCountryReviewKit<T extends ReviewOffer>(config: {
@@ -135,16 +137,33 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
       publisher: { "@type": "Organization", name: "TheDateCompass", url: SITE_URL },
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
     };
+    const faqJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    };
 
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <Header />
         <main className="min-h-screen bg-ink text-white antialiased selection:bg-brand-rose/40 selection:text-white">
           <UsaProviderReviewPage
             offer={offer}
-            extras={{ listedHighlights: offer.points }}
+            extras={{
+              listedHighlights: offer.points,
+              pros: offer.pros,
+              cons: offer.cons,
+            }}
             faqs={faqs}
             country={config.country}
           />

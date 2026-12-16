@@ -17,6 +17,7 @@ import {
   TRANS_DATE_TRACKING_URL,
 } from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
+import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
 
 export type AustraliaOffer = {
@@ -41,6 +42,8 @@ export type AustraliaOffer = {
   priceNote: string;
   privacyNote: string;
   rating: number | null;
+  pros?: string[];
+  cons?: string[];
   guideHref?: string;
   guideLabel?: string;
 };
@@ -158,12 +161,93 @@ const fuckFinderAustralia = australiaOffers.find((offer) => offer.slug === "fuck
 if (fuckFinderAustralia) {
   fuckFinderAustralia.guideHref = "/australia/fuckfinder";
   fuckFinderAustralia.guideLabel = "Learn more";
+  fuckFinderAustralia.description =
+    "FuckFinder is listed for Australian adults interested in casual encounters and direct messaging—a niche casual dating option with fast registration notes shared across our FuckFinder country pages.";
+  fuckFinderAustralia.keyFocus = "Casual adult encounters and direct messaging in Australia";
+  fuckFinderAustralia.points = [
+    "Casual adult dating category on the Australia hub",
+    "Fast registration and niche audience focus from our FuckFinder listings",
+    "Straightforward browsing aimed at adults 18+",
+    "Dedicated Australia brand landing at /australia/fuckfinder for deeper guide copy",
+    "Outbound CTAs use tracked Australia go-links from TheDateCompass",
+  ];
+  fuckFinderAustralia.pros = [
+    "Matches the casual-encounter framing used on our Germany FuckFinder review inventory",
+    "Has an Australia-specific guide page in addition to this review",
+    "Easy to compare with DirtyDating and GoNaughty on the Australia shortlist",
+  ];
+  fuckFinderAustralia.cons = [
+    "Pricing is not published on TheDateCompass—confirm fees on the provider site",
+    "We do not verify Australian city-level member counts or live chat volume",
+  ];
+  fuckFinderAustralia.reviewReady = true;
 }
 
 const manfinderAustralia = australiaOffers.find((offer) => offer.slug === "manfinder");
 if (manfinderAustralia) {
   manfinderAustralia.guideHref = "/australia/manfinder";
   manfinderAustralia.guideLabel = "Learn more";
+}
+
+const gonaughtyAustralia = australiaOffers.find((offer) => offer.slug === "gonaughty");
+if (gonaughtyAustralia) {
+  gonaughtyAustralia.description =
+    "GoNaughty is our Australia-focused adult dating listing for visitors who want casual, discreet connections—an Aussie-only destination in this inventory rather than a rebadged global brand page.";
+  gonaughtyAustralia.keyFocus = "Casual and discreet adult dating for Australian visitors";
+  gonaughtyAustralia.points = [
+    "Australia-only affiliate destination in TheDateCompass inventory",
+    "Positioned for casual and discreet adult connections",
+    "Featured at the top of the Australia comparison shortlist",
+    "Outbound visit buttons use our tracked /go/gonaughty path for Australia",
+    "Intended for adults 18+ who prefer low-pressure adult dating over long surveys",
+  ];
+  gonaughtyAustralia.pros = [
+    "Clearly framed for Australian visitors rather than a generic global landing",
+    "Casual/discreet focus matches how we describe GoNaughty on the Australia hub",
+    "Featured placement makes it easy to compare beside other Aussie listings",
+  ];
+  gonaughtyAustralia.cons = [
+    "Pricing and membership tiers are not published by TheDateCompass—check the provider site",
+    "We have not independently audited Australian city coverage or live member counts",
+  ];
+  gonaughtyAustralia.reviewReady = true;
+}
+
+const milffinderAustralia = australiaOffers.find((offer) => offer.slug === "milffinder");
+if (milffinderAustralia) {
+  milffinderAustralia.description =
+    "MilfFinder appears on our Australia hub for adults seeking mature dating—conversation-first connections and chemistry rather than a lengthy questionnaire-heavy match flow.";
+  milffinderAustralia.keyFocus = "Mature dating and conversations for Australian adults";
+  milffinderAustralia.points = [
+    "Mature audience focus drawn from our MilfFinder offer guides",
+    "Private messaging to talk before meeting in person",
+    "Fast registration highlighted as an easy way to start browsing",
+    "Mobile and desktop access once you reach the provider",
+    "Listed under mature dating on the Australia comparison for adults 18+",
+  ];
+  milffinderAustralia.pros = [
+    "Aligns with our published MilfFinder positioning for mature singles",
+    "Our MilfFinder landing notes free-to-join signup—always re-check terms on the live site",
+    "Sits next to Grannyhunter and other Australia mature options for side-by-side review",
+  ];
+  milffinderAustralia.cons = [
+    "Any paid features are controlled by the operator and are not priced on TheDateCompass",
+    "TheDateCompass does not verify Australian postcode availability or profile volume",
+  ];
+  milffinderAustralia.reviewReady = true;
+}
+
+for (const offer of australiaOffers) {
+  if (
+    offer.slug === "realsexclub" ||
+    offer.slug === "transdate" ||
+    offer.slug === "dirtydating" ||
+    offer.slug === "grannyhunter" ||
+    offer.slug === "fetishpartner" ||
+    offer.slug === "manfinder"
+  ) {
+    applyReviewEnrichment("/australia", offer);
+  }
 }
 
 export const australiaFaqs = [

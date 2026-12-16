@@ -16,6 +16,7 @@ import {
   TRANS_DATE_TRACKING_URL,
 } from "@/data/affiliateTracking";
 import { getOfferAdultImage, getOfferVisuals } from "@/data/adultOfferImages";
+import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
 
 export type CanadaOffer = {
@@ -40,6 +41,10 @@ export type CanadaOffer = {
   priceNote: string;
   privacyNote: string;
   rating: number | null;
+  /** Optional review-page pros (overrides template defaults when set). */
+  pros?: string[];
+  /** Optional review-page considerations (overrides template defaults when set). */
+  cons?: string[];
   /** Optional on-site guide. Used instead of the review link. */
   guideHref?: string;
   guideLabel?: string;
@@ -147,6 +152,63 @@ const manfinderCanada = canadaOffers.find((offer) => offer.slug === "manfinder")
 if (manfinderCanada) {
   manfinderCanada.guideHref = "/canada/manfinder";
   manfinderCanada.guideLabel = "Learn more";
+  manfinderCanada.description =
+    "Manfinder is listed for Canadian adults seeking gay dating and social connections with other men—browse profiles, message privately, and start conversations without a long questionnaire.";
+  manfinderCanada.keyFocus = "Gay dating and social chat for men in Canada";
+  manfinderCanada.points = [
+    "Built for men looking to meet other men for dating or social chat",
+    "Profile browsing plus private messaging on the destination site",
+    "Quick signup flow highlighted across our ManFinder listings",
+    "Works on mobile and desktop for on-the-go browsing",
+    "Appears on TheDateCompass Canada comparison for adults 18+",
+  ];
+  manfinderCanada.pros = [
+    "Clear gay-dating focus for Canadian men seeking men",
+    "Fast signup and messaging tools described in our existing ManFinder guides",
+    "Listed beside other Canada adult dating options for easy comparison",
+  ];
+  manfinderCanada.cons = [
+    "TheDateCompass does not publish Manfinder pricing—fees appear only on the provider site",
+    "We do not operate Manfinder or verify live member activity in Canadian cities",
+  ];
+  manfinderCanada.reviewReady = true;
+}
+
+const milffinderCanada = canadaOffers.find((offer) => offer.slug === "milffinder");
+if (milffinderCanada) {
+  milffinderCanada.description =
+    "MilfFinder is listed for Canadian adults interested in mature dating—conversations, chemistry, and low-pressure connections rather than lengthy compatibility quizzes.";
+  milffinderCanada.keyFocus = "Mature singles and low-pressure dating in Canada";
+  milffinderCanada.points = [
+    "Focused on mature singles who prefer genuine conversation",
+    "Private messaging to explore chemistry at your own pace",
+    "Streamlined signup so you can browse profiles quickly",
+    "Usable on phone or desktop once you reach the provider site",
+    "Shown on our Canada hub in the mature dating category for adults 18+",
+  ];
+  milffinderCanada.pros = [
+    "Mature-dating positioning that matches our MilfFinder offer guides",
+    "Free-to-join signup is referenced on our MilfFinder landing (confirm live terms on the provider site)",
+    "Easy to compare with other Canada mature listings on TheDateCompass",
+  ];
+  milffinderCanada.cons = [
+    "Paid upgrades or memberships—if any—are set by the operator and not published here",
+    "TheDateCompass does not host profiles or moderate Canadian MilfFinder accounts",
+  ];
+  milffinderCanada.reviewReady = true;
+}
+
+for (const offer of canadaOffers) {
+  if (
+    offer.slug === "transdate" ||
+    offer.slug === "fuckfinder" ||
+    offer.slug === "realsexclub" ||
+    offer.slug === "dirtydating" ||
+    offer.slug === "grannyhunter" ||
+    offer.slug === "fetishpartner"
+  ) {
+    applyReviewEnrichment("/canada", offer);
+  }
 }
 
 /** Shortlist shown on /canada only (cards, table, closing CTA). Full inventory stays in canadaOffers. */

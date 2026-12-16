@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import {
-  buildAustraliaReviewFaqs,
   AustraliaReviewDocument,
   australiaReviewMetadata,
   getAustraliaReviewOffer,
 } from "@/components/country/australia/australiaReviewShared";
+import { australiaFuckfinderFaqs } from "@/data/countries/batchReviewFaqs";
 
 const SLUG = "fuckfinder";
 const offer = getAustraliaReviewOffer(SLUG);
@@ -16,5 +16,5 @@ export default function FuckFinderAustraliaReviewPage() {
     notFound();
   }
 
-  return <AustraliaReviewDocument offer={offer} faqs={buildAustraliaReviewFaqs(offer)} />;
+  return <AustraliaReviewDocument offer={offer} faqs={australiaFuckfinderFaqs} />;
 }

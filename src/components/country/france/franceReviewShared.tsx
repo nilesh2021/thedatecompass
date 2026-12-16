@@ -177,6 +177,19 @@ export function FranceReviewDocument({
     },
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <script
@@ -187,6 +200,10 @@ export function FranceReviewDocument({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       <Header />
       <main className="min-h-screen bg-ink text-white antialiased selection:bg-brand-rose/40 selection:text-white">
@@ -194,6 +211,8 @@ export function FranceReviewDocument({
           offer={offer}
           extras={{
             listedHighlights: offer.points,
+            pros: offer.pros,
+            cons: offer.cons,
           }}
           faqs={faqs}
           country={FRANCE_REVIEW_COUNTRY}

@@ -5,11 +5,11 @@ import { getFranceReviewHref, type FranceOffer } from "@/data/countries/france";
 
 export default function FranceOfferCard({ offer }: { offer: FranceOffer }) {
   const reviewHref = getFranceReviewHref(offer);
-  const detailHref = offer.guideHref ?? reviewHref ?? undefined;
-  const detailLabel = offer.guideHref
-    ? offer.guideLabel ?? "Learn more"
-    : reviewHref
-      ? "Read review"
+  const detailHref = reviewHref ?? offer.guideHref ?? undefined;
+  const detailLabel = reviewHref
+    ? "Read review"
+    : offer.guideHref
+      ? offer.guideLabel ?? "Learn more"
       : undefined;
 
   return (

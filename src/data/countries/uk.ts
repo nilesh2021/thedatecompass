@@ -12,6 +12,7 @@ import {
   TRANS_DATE_TRACKING_URL,
 } from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
+import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
 
 export type UkOffer = {
@@ -36,6 +37,8 @@ export type UkOffer = {
   priceNote: string;
   privacyNote: string;
   rating: number | null;
+  pros?: string[];
+  cons?: string[];
 };
 
 export const UK_PAGE_LAST_UPDATED = {
@@ -126,6 +129,60 @@ ukOffers[0].featured = true;
 const cheekyCrushUk = ukOffers.find((offer) => offer.slug === "cheekycrush");
 if (cheekyCrushUk) {
   cheekyCrushUk.reviewReady = true;
+}
+
+const milffinderUk = ukOffers.find((offer) => offer.slug === "milffinder");
+if (milffinderUk) {
+  milffinderUk.description =
+    "MilfFinder is listed for UK adults browsing mature dating—people who want chemistry and conversation without treating dating like a long formal application.";
+  milffinderUk.keyFocus = "Mature singles seeking chemistry in the UK";
+  milffinderUk.points = [
+    "Mature dating category listing on the UK comparison page",
+    "Emphasises genuine conversation and chemistry over quiz-heavy matching",
+    "Private messaging tools live on the provider site after you click through",
+    "Signup is described as streamlined in our MilfFinder product guides",
+    "For adults 18+ comparing UK mature dating options on TheDateCompass",
+  ];
+  milffinderUk.pros = [
+    "Clear mature-dating angle for UK visitors comparing Grannyhunter and similar listings",
+    "Free-to-join language appears on our MilfFinder offer page—confirm current terms outbound",
+    "Keeps pricing off TheDateCompass so you review fees only on the destination site",
+  ];
+  milffinderUk.cons = [
+    "Membership costs and premium unlocks are not documented here",
+    "We do not operate MilfFinder or confirm UK city-level member density",
+  ];
+  milffinderUk.reviewReady = true;
+}
+
+const transdateUk = ukOffers.find((offer) => offer.slug === "transdate");
+if (transdateUk) {
+  transdateUk.description =
+    "TransDate is listed for UK adults seeking inclusive transgender dating—profile browsing and private chat aimed at respectful connections rather than a generic mainstream match funnel.";
+  transdateUk.keyFocus = "Inclusive transgender dating for UK adults";
+  transdateUk.points = [
+    "Trans-inclusive dating focus from our TransDate offer materials",
+    "Profile discovery plus secure messaging on the destination site",
+    "Presented as available across countries; UK visitors still confirm local terms outbound",
+    "Create-a-profile steps are summarised as a short signup in our TransDate guides",
+    "Appears under trans dating on the UK hub for adults 18+",
+  ];
+  transdateUk.pros = [
+    "Inclusive positioning matches how we describe TransDate elsewhere on the site",
+    "Our TransDate landing notes you can start browsing after a free account—verify live offers",
+    "Useful UK comparison point beside other niche adult listings",
+  ];
+  transdateUk.cons = [
+    "Premium features and any fees are set by the operator, not TheDateCompass",
+    "Worldwide availability claims still require a check of current UK eligibility on the provider site",
+  ];
+  transdateUk.reviewReady = true;
+}
+
+for (const offer of ukOffers) {
+  if (offer.slug === "grannyhunter" || offer.slug === "realsexclub") {
+    applyReviewEnrichment("/uk", offer);
+  }
 }
 
 export const ukFaqs = [

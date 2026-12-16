@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import {
-  buildFranceReviewFaqs,
   FranceReviewDocument,
   franceReviewMetadata,
   getFranceReviewOffer,
 } from "@/components/country/france/franceReviewShared";
+import { franceManfinderFaqs } from "@/data/countries/batchReviewFaqs";
 
 const SLUG = "manfinder";
 const offer = getFranceReviewOffer(SLUG);
@@ -16,5 +16,5 @@ export default function ManfinderFranceReviewPage() {
     notFound();
   }
 
-  return <FranceReviewDocument offer={offer} faqs={buildFranceReviewFaqs(offer)} />;
+  return <FranceReviewDocument offer={offer} faqs={franceManfinderFaqs} />;
 }

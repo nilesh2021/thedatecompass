@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import {
-  buildCanadaReviewFaqs,
   CanadaReviewDocument,
   canadaReviewMetadata,
   getCanadaReviewOffer,
 } from "@/components/country/canada/canadaReviewShared";
+import { canadaMilffinderFaqs } from "@/data/countries/batchReviewFaqs";
 
 const SLUG = "milffinder";
 const offer = getCanadaReviewOffer(SLUG);
@@ -16,5 +16,5 @@ export default function MilfFinderCanadaReviewPage() {
     notFound();
   }
 
-  return <CanadaReviewDocument offer={offer} faqs={buildCanadaReviewFaqs(offer)} />;
+  return <CanadaReviewDocument offer={offer} faqs={canadaMilffinderFaqs} />;
 }

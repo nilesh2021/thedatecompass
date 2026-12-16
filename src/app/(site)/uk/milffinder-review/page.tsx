@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import {
-  buildUkReviewFaqs,
   UkReviewDocument,
   ukReviewMetadata,
   getUkReviewOffer,
 } from "@/components/country/uk/ukReviewShared";
+import { ukMilffinderFaqs } from "@/data/countries/batchReviewFaqs";
 
 const SLUG = "milffinder";
 const offer = getUkReviewOffer(SLUG);
@@ -16,5 +16,5 @@ export default function MilfFinderUkReviewPage() {
     notFound();
   }
 
-  return <UkReviewDocument offer={offer} faqs={buildUkReviewFaqs(offer)} />;
+  return <UkReviewDocument offer={offer} faqs={ukMilffinderFaqs} />;
 }

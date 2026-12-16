@@ -434,26 +434,35 @@ export default function USAComparisonTable({
 }: USAComparisonTableProps) {
   if (variant === "canada") {
     const reviewHrefFor = (offer: NightCompareOffer) =>
-      offer.guideHref ?? getCanadaReviewHref(offer as CanadaOffer);
+      getCanadaReviewHref(offer as CanadaOffer) ?? offer.guideHref ?? null;
     const detailLabelFor = (offer: NightCompareOffer) =>
-      offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
-  if (design === "v2") {
-    return renderNightComparisonV2(
-      variant,
-      canadaOffers,
-      reviewHrefFor,
-      detailLabelFor,
-      featuredLabel,
-    );
-  }
+      getCanadaReviewHref(offer as CanadaOffer)
+        ? "Read review"
+        : offer.guideHref
+          ? offer.guideLabel ?? "Learn more"
+          : "Read review";
+    if (design === "v2") {
+      return renderNightComparisonV2(
+        variant,
+        canadaOffers,
+        reviewHrefFor,
+        detailLabelFor,
+        featuredLabel,
+      );
+    }
     return renderNightComparison(variant, canadaOffers, reviewHrefFor, detailLabelFor);
   }
   if (variant === "australia") {
     return renderNightComparison(
       variant,
       australiaOffers,
-      (offer) => offer.guideHref ?? getAustraliaReviewHref(offer),
-      (offer) => (offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review"),
+      (offer) => getAustraliaReviewHref(offer) ?? offer.guideHref ?? null,
+      (offer) =>
+        getAustraliaReviewHref(offer)
+          ? "Read review"
+          : offer.guideHref
+            ? offer.guideLabel ?? "Learn more"
+            : "Read review",
     );
   }
   if (variant === "uk") {
@@ -514,8 +523,12 @@ export default function USAComparisonTable({
             </thead>
             <tbody>
               {franceOffers.map((offer) => {
-                const reviewHref = offer.guideHref ?? getFranceReviewHref(offer);
-                const reviewLabel = offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
+                const reviewHref = getFranceReviewHref(offer) ?? offer.guideHref;
+                const reviewLabel = getFranceReviewHref(offer)
+                  ? "Read review"
+                  : offer.guideHref
+                    ? offer.guideLabel ?? "Learn more"
+                    : "Read review";
                 return (
                   <tr
                     key={offer.name}
@@ -556,8 +569,12 @@ export default function USAComparisonTable({
 
         <ul className="mt-10 space-y-4 md:hidden">
           {franceOffers.map((offer) => {
-            const reviewHref = offer.guideHref ?? getFranceReviewHref(offer);
-            const reviewLabel = offer.guideHref ? offer.guideLabel ?? "Learn more" : "Read review";
+            const reviewHref = getFranceReviewHref(offer) ?? offer.guideHref;
+            const reviewLabel = getFranceReviewHref(offer)
+              ? "Read review"
+              : offer.guideHref
+                ? offer.guideLabel ?? "Learn more"
+                : "Read review";
             return (
               <li
                 key={offer.name}

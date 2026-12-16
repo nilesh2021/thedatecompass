@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import {
-  buildAustraliaReviewFaqs,
   AustraliaReviewDocument,
   australiaReviewMetadata,
   getAustraliaReviewOffer,
 } from "@/components/country/australia/australiaReviewShared";
+import { australiaGonaughtyFaqs } from "@/data/countries/batchReviewFaqs";
 
 const SLUG = "gonaughty";
 const offer = getAustraliaReviewOffer(SLUG);
@@ -16,5 +16,5 @@ export default function GoNaughtyAustraliaReviewPage() {
     notFound();
   }
 
-  return <AustraliaReviewDocument offer={offer} faqs={buildAustraliaReviewFaqs(offer)} />;
+  return <AustraliaReviewDocument offer={offer} faqs={australiaGonaughtyFaqs} />;
 }

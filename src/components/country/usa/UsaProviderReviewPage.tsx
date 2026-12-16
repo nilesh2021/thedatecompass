@@ -17,6 +17,10 @@ export type UsaProviderReviewExtras = {
   tabBestFor?: string;
   tabDescription?: string;
   listedHighlights?: string[];
+  /** When set, replaces the derived pros list. */
+  pros?: string[];
+  /** When set, replaces the default considerations list. */
+  cons?: string[];
 };
 
 export type ProviderReviewOffer = Pick<
@@ -84,27 +88,33 @@ export default function UsaProviderReviewPage({
   const listedHighlights = extras?.listedHighlights ?? [];
   const hasListedHighlights = listedHighlights.length > 0;
 
-  const pros = [
-    offer.country || offer.badge
-      ? `Listed on TheDateCompass for ${offer.country ?? country.label} visitors (${offer.badge ?? `${country.label} available`}).`
-      : null,
-    offer.keyFocus
-      ? `Clear focus in our ${country.inventoryLabel}: ${offer.keyFocus}.`
-      : null,
-    offer.featured
-      ? `Featured in the ${country.label} comparison lineup for easier side-by-side browsing.`
-      : null,
-    hasListedHighlights
-      ? `Casual dating comparison data mentions: ${listedHighlights.join(", ").toLowerCase()}.`
-      : null,
-  ].filter(Boolean) as string[];
+  const pros =
+    extras?.pros && extras.pros.length > 0
+      ? extras.pros
+      : ([
+          offer.country || offer.badge
+            ? `Listed on TheDateCompass for ${offer.country ?? country.label} visitors (${offer.badge ?? `${country.label} available`}).`
+            : null,
+          offer.keyFocus
+            ? `Clear focus in our ${country.inventoryLabel}: ${offer.keyFocus}.`
+            : null,
+          offer.featured
+            ? `Featured in the ${country.label} comparison lineup for easier side-by-side browsing.`
+            : null,
+          hasListedHighlights
+            ? `Casual dating comparison data mentions: ${listedHighlights.join(", ").toLowerCase()}.`
+            : null,
+        ].filter(Boolean) as string[]);
 
-  const considerations = [
-    "Pricing, billing cycles, and membership tiers are not included in TheDateCompass data—confirm on the provider site before paying.",
-    "Privacy practices and data retention are set by the operator; read their policy on the destination site.",
-    `TheDateCompass does not operate ${offer.name}, manage profiles, or handle support for the platform.`,
-    "Eligibility, age rules, and regional availability can change; verify current terms when you visit the provider.",
-  ];
+  const considerations =
+    extras?.cons && extras.cons.length > 0
+      ? extras.cons
+      : [
+          "Pricing, billing cycles, and membership tiers are not included in TheDateCompass data—confirm on the provider site before paying.",
+          "Privacy practices and data retention are set by the operator; read their policy on the destination site.",
+          `TheDateCompass does not operate ${offer.name}, manage profiles, or handle support for the platform.`,
+          "Eligibility, age rules, and regional availability can change; verify current terms when you visit the provider.",
+        ];
 
   const signupNotes = hasListedHighlights
     ? `Project listings reference ${listedHighlights[0]?.toLowerCase() ?? "signup"} and similar steps; complete registration only on the official destination linked below.`

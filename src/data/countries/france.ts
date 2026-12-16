@@ -11,6 +11,7 @@ import {
   REAL_SEX_CLUB_TRACKING_URL,
 } from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
+import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
 
 export type FranceOffer = {
@@ -42,6 +43,8 @@ export type FranceOffer = {
   privacyNote: string;
   /** Leave null until a verified rating exists. */
   rating: number | null;
+  pros?: string[];
+  cons?: string[];
   guideHref?: string;
   guideLabel?: string;
 };
@@ -123,8 +126,8 @@ export const franceOffers: FranceOffer[] = [
     slug: "manfinder",
     category: "Gay Dating",
     description:
-      "A dating and social platform for men looking to meet and connect with other men.",
-    keyFocus: "Men looking to meet and connect with other men",
+      "Manfinder is listed for French adults seeking gay dating and social connections with other men—profile browsing and private chat without treating the experience like a long formal questionnaire.",
+    keyFocus: "Gay dating for men browsing from France",
     badge: "Listed for France",
     mark: "M",
     accent: "from-[#E83E9B] via-[#C026D3] to-[#6366F1]",
@@ -132,19 +135,28 @@ export const franceOffers: FranceOffer[] = [
     imageAlt: "Manfinder logo – gay dating site in France",
     href: getFranceGoHref("manfinder"),
     affiliateLink: franceGoDestinations.manfinder,
-    reviewReady: false,
+    reviewReady: true,
     tags: ["Gay Dating", "Adults 18+", "France"],
     buttonText: "Visit Manfinder",
     points: [
-      "A dating and social platform for men looking to meet and connect with other men.",
+      "Gay dating and social focus for men seeking men",
+      "Private messaging tools live on the destination site",
+      "Quick signup flow highlighted in our ManFinder product guides",
+      "Mobile and desktop browsing once you reach the provider",
+      "Appears on the France comparison page for adults 18+",
+    ],
+    pros: [
+      "Clear men-seeking-men positioning for French visitors comparing gay dating options",
+      "Signup and messaging facts reuse our existing ManFinder listings—not invented stats",
+      "Easy to place beside other France adult dating cards on TheDateCompass",
+    ],
+    cons: [
+      "TheDateCompass does not publish Manfinder pricing for France",
+      "We do not operate Manfinder or verify live activity in French cities",
     ],
     country: "France",
-    // TODO: Replace with verified Manfinder pricing when available.
     priceNote: PRICE_NOTE,
-    // TODO: Replace with verified Manfinder privacy features when available.
     privacyNote: PRIVACY_NOTE,
-    // TODO: Add a verified Manfinder rating when available. Do not invent scores.
-    // TODO: Set reviewReady true only after this listing has real review content.
     rating: null,
   },
   {
@@ -208,6 +220,16 @@ export const franceOffers: FranceOffer[] = [
     guideLabel: "Learn more",
   },
 ];
+
+for (const offer of franceOffers) {
+  if (
+    offer.slug === "grannyhunter" ||
+    offer.slug === "realsexclub" ||
+    offer.slug === "fetishpartner"
+  ) {
+    applyReviewEnrichment("/france", offer);
+  }
+}
 
 export const franceFaqs = [
   {

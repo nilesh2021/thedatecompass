@@ -5,11 +5,11 @@ import { getAustraliaReviewHref, type AustraliaOffer } from "@/data/countries/au
 
 export default function AustraliaOfferCard({ offer }: { offer: AustraliaOffer }) {
   const reviewHref = getAustraliaReviewHref(offer);
-  const detailHref = offer.guideHref ?? reviewHref ?? undefined;
-  const detailLabel = offer.guideHref
-    ? offer.guideLabel ?? "Learn more"
-    : reviewHref
-      ? "Read review"
+  const detailHref = reviewHref ?? offer.guideHref ?? undefined;
+  const detailLabel = reviewHref
+    ? "Read review"
+    : offer.guideHref
+      ? offer.guideLabel ?? "Learn more"
       : undefined;
   return (
     <NightOfferCard
