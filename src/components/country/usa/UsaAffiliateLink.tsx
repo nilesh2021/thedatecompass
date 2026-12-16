@@ -3,20 +3,11 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
-import { trackAffiliateClick } from "@/lib/analytics";
 
 type UsaAffiliateLinkProps = {
   href: string;
   offerName: string;
-  placement:
-    | "card"
-    | "table"
-    | "lp_hero"
-    | "lp_end"
-    | "geo_top"
-    | "top_picks"
-    | "usa_offer_card"
-    | "usa_comparison_table";
+  placement: string;
   country?: "usa" | "germany" | "france" | "canada" | "australia" | "uk" | "denmark";
   className?: string;
   children?: ReactNode;
@@ -44,9 +35,9 @@ export default function UsaAffiliateLink({
       href={href}
       placement={placement}
       country={country}
+      offerName={offerName}
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"
-      onClick={() => trackAffiliateClick(offerName, placement, country)}
       aria-label={ariaLabel}
       className={className}
     >

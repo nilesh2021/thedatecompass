@@ -23,9 +23,8 @@ import Footer from "@/components/Home/Footer";
 import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
-import { trackAffiliateClick } from "@/lib/analytics";
-import { appendGoPlacement } from "@/lib/affiliateUrl";
+import AffiliateCta from "@/components/affiliate/AffiliateCta";
+import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
 
 import {
@@ -45,8 +44,6 @@ import {
   milfDatingVerdict,
   milfDatingVisuals,
 } from "@/data/milfDatingOffers";
-
-const REL = "sponsored nofollow noopener noreferrer";
 
 const primaryButton =
   "group inline-flex min-h-[56px] items-stretch overflow-hidden rounded-xl border border-amber-400/40 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-400 text-ink shadow-[0_12px_35px_rgba(201,169,98,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(201,169,98,0.4)]";
@@ -98,14 +95,12 @@ function VisitCta({
   label?: string;
   offerName?: string;
 }) {
-  const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
-      href={trackedHref}
-      target="_blank"
-      rel={REL}
+    <AffiliateCta
+      href={href}
+      placement={placement}
+      offerName={offerName}
       className={className}
-      onClick={() => trackAffiliateClick(offerName, placement)}
     >
       <span className="flex flex-1 items-center justify-center px-7 text-sm font-extrabold uppercase tracking-[0.1em]">
         {label ?? milfDatingOffer.ctaLabel}
@@ -117,7 +112,7 @@ function VisitCta({
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
-    </a>
+    </AffiliateCta>
   );
 }
 
@@ -154,7 +149,7 @@ function WarmGlow({
 }
 
 export default function MilfDatingLanding() {
-  const affiliateUrl = useTrackedAffiliateUrl(milfDatingOffer.url);
+  const affiliateUrl = milfDatingOffer.url;
 
   return (
     <>
@@ -273,13 +268,12 @@ export default function MilfDatingLanding() {
             <div className="relative mx-auto w-full max-w-[360px]">
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-amber-500/40 via-rose-900/30 to-amber-600/20 opacity-50 blur-2xl" />
 
-              <a
-                href={appendGoPlacement(affiliateUrl, "lp_hero")}
+              <TrackedAffiliateLink
+                href={affiliateUrl}
+                placement="lp_hero"
+                offerName={milfDatingOffer.name}
                 target="_blank"
-                rel={REL}
-                onClick={() =>
-                  trackAffiliateClick(milfDatingOffer.name, "lp_hero")
-                }
+                rel="sponsored nofollow noopener noreferrer"
                 className="group relative block overflow-hidden rounded-[1.7rem] border border-amber-400/20 bg-black/30 shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
               >
                 <div className="relative aspect-[3/4]">
@@ -309,7 +303,7 @@ export default function MilfDatingLanding() {
                     </div>
                   </div>
                 </div>
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>

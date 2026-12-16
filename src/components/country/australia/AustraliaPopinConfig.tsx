@@ -28,6 +28,7 @@ export default function AustraliaPopinConfig() {
     const goHref = appendGoParams("/go/gonaughty", {
       country: "australia",
       placement: "lp_mid",
+      page: "australia",
     });
     window.crakPopInParamsOverlay = {
       url: `${window.location.origin}${buildTrackedAffiliateUrl(goHref, getClickId())}`,

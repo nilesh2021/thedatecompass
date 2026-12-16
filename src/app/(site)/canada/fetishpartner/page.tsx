@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import AffiliateCta from "@/components/affiliate/AffiliateCta";
 import {
   ArrowRight,
   BadgeCheck,
@@ -24,7 +25,6 @@ const PAGE_TITLE = "FetishPartner: Fetish Dating in Canada | TheDateCompass";
 const META_DESCRIPTION =
   "FetishPartner for fetish dating in Canada: niche contacts, profiles, and direct messages. Adults 18+ only. Prices are on the provider site.";
 const OG_IMAGE = `${SITE_URL}${getOfferAdultImage("fetishpartner")}`;
-const GO_BASE = "/go/fetishpartner-ca?country=canada";
 
 const faqs = [
   {
@@ -201,12 +201,12 @@ const privacyTips = [
 ] as const;
 
 function Cta({
-  href,
+  placement,
   children,
   className = "",
   tone = "pink",
 }: {
-  href: string;
+  placement: string;
   children: React.ReactNode;
   className?: string;
   tone?: "pink" | "light";
@@ -216,14 +216,16 @@ function Cta({
       ? "bg-white text-[#3d246e] shadow-[0_14px_36px_rgba(0,0,0,0.25)]"
       : "bg-gradient-to-r from-[#9C5CDB] to-[#E83E9B] text-white shadow-[0_14px_36px_rgba(156,92,219,0.4)]";
   return (
-    <a
-      href={href}
-      rel="sponsored nofollow noopener noreferrer"
+    <AffiliateCta
+      href="/go/fetishpartner-ca"
+      placement={placement}
+      country="canada"
+      offerName="FetishPartner"
       className={`group inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-8 text-[0.8rem] font-bold uppercase tracking-[0.12em] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 ${toneClass} ${className}`}
     >
       {children}
       <ArrowRight size={18} className="transition group-hover:translate-x-1" aria-hidden />
-    </a>
+    </AffiliateCta>
   );
 }
 
@@ -313,7 +315,7 @@ export default function FetishPartnerCanadaPage() {
                   only this one offer.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                  <Cta href={`${GO_BASE}&placement=lp_hero`}>Continue to the provider</Cta>
+                  <Cta placement="lp_hero">Continue to the provider</Cta>
                   <p className="text-sm font-semibold text-cream/60">
                     18+ only. Prices are on the provider site.
                   </p>
@@ -472,7 +474,7 @@ export default function FetishPartnerCanadaPage() {
                 there.
               </p>
               <div className="relative mt-7">
-                <Cta href={`${GO_BASE}&placement=lp_mid`} tone="light">
+                <Cta placement="lp_mid" tone="light">
                   Review FetishPartner on the provider site
                 </Cta>
               </div>
@@ -537,7 +539,7 @@ export default function FetishPartnerCanadaPage() {
                 </p>
               </div>
               <div className="mt-8">
-                <Cta href={`${GO_BASE}&placement=lp_end`}>Continue to FetishPartner</Cta>
+                <Cta placement="lp_end">Continue to FetishPartner</Cta>
               </div>
             </div>
           </section>
@@ -560,7 +562,7 @@ export default function FetishPartnerCanadaPage() {
       </div>
       <Footer />
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#9C5CDB]/40 bg-[#0c1230]/95 p-3 backdrop-blur md:hidden">
-        <Cta href={`${GO_BASE}&placement=lp_end`} className="w-full">
+        <Cta placement="lp_end" className="w-full">
           Continue to FetishPartner
         </Cta>
       </div>

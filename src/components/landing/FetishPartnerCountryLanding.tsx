@@ -10,6 +10,7 @@ import {
   Search,
   KeyRound,
 } from "lucide-react";
+import AffiliateCta from "@/components/affiliate/AffiliateCta";
 import { CompareMoreCountrySites } from "@/components/country/common/CountryHubCrossLinks";
 import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
@@ -25,11 +26,15 @@ const privacyIcons = [EyeOff, Lock, BadgeCheck] as const;
 
 function Cta({
   href,
+  placement,
+  country,
   children,
   className = "",
   tone = "pink",
 }: {
   href: string;
+  placement: string;
+  country: string;
   children: React.ReactNode;
   className?: string;
   tone?: "pink" | "light";
@@ -39,14 +44,16 @@ function Cta({
       ? "bg-white text-[#3d246e] shadow-[0_14px_36px_rgba(0,0,0,0.25)]"
       : "bg-gradient-to-r from-[#9C5CDB] to-[#E83E9B] text-white shadow-[0_14px_36px_rgba(156,92,219,0.4)]";
   return (
-    <a
+    <AffiliateCta
       href={href}
-      rel="sponsored nofollow noopener noreferrer"
+      placement={placement}
+      country={country}
+      offerName="FetishPartner"
       className={`group inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-8 text-[0.8rem] font-bold uppercase tracking-[0.12em] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 ${toneClass} ${className}`}
     >
       {children}
       <ArrowRight size={18} className="transition group-hover:translate-x-1" aria-hidden />
-    </a>
+    </AffiliateCta>
   );
 }
 
@@ -76,7 +83,8 @@ export default function FetishPartnerCountryLanding({
 }) {
   const { ui } = page;
   const pageUrl = `${FETISHPARTNER_SITE_URL}${page.path}`;
-  const goBase = `/go/${page.goSlug}?country=${page.countryToken}`;
+  const goHref = `/go/${page.goSlug}`;
+  const goCountry = page.countryToken;
   const image = getOfferAdultImage("fetishpartner");
 
   const webPageJsonLd = {
@@ -177,7 +185,9 @@ export default function FetishPartnerCountryLanding({
                 </h1>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/75">{ui.intro}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                  <Cta href={`${goBase}&placement=lp_hero`}>{ui.heroCta}</Cta>
+                  <Cta href={goHref} placement="lp_hero" country={goCountry}>
+                    {ui.heroCta}
+                  </Cta>
                   <p className="text-sm font-semibold text-cream/60">{ui.heroNote}</p>
                 </div>
                 <p className="mt-6 max-w-xl text-xs leading-5 text-cream/50">
@@ -293,7 +303,7 @@ export default function FetishPartnerCountryLanding({
               </h2>
               <p className="relative mx-auto mt-3 max-w-xl text-sm leading-6 text-white/85">{ui.midBody}</p>
               <div className="relative mt-7">
-                <Cta href={`${goBase}&placement=lp_mid`} tone="light">
+                <Cta href={goHref} placement="lp_mid" country={goCountry} tone="light">
                   {ui.midCta}
                 </Cta>
               </div>
@@ -346,7 +356,9 @@ export default function FetishPartnerCountryLanding({
                 ))}
               </div>
               <div className="mt-8">
-                <Cta href={`${goBase}&placement=lp_end`}>{ui.endCta}</Cta>
+                <Cta href={goHref} placement="lp_end" country={goCountry}>
+                  {ui.endCta}
+                </Cta>
               </div>
             </div>
           </section>
@@ -369,7 +381,7 @@ export default function FetishPartnerCountryLanding({
       </div>
       <Footer />
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#9C5CDB]/40 bg-[#0c1230]/95 p-3 backdrop-blur md:hidden">
-        <Cta href={`${goBase}&placement=lp_end`} className="w-full">
+        <Cta href={goHref} placement="lp_end" country={goCountry} className="w-full">
           {ui.endCta}
         </Cta>
       </div>

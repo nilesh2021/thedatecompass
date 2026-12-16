@@ -99,6 +99,8 @@ export function trackAffiliateClick(
     const params: Record<string, string> = {
       offer_name: offerName,
       placement,
+      // Survive target=_blank / navigate-away before the hit flushes.
+      transport_type: "beacon",
     };
 
     if (country) {

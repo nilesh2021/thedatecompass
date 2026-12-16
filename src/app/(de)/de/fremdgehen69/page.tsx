@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import AffiliateCta from "@/components/affiliate/AffiliateCta";
 import {
   ArrowRight,
   BadgeCheck,
@@ -24,7 +25,6 @@ const seo = getBrandSeo(PAGE_PATH)!;
 const PAGE_TITLE = seo.title;
 const META_DESCRIPTION = seo.description;
 const OG_IMAGE = `${SITE_URL}${adultImages.neon}`;
-const GO_BASE = "/go/fremdgehen69?country=germany";
 
 const faqs = [
   {
@@ -184,12 +184,12 @@ const privacyTips = [
 ] as const;
 
 function Cta({
-  href,
+  placement,
   children,
   className = "",
   tone = "pink",
 }: {
-  href: string;
+  placement: string;
   children: React.ReactNode;
   className?: string;
   tone?: "pink" | "light";
@@ -199,14 +199,16 @@ function Cta({
       ? "bg-white text-[#8c1d4d] shadow-[0_14px_36px_rgba(0,0,0,0.25)]"
       : "bg-gradient-to-r from-[#ff2d87] to-[#ff5aa5] text-white shadow-[0_14px_36px_rgba(255,45,135,0.4)]";
   return (
-    <a
-      href={href}
-      rel="sponsored nofollow noopener noreferrer"
+    <AffiliateCta
+      href="/go/fremdgehen69"
+      placement={placement}
+      country="germany"
+      offerName="Fremdgehen69"
       className={`group inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-8 text-[0.8rem] font-bold uppercase tracking-[0.12em] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 ${toneClass} ${className}`}
     >
       {children}
       <ArrowRight size={18} className="transition group-hover:translate-x-1" aria-hidden />
-    </a>
+    </AffiliateCta>
   );
 }
 
@@ -297,7 +299,7 @@ export default function Fremdgehen69Page() {
                   Österreich eingeordnet.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                  <Cta href={`${GO_BASE}&placement=lp_hero`}>Kostenlos zur Anbieterseite</Cta>
+                  <Cta placement="lp_hero">Kostenlos zur Anbieterseite</Cta>
                   <p className="text-sm font-semibold text-cream/60">
                     Anmeldung kostenlos. Preise siehe Anbieterseite. Nur DE & AT.
                   </p>
@@ -486,7 +488,7 @@ export default function Fremdgehen69Page() {
                 kostenlos.
               </p>
               <div className="relative mt-7">
-                <Cta href={`${GO_BASE}&placement=lp_mid`} tone="light">
+                <Cta placement="lp_mid" tone="light">
                   Angebot auf der Anbieterseite prüfen
                 </Cta>
               </div>
@@ -562,7 +564,7 @@ export default function Fremdgehen69Page() {
                 </p>
               </div>
               <div className="mt-8">
-                <Cta href={`${GO_BASE}&placement=lp_end`}>Weiter zu Fremdgehen69</Cta>
+                <Cta placement="lp_end">Weiter zu Fremdgehen69</Cta>
               </div>
             </div>
           </section>
@@ -586,7 +588,7 @@ export default function Fremdgehen69Page() {
       </div>
       <Footer />
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ff2d87]/40 bg-[#0c1230]/95 p-3 backdrop-blur md:hidden">
-        <Cta href={`${GO_BASE}&placement=lp_end`} className="w-full">
+        <Cta placement="lp_end" className="w-full">
           Weiter zu Fremdgehen69
         </Cta>
       </div>

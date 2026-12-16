@@ -40,6 +40,14 @@ function sendPageView() {
   });
 }
 
+function grantConsent() {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("consent", "update", {
+    analytics_storage: "granted",
+    ad_storage: "granted",
+  });
+}
+
 export default function AnalyticsConsent() {
   const [consent, setConsent] = useState<Consent | null>(null);
   const [ready, setReady] = useState(false);
@@ -59,35 +67,50 @@ export default function AnalyticsConsent() {
     };
   }, [bannerOpen]);
 
+  // Apply stored accept after gtag boots (Consent Mode defaults to denied).
+  useEffect(() => {
+    if (consent !== "accepted") return;
+    grantConsent();
+    sendPageView();
+  }, [consent]);
+
   const choose = (value: Consent) => {
     storeConsent(value);
     setConsent(value);
+    if (value === "accepted") {
+      grantConsent();
+      sendPageView();
+    }
   };
 
   return (
     <>
-      {consent === "accepted" ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
-          />
-          <Script id="google-analytics" strategy="afterInteractive" onLoad={sendPageView}>
-            {`
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        strategy="afterInteractive"
+      />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`
       window.dataLayer = window.dataLayer || [];
-
       function gtag(){dataLayer.push(arguments);}
       window.gtag = gtag;
 
-      gtag('js', new Date());
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        wait_for_update: 500
+      });
 
+      gtag('js', new Date());
       gtag('config', '${GA_ID}', {
         send_page_view: false,
       });
     `}
-          </Script>
-          <Script id="clarity" strategy="afterInteractive">
-            {`
+      </Script>
+
+      {consent === "accepted" ? (
+        <Script id="clarity" strategy="afterInteractive">
+          {`
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);
@@ -97,8 +120,7 @@ export default function AnalyticsConsent() {
         y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "${CLARITY_ID}");
     `}
-          </Script>
-        </>
+        </Script>
       ) : null}
 
       {ready && consent === null ? (

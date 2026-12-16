@@ -62,13 +62,17 @@ export const sinpartyHubCountryLinks: SinPartyHubCountryLink[] = [
   },
 ];
 
-/** Crak cams widget placement token (aff_sub4). */
-export const SINPARTY_CAM_WIDGET_PLACEMENT = "AT_0018";
+/** Crak cams widget placement token (aff_sub4 via /go/ allowlist). */
+export const SINPARTY_CAM_WIDGET_PLACEMENT = "at_0018";
 
-/** Outbound URL embedded in the im_jerky widget (includes aff_sub4 for widget clicks). */
+/**
+ * Outbound URL embedded in the im_jerky widget.
+ * Goes through /go/sinparty so aff_sub2/3/4 match the rest of the site.
+ */
 export function buildSinPartyCamWidgetOutlink(): string {
-  const url = new URL(SINPARTY_TRACKING_URL);
-  url.searchParams.set("aff_sub4", SINPARTY_CAM_WIDGET_PLACEMENT);
+  const url = new URL("https://www.thedatecompass.com/go/sinparty");
+  url.searchParams.set("placement", SINPARTY_CAM_WIDGET_PLACEMENT);
+  url.searchParams.set("page", "offers-sinparty");
   return url.toString();
 }
 

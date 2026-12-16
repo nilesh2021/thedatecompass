@@ -3,6 +3,7 @@ import { lookupGoDestination } from "@/data/resolveGoDestination";
 import {
   buildTrackedAffiliateUrl,
   readClickIdFromRequest,
+  readPageFromRequest,
   readPlacementFromRequest,
   resolveAffiliateCountryFromRequest,
   withAffiliateSourceTags,
@@ -44,10 +45,10 @@ export async function GET(request: Request, context: RouteContext) {
 
   const outbound = resolveGoDestination(key, destination, affiliateCountry);
 
-  // aff_sub2 is always thedatecompass. aff_sub3 is explicit ?country= when set
-  // (and not global); otherwise the visitor CDN geo. aff_sub comes from click_id.
+  // aff_sub2 = thedatecompass; aff_sub3 = page slug; aff_sub4 = placement;
+  // aff_sub = click_id. Country is for geo rewrite / GA only — not Crak aff_sub3.
   const located = withAffiliateSourceTags(outbound, {
-    country: affiliateCountry,
+    page: readPageFromRequest(request),
     placement: readPlacementFromRequest(request),
   });
 

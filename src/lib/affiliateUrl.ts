@@ -2,11 +2,14 @@ const CLICK_ID_STORAGE_KEY = "tdc_click_id";
 export const CLICK_ID_COOKIE = "tdc_click_id";
 const CLICK_ID_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 const GO_URL_ORIGIN = "https://www.thedatecompass.com";
-/** Safe token for country and placement query values. aff_sub stays reserved for paid click IDs. */
+/** Safe token for page, country, and placement query values. aff_sub stays reserved for paid click IDs. */
 const TOKEN_PATTERN = /^[a-z0-9_-]{1,32}$/;
 export const AFFILIATE_SITE_SUB = "thedatecompass";
 
-/** Placements already used on the site, plus the homepage geo block. */
+/**
+ * Placements used on the site (also sent as GA4 `placement`).
+ * Keep in sync with every placement= string in CTAs.
+ */
 export const GO_PLACEMENTS = [
   "card",
   "table",
@@ -14,11 +17,17 @@ export const GO_PLACEMENTS = [
   "lp_mid",
   "lp_end",
   "lp_popup",
+  "lp_availability",
+  "lp_signup",
+  "lp_login",
   "geo_top",
-  // /usa page (standardized names, also sent as the GA4 `placement` value)
   "top_picks",
   "usa_offer_card",
   "usa_comparison_table",
+  "verdict",
+  "alternatives",
+  // SinParty cams widget token (aff_sub4)
+  "at_0018",
 ] as const;
 
 const GO_PLACEMENT_SET: ReadonlySet<string> = new Set(GO_PLACEMENTS);
@@ -26,6 +35,24 @@ const GO_PLACEMENT_SET: ReadonlySet<string> = new Set(GO_PLACEMENTS);
 function sanitizeToken(value?: string | null): string | null {
   const token = value?.trim().toLowerCase() ?? "";
   return TOKEN_PATTERN.test(token) ? token : null;
+}
+
+/**
+ * Turn a pathname into a Crak aff_sub3 page slug (max 32 chars).
+ * `/offers/milf-dating` → `offers-milf-dating`
+ */
+export function pagePathToSlug(pathname?: string | null): string | null {
+  if (!pathname) return null;
+  const slug = pathname
+    .trim()
+    .replace(/^\/+/, "")
+    .replace(/\/+$/, "")
+    .replace(/\//g, "-")
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "")
+    .slice(0, 32)
+    .replace(/^-+|-+$/g, "");
+  return sanitizeToken(slug);
 }
 
 function trimClickId(clickId?: string | null): string | null {
@@ -81,7 +108,11 @@ export function readCountryFromRequest(request: Request): string | null {
   return sanitizeToken(new URL(request.url).searchParams.get("country"));
 }
 
-/** Placeholder on internal /go/ URLs when the page did not set a country. Forwarded as aff_sub3 when the request includes it. */
+export function readPageFromRequest(request: Request): string | null {
+  return sanitizeToken(new URL(request.url).searchParams.get("page"));
+}
+
+/** Placeholder on internal /go/ URLs when the page did not set a country. Used for geo logic only. */
 export const DEFAULT_GO_COUNTRY = "global";
 
 const EDGE_COUNTRY_HEADERS = [
@@ -99,7 +130,7 @@ function readCountryFromEdgeHeaders(request: Request): string | null {
   return null;
 }
 
-/** ISO-style country for aff_sub3: explicit ?country= wins; otherwise infer from CDN geo headers. */
+/** ISO-style country for geo rewrite / GA: explicit ?country= wins; otherwise CDN geo headers. */
 export function resolveAffiliateCountryFromRequest(
   request: Request
 ): string | null {
@@ -108,35 +139,40 @@ export function resolveAffiliateCountryFromRequest(
   return readCountryFromEdgeHeaders(request);
 }
 
-function countryForAffiliateSub(country?: string | null): string | null {
-  return sanitizeToken(country);
-}
-
 /**
- * Append country/placement on an internal /go/ href. Leaves existing keys and
+ * Append country/placement/page on an internal /go/ href. Leaves existing keys and
  * external URLs unchanged. Does not invent country=global — omit country so
- * `/go/` can fill aff_sub3 from the visitor's CDN geo header.
+ * `/go/` can use CDN geo for Singleflirt DACH rewrite only.
  */
 export function appendGoParams(
   href: string,
-  params?: { country?: string | null; placement?: string | null }
+  params?: {
+    country?: string | null;
+    placement?: string | null;
+    page?: string | null;
+  }
 ): string {
   if (!href.startsWith("/go/")) return href;
 
   const url = new URL(href, GO_URL_ORIGIN);
-  const hasCountry = url.searchParams.has("country");
   const country = sanitizeToken(params?.country);
   const placement = sanitizeToken(params?.placement);
-  const needsCountry = Boolean(country) && !hasCountry;
-  const needsPlacement = Boolean(placement) && !url.searchParams.has("placement");
+  const page = sanitizeToken(params?.page);
+  const needsCountry = Boolean(country) && !url.searchParams.has("country");
+  const needsPlacement =
+    Boolean(placement) && !url.searchParams.has("placement");
+  const needsPage = Boolean(page) && !url.searchParams.has("page");
 
-  if (!needsCountry && !needsPlacement) return href;
+  if (!needsCountry && !needsPlacement && !needsPage) return href;
 
   if (needsCountry && country) {
     url.searchParams.set("country", country);
   }
   if (needsPlacement && placement) {
     url.searchParams.set("placement", placement);
+  }
+  if (needsPage && page) {
+    url.searchParams.set("page", page);
   }
   return `${url.pathname}${url.search}`;
 }
@@ -151,26 +187,32 @@ export function appendGoPlacement(
 
 export function getGoHref(
   slug: string,
-  params?: { country?: string | null; placement?: string | null }
+  params?: {
+    country?: string | null;
+    placement?: string | null;
+    page?: string | null;
+  }
 ): string {
   return appendGoParams(`/go/${slug}`, params);
 }
 
 /**
- * Record site, country, and placement on the destination.
- * aff_sub2 is always thedatecompass. aff_sub3/aff_sub4 only when tokens are valid.
+ * Record site, page, and placement on the destination.
+ * aff_sub2 is always thedatecompass.
+ * aff_sub3 = page path slug; aff_sub4 = placement.
  * Does not set aff_sub (reserved for paid click IDs) or rewrite po / aff_sub5.
+ * Country is not written to Crak sub IDs (IP geo covers it).
  */
 export function withAffiliateSourceTags(
   destination: string,
-  params?: { country?: string | null; placement?: string | null }
+  params?: { page?: string | null; placement?: string | null }
 ): string {
   try {
     const url = new URL(destination);
     url.searchParams.set("aff_sub2", AFFILIATE_SITE_SUB);
-    const country = countryForAffiliateSub(params?.country);
+    const page = sanitizeToken(params?.page);
     const placement = sanitizeToken(params?.placement);
-    if (country) url.searchParams.set("aff_sub3", country);
+    if (page) url.searchParams.set("aff_sub3", page);
     if (placement) url.searchParams.set("aff_sub4", placement);
     return url.toString();
   } catch {
@@ -184,7 +226,7 @@ export function withAffiliateSourceTags(
  */
 export function withAffiliatePlacement(
   destination: string,
-  placement: string | null,
+  placement: string | null
 ): string {
   const token = sanitizeToken(placement);
   if (!token) return destination;

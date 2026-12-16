@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
-import { trackAffiliateClick } from "@/lib/analytics";
 
 type FixedOfferCtaProps = {
   offer: {
@@ -44,9 +43,9 @@ export default function FixedOfferCta({
           href={offer.url}
           placement={placement}
           country={country}
+          offerName={offer.name}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
-          onClick={() => trackAffiliateClick(offer.name, placement)}
           className="tdc-btn-primary min-h-12 min-w-0 flex-1 sm:px-8 !py-3.5 !text-sm"
         >
           {ctaLabel ?? `Start chatting on ${offer.name}`}
