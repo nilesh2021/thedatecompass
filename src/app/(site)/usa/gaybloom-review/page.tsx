@@ -11,7 +11,10 @@ import { getBrandSeo } from "@/lib/pageSeo";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const SLUG = "gaybloom";
+/** Self URL for this review route (JSON-LD breadcrumbs). */
 const PAGE_URL = `${SITE_URL}/usa/${SLUG}-review`;
+/** Primary GayBloom landing — canonical consolidates signals here. */
+const CANONICAL_URL = `${SITE_URL}/usa/gaybloom`;
 const seo = getBrandSeo(`/usa/${SLUG}-review`)!;
 const PAGE_TITLE = seo.title;
 const META_DESCRIPTION = seo.description;
@@ -65,12 +68,12 @@ export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: META_DESCRIPTION,
   alternates: {
-    canonical: PAGE_URL,
+    canonical: CANONICAL_URL,
   },
   openGraph: {
     title: PAGE_TITLE,
     description: META_DESCRIPTION,
-    url: PAGE_URL,
+    url: CANONICAL_URL,
     siteName: "TheDateCompass",
     locale: "en_US",
     type: "article",

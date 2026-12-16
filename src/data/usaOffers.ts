@@ -40,7 +40,6 @@ export const USA_PAGE_LAST_UPDATED = {
 export const USA_REVIEW_SLUGS: readonly string[] = [
   "cheekycrush",
   "naughtycharm",
-  "gaybloom",
   "grannyhunter",
   "manfinder",
   "realsexclub",
@@ -209,6 +208,8 @@ export const usaOffers: UsaOffer[] = [
     tags: ["Gay Dating", "Adults 18+", "USA"],
     rating: 4.8,
     country: "USA",
+    guideHref: "/usa/gaybloom",
+    guideLabel: "Learn more",
   },
 ];
 

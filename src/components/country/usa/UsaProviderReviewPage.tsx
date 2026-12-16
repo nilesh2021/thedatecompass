@@ -21,8 +21,24 @@ export type UsaProviderReviewExtras = {
   pros?: string[];
   /** When set, replaces the default considerations list. */
   cons?: string[];
+  /** Long-form country review expansion (verdict, signup, pricing, safety, alternatives). */
+  expansion?: {
+    lastUpdated?: { label: string; iso: string };
+    reviewRating?: number;
+    verdictBestFor: string;
+    verdictNotFor: string;
+    verdictSummary: string;
+    verdictPriceLine: string;
+    whoItSuits: string[];
+    signupSteps: string[];
+    featuresBody: string[];
+    pricingNote: string;
+    safetyTips: string[];
+    countryAngle: string[];
+    alternatives: { href: string; label: string }[];
+    milfDatingGuideNote?: string;
+  };
 };
-
 export type ProviderReviewOffer = Pick<
   UsaOffer,
   | "name"
@@ -120,6 +136,9 @@ export default function UsaProviderReviewPage({
     ? `Project listings reference ${listedHighlights[0]?.toLowerCase() ?? "signup"} and similar steps; complete registration only on the official destination linked below.`
     : "Information not provided on the available source.";
 
+  const expansion = extras?.expansion;
+  const lastUpdated = expansion?.lastUpdated ?? country.lastUpdated;
+
   return (
     <div className="pb-24 lg:pb-0">
       <nav
@@ -162,8 +181,8 @@ export default function UsaProviderReviewPage({
             </h1>
             <p className="mt-3 text-sm text-white/55">
               Last updated:{" "}
-              <time dateTime={country.lastUpdated.iso}>
-                {country.lastUpdated.label}
+              <time dateTime={lastUpdated.iso}>
+                {lastUpdated.label}
               </time>
             </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">
@@ -218,6 +237,56 @@ export default function UsaProviderReviewPage({
           </div>
         </div>
       </section>
+
+      {expansion ? (
+        <section
+          aria-labelledby="quick-verdict-heading"
+          className="border-t border-white/10 bg-[#0c1230] px-6 py-14 sm:px-8 lg:px-12"
+        >
+          <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+            <h2
+              id="quick-verdict-heading"
+              className="font-serif text-3xl font-bold text-white"
+            >
+              Quick verdict
+            </h2>
+            {typeof expansion.reviewRating === "number" ? (
+              <p className="mt-3 text-sm text-white/55">
+                Editorial rating (from our USA inventory listing):{" "}
+                <span className="font-semibold text-white/85">
+                  {expansion.reviewRating.toFixed(1)}/5
+                </span>
+              </p>
+            ) : null}
+            <p className="mt-4">{expansion.verdictSummary}</p>
+            <ul className="mt-6 list-disc space-y-3 pl-5 text-sm">
+              <li>
+                <span className="font-semibold text-white/90">Best for: </span>
+                {expansion.verdictBestFor}
+              </li>
+              <li>
+                <span className="font-semibold text-white/90">Not for: </span>
+                {expansion.verdictNotFor}
+              </li>
+              <li>
+                <span className="font-semibold text-white/90">Pricing: </span>
+                {expansion.verdictPriceLine}
+              </li>
+            </ul>
+            <div className="mt-8">
+              <UsaAffiliateLink
+                href={offer.href}
+                offerName={offer.name}
+                placement="verdict"
+                country={country.slug}
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-rose px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/25 transition hover:bg-brand-rose-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
+              >
+                Visit {offer.name}
+              </UsaAffiliateLink>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section
         aria-labelledby="quick-overview-heading"
@@ -295,6 +364,11 @@ export default function UsaProviderReviewPage({
                 <span className="text-white/85">{extras.tabBestFor}</span>.
               </p>
             ) : null}
+            {expansion?.whoItSuits?.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)} className="mt-4">
+                {paragraph}
+              </p>
+            ))}
             <p className="mt-4 text-sm text-white/55">
               Whether it fits your goals depends on what you want from messaging,
               privacy settings, and community rules—confirm those on the
@@ -303,6 +377,56 @@ export default function UsaProviderReviewPage({
           </div>
         </div>
       </section>
+
+      {expansion ? (
+        <>
+          <section className="border-t border-white/10 bg-ink px-6 py-14 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+              <h2 className="font-serif text-3xl font-bold text-white">
+                How sign-up works
+              </h2>
+              <ol className="mt-6 list-decimal space-y-3 pl-5 text-sm sm:text-base">
+                {expansion.signupSteps.map((step) => (
+                  <li key={step.slice(0, 48)}>{step}</li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <section className="border-t border-white/10 px-6 py-14 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+              <h2 className="font-serif text-3xl font-bold text-white">
+                Features
+              </h2>
+              {expansion.featuresBody.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)} className="mt-4">
+                  {paragraph}
+                </p>
+              ))}
+              <div className="mt-8">
+                <UsaAffiliateLink
+                  href={offer.href}
+                  offerName={offer.name}
+                  placement="lp_mid"
+                  country={country.slug}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-rose px-8 py-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-brand-rose/25 transition hover:bg-brand-rose-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rose"
+                >
+                  Visit {offer.name}
+                </UsaAffiliateLink>
+              </div>
+            </div>
+          </section>
+
+          <section className="border-t border-white/10 bg-[#0c1230] px-6 py-14 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+              <h2 className="font-serif text-3xl font-bold text-white">
+                Pricing
+              </h2>
+              <p className="mt-4">{expansion.pricingNote}</p>
+            </div>
+          </section>
+        </>
+      ) : null}
 
       <section
         aria-labelledby="key-information-heading"
@@ -337,6 +461,7 @@ export default function UsaProviderReviewPage({
               {
                 title: "Pricing information",
                 body:
+                  expansion?.pricingNote ??
                   "Information not provided on the available source.",
               },
               {
@@ -395,6 +520,13 @@ export default function UsaProviderReviewPage({
             documents to new contacts, and use the privacy settings the
             provider offers after you create an account.
           </p>
+          {expansion?.safetyTips?.length ? (
+            <ul className="mt-4 list-disc space-y-3 pl-5 text-sm">
+              {expansion.safetyTips.map((tip) => (
+                <li key={tip.slice(0, 48)}>{tip}</li>
+              ))}
+            </ul>
+          ) : null}
           <p className="mt-4">
             For broader {country.label} listing safety tips, see our{" "}
             <Link href={country.safetyHref} className={linkFocus}>
@@ -409,6 +541,69 @@ export default function UsaProviderReviewPage({
           </p>
         </div>
       </section>
+
+      {expansion ? (
+        <>
+          <section className="border-t border-white/10 px-6 py-14 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+              <h2 className="font-serif text-3xl font-bold text-white">
+                {country.label} angle
+              </h2>
+              {expansion.countryAngle.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)} className="mt-4">
+                  {paragraph.includes("MilfFinder sign-up guide") ? (
+                    <>
+                      {paragraph.split("MilfFinder sign-up guide")[0]}
+                      <Link href="/offers/milf-dating" className={linkFocus}>
+                        MilfFinder sign-up guide
+                      </Link>
+                      {paragraph.split("MilfFinder sign-up guide")[1] ?? ""}
+                    </>
+                  ) : (
+                    paragraph
+                  )}
+                </p>
+              ))}
+              {expansion.milfDatingGuideNote ? (
+                <p className="mt-4">
+                  {expansion.milfDatingGuideNote.includes("MilfFinder sign-up guide") ? (
+                    <>
+                      {expansion.milfDatingGuideNote.split("MilfFinder sign-up guide")[0]}
+                      <Link href="/offers/milf-dating" className={linkFocus}>
+                        MilfFinder sign-up guide
+                      </Link>
+                      {expansion.milfDatingGuideNote.split("MilfFinder sign-up guide")[1] ?? ""}
+                    </>
+                  ) : (
+                    expansion.milfDatingGuideNote
+                  )}
+                </p>
+              ) : null}
+            </div>
+          </section>
+
+          <section className="border-t border-white/10 bg-[#0c1230] px-6 py-14 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+              <h2 className="font-serif text-3xl font-bold text-white">
+                Alternatives
+              </h2>
+              <p className="mt-4">
+                Compare {offer.name} with these same-country pages before you
+                decide:
+              </p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
+                {expansion.alternatives.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkFocus}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </>
+      ) : null}
 
       <section className="border-t border-white/10 px-6 py-14 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">

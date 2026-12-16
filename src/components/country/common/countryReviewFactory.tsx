@@ -7,6 +7,10 @@ import UsaProviderReviewPage, {
   type ProviderReviewOffer,
 } from "@/components/country/usa/UsaProviderReviewPage";
 import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
+import {
+  getExpandedReviewExtras,
+  getExpandedReviewFaqExtras,
+} from "@/data/countries/expandedReviewContent";
 import { getBrandSeo, ogLocaleForCountry, SITE_NAME } from "@/lib/pageSeo";
 
 const SITE_URL = "https://www.thedatecompass.com";
@@ -33,6 +37,10 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
 
   function pageUrl(slug: string): string {
     return `${SITE_URL}${config.hubPath}/${slug}-review`;
+  }
+
+  function reviewPath(slug: string): string {
+    return `${config.hubPath}/${slug}-review`;
   }
 
   function buildFaqs(offer: T): CountryFaqItem[] {
@@ -66,10 +74,12 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
 
   function metadata(slug: string, displayName: string): Metadata {
     const url = pageUrl(slug);
-    const seo = getBrandSeo(`${config.hubPath}/${slug}-review`);
+    const seo = getBrandSeo(reviewPath(slug));
     const title = seo?.title ?? `${displayName} Review – ${config.country.label} | ${SITE_NAME}`;
     const description = seo?.description ?? `Read the ${displayName} review for visitors in ${config.country.label}. See what this listing covers before you visit the provider site. Offers are third-party listings.`;
     const reviewReady = getOffer(slug)?.reviewReady ?? false;
+    const expanded = getExpandedReviewExtras(reviewPath(slug));
+    const modified = expanded?.lastUpdated.iso ?? config.country.lastUpdated.iso;
 
     return {
       title: { absolute: title },
@@ -83,7 +93,7 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
         locale: ogLocaleForCountry(config.country.slug),
         type: "article",
         publishedTime: config.country.lastUpdated.iso,
-        modifiedTime: config.country.lastUpdated.iso,
+        modifiedTime: modified,
         images: [
           {
             url: getAbsoluteOfferImageUrl(slug, SITE_URL),
@@ -114,7 +124,15 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
   }
 
   function Document({ offer, faqs }: { offer: T; faqs: CountryFaqItem[] }) {
+    const path = reviewPath(offer.slug);
     const url = pageUrl(offer.slug);
+    const expanded = getExpandedReviewExtras(path);
+    const mergedFaqs = [...faqs, ...getExpandedReviewFaqExtras(path)];
+    const lastUpdated = expanded?.lastUpdated ?? config.country.lastUpdated;
+    const countryForPage: ProviderReviewCountry = expanded?.lastUpdated
+      ? { ...config.country, lastUpdated: expanded.lastUpdated }
+      : config.country;
+
     const breadcrumbJsonLd = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -127,10 +145,10 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
     const articleJsonLd = {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: getBrandSeo(`${config.hubPath}/${offer.slug}-review`)?.headline ?? `${offer.name} Review – ${config.country.label}`,
-      description: getBrandSeo(`${config.hubPath}/${offer.slug}-review`)?.description ?? `Read the ${offer.name} review for visitors in ${config.country.label}.`,
+      headline: getBrandSeo(path)?.headline ?? `${offer.name} Review – ${config.country.label}`,
+      description: getBrandSeo(path)?.description ?? `Read the ${offer.name} review for visitors in ${config.country.label}.`,
       url,
-      dateModified: config.country.lastUpdated.iso,
+      dateModified: lastUpdated.iso,
       datePublished: config.country.lastUpdated.iso,
       inLanguage: config.inLanguage,
       author: { "@type": "Organization", name: "TheDateCompass", url: SITE_URL },
@@ -140,7 +158,7 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
     const faqJsonLd = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
+      mainEntity: mergedFaqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {
@@ -150,11 +168,43 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
       })),
     };
 
+    const reviewJsonLd = expanded
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Review",
+          itemReviewed: {
+            "@type": "Organization",
+            name: offer.name,
+          },
+          author: {
+            "@type": "Organization",
+            name: "TheDateCompass",
+            url: SITE_URL,
+          },
+          datePublished: lastUpdated.iso,
+          dateModified: lastUpdated.iso,
+          reviewBody: expanded.verdictSummary,
+          ...(typeof expanded.reviewRating === "number"
+            ? {
+                reviewRating: {
+                  "@type": "Rating",
+                  ratingValue: expanded.reviewRating,
+                  bestRating: 5,
+                  worstRating: 1,
+                },
+              }
+            : {}),
+        }
+      : null;
+
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        {reviewJsonLd ? (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }} />
+        ) : null}
         <Header />
         <main className="min-h-screen bg-ink text-white antialiased selection:bg-brand-rose/40 selection:text-white">
           <UsaProviderReviewPage
@@ -163,9 +213,10 @@ export function createCountryReviewKit<T extends ReviewOffer>(config: {
               listedHighlights: offer.points,
               pros: offer.pros,
               cons: offer.cons,
+              expansion: expanded,
             }}
-            faqs={faqs}
-            country={config.country}
+            faqs={mergedFaqs}
+            country={countryForPage}
           />
           <Footer />
         </main>

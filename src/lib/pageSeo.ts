@@ -483,6 +483,38 @@ for (const page of [...brandPages].sort((a, b) => pageRank(a) - pageRank(b))) {
   titleByPath.set(page.path, title);
 }
 
+/** Unique title/meta for the four expanded country reviews only. */
+const EXPANDED_REVIEW_SEO: Record<string, { titleCore: string; description: string }> = {
+  "/canada/milffinder-review": {
+    titleCore: "MilfFinder Canada Review 2026: Mature Dating",
+    description:
+      "Is MilfFinder legit in Canada? Our 2026 mature dating review covers who it suits, CAD pricing honesty, signup, safety, and alternatives. 18+ only.",
+  },
+  "/canada/manfinder-review": {
+    titleCore: "Manfinder Canada Review 2026: Gay Dating Guide",
+    description:
+      "Is Manfinder legit in Canada? Our 2026 gay dating review covers messaging, CAD pricing honesty, signup steps, safety tips, and local alternatives. 18+ only.",
+  },
+  "/australia/milffinder-review": {
+    titleCore: "MilfFinder Australia Review 2026: Mature Dating",
+    description:
+      "Is MilfFinder legit in Australia? Our 2026 mature dating review covers who it suits, AUD pricing honesty, signup, safety, and Aussie alternatives. 18+ only.",
+  },
+  "/uk/milffinder-review": {
+    titleCore: "MilfFinder UK Review 2026: Mature Dating Guide",
+    description:
+      "Is MilfFinder legit in the UK? Our 2026 mature dating review covers who it suits, GBP pricing honesty, signup, safety tips, and UK alternatives. 18+ only.",
+  },
+};
+
+for (const [path, override] of Object.entries(EXPANDED_REVIEW_SEO)) {
+  const previous = titleByPath.get(path);
+  if (previous) seenTitles.delete(previous);
+  const title = trimTitleToMax(`${override.titleCore} | ${SITE_NAME}`);
+  titleByPath.set(path, title);
+  seenTitles.add(title);
+}
+
 const pageByPath = new Map(brandPages.map((page) => [page.path, page]));
 
 export function getBrandSeo(path: string): BrandSeo | null {
@@ -490,11 +522,14 @@ export function getBrandSeo(path: string): BrandSeo | null {
   const title = titleByPath.get(path);
   if (!page || !title) return null;
 
+  const override = EXPANDED_REVIEW_SEO[path];
   const headline = title.replace(` | ${SITE_NAME}`, "");
   return {
     title,
     headline,
-    description: buildReviewProviderDescription(page),
+    description: override
+      ? fitDescription([override.description])
+      : buildReviewProviderDescription(page),
     locale: ogLocaleForCountry(page.german ? "de" : page.localeHint ?? page.country),
   };
 }
