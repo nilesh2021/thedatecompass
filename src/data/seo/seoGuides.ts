@@ -18,7 +18,7 @@ export type SeoGuideEntry = {
 
 export const seoGuides: SeoGuideEntry[] = [
   {
-    ready: false,
+    ready: true,
     slug: "are-hookup-sites-legit",
     path: "/guides/are-hookup-sites-legit",
     title: "Are Hookup Sites Legit? How to Tell (2026) | TheDateCompass",
@@ -125,7 +125,7 @@ export const seoGuides: SeoGuideEntry[] = [
     lastUpdated: { label: "December 2026", iso: "2026-12-16" },
   },
   {
-    ready: false,
+    ready: true,
     slug: "spot-fake-dating-profiles",
     path: "/guides/spot-fake-dating-profiles",
     title: "How to Spot Fake Dating Profiles (2026) | TheDateCompass",

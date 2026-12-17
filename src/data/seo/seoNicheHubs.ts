@@ -32,7 +32,7 @@ export type SeoNicheHubEntry = {
 
 export const seoNicheHubs: SeoNicheHubEntry[] = [
   {
-    ready: false,
+    ready: true,
     country: "canada",
     niche: "hookup",
     path: "/canada/hookup-dating",
@@ -138,7 +138,7 @@ export const seoNicheHubs: SeoNicheHubEntry[] = [
     lastUpdated: { label: "December 2026", iso: "2026-12-16" },
   },
   {
-    ready: false,
+    ready: true,
     country: "uk",
     niche: "hookup",
     path: "/uk/hookup-dating",
@@ -226,7 +226,7 @@ export const seoNicheHubs: SeoNicheHubEntry[] = [
     lastUpdated: { label: "December 2026", iso: "2026-12-16" },
   },
   {
-    ready: false,
+    ready: true,
     country: "australia",
     niche: "hookup",
     path: "/australia/hookup-dating",

@@ -38,7 +38,7 @@ export type SeoVersusEntry = {
 
 export const seoVersus: SeoVersusEntry[] = [
   {
-    ready: false,
+    ready: true,
     slug: "milffinder-vs-grannyhunter",
     path: "/compare/milffinder-vs-grannyhunter",
     offerA: "milffinder",
@@ -136,7 +136,7 @@ export const seoVersus: SeoVersusEntry[] = [
     ctaCountry: "usa",
   },
   {
-    ready: false,
+    ready: true,
     slug: "manfinder-vs-gaybloom",
     path: "/compare/manfinder-vs-gaybloom",
     offerA: "manfinder",
@@ -228,7 +228,7 @@ export const seoVersus: SeoVersusEntry[] = [
     ctaCountry: "usa",
   },
   {
-    ready: false,
+    ready: true,
     slug: "cheekycrush-vs-realsexclub",
     path: "/compare/cheekycrush-vs-realsexclub",
     offerA: "cheekycrush",

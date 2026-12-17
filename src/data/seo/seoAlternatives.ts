@@ -35,7 +35,7 @@ export type SeoAlternativesEntry = {
 
 export const seoAlternatives: SeoAlternativesEntry[] = [
   {
-    ready: false,
+    ready: true,
     offerSlug: "milffinder",
     offerName: "MilfFinder",
     path: "/alternatives/milffinder",
@@ -143,7 +143,7 @@ export const seoAlternatives: SeoAlternativesEntry[] = [
     ctaCountry: "usa",
   },
   {
-    ready: false,
+    ready: true,
     offerSlug: "grannyhunter",
     offerName: "Grannyhunter",
     path: "/alternatives/grannyhunter",
@@ -243,7 +243,7 @@ export const seoAlternatives: SeoAlternativesEntry[] = [
     ctaCountry: "usa",
   },
   {
-    ready: false,
+    ready: true,
     offerSlug: "fuckfinder",
     offerName: "FuckFinder",
     path: "/alternatives/fuckfinder",
@@ -354,7 +354,7 @@ export const seoAlternatives: SeoAlternativesEntry[] = [
     ctaCountry: "canada",
   },
   {
-    ready: false,
+    ready: true,
     offerSlug: "cheekycrush",
     offerName: "CheekyCrush",
     path: "/alternatives/cheekycrush",
@@ -466,7 +466,7 @@ export const seoAlternatives: SeoAlternativesEntry[] = [
     ctaCountry: "usa",
   },
   {
-    ready: false,
+    ready: true,
     offerSlug: "realsexclub",
     offerName: "RealSexClub",
     path: "/alternatives/realsexclub",
