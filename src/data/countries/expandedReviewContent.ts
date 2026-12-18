@@ -244,15 +244,343 @@ const UK_MILFFINDER: ExpandedReviewExtras = {
     "See our MilfFinder sign-up guide for cross-region signup framing, then confirm GBP pricing on the provider site.",
 };
 
+const BATCH2_LAST_UPDATED = {
+  label: "December 18, 2026",
+  iso: "2026-12-18",
+} as const;
+
+const UK_TRANSDATE: ExpandedReviewExtras = {
+  lastUpdated: BATCH2_LAST_UPDATED,
+  reviewRating: 4.6,
+  verdictBestFor:
+    "UK adults 18+ who want inclusive transgender dating with messaging-first discovery rather than a long questionnaire.",
+  verdictNotFor:
+    "Anyone who needs a published GBP price sheet, city-level member counts from TheDateCompass, or a platform we operate and moderate ourselves.",
+  verdictSummary:
+    "TransDate is listed on our UK hub for inclusive transgender dating. Our TransDate materials emphasise a short profile setup, browsing, and messaging for adults 18+. Editorial rating from our USA inventory listing: 4.6/5.",
+  verdictPriceLine:
+    "Free browsing / account creation is referenced in our TransDate offer copy. Confirm current GBP fees, premium unlocks, and renewals only on the provider site—TheDateCompass does not publish UK prices.",
+  whoItSuits: [
+    "This UK review is for adults who want transgender-inclusive dating rather than a generic swipe app. Our UK enrichment highlights inclusive connections, messaging, and a streamlined signup path once you leave TheDateCompass.",
+    "It fits readers who already expect registration, privacy controls, and billing to live on the operator’s domain. It is a weak fit if you need us to certify how many active members sit in London, Manchester, or Glasgow—we do not audit live UK city density.",
+    "People comparing UK niche listings can keep TransDate beside MilfFinder (mature) and CheekyCrush (casual) so category intent stays clear before any Visit click.",
+    "If you need gay men-seeking-men dating specifically, open Manfinder pages for markets where we list that brand—TransDate’s UK inventory focus stays on inclusive transgender dating, not every LGBTQ+ sub-intent.",
+  ],
+  signupSteps: [
+    "Click Visit TransDate so the tracked UK /go/transdate link opens the provider in a new tab.",
+    "Complete the operator’s age gate and eligibility checks on their site only—TheDateCompass never collects signup forms.",
+    "Build a short profile with photos and preferences using the destination’s tools.",
+    "Set privacy controls, then browse and message. Confirm any GBP upgrade prompts on that site before you pay.",
+  ],
+  featuresBody: [
+    "Search and browse: Inventory positions TransDate for inclusive transgender dating. Live filters and discovery controls remain on the provider product; we do not mirror a UK search UI here.",
+    "Messaging: Private messaging is the practical next step after signup. Keep early chats on-platform and treat sudden money or gift-card requests as warning signs.",
+    "Profiles: Our TransDate guides describe a short profile flow rather than a long compatibility survey—confirm the current form length outbound.",
+    "Mobile: Expect phone and desktop use once you reach the destination. Validate the live UK mobile experience yourself after redirect.",
+    "What we will not invent: response-time guarantees, moderated success rates, or “most popular in Britain” claims. Those belong to the operator if they publish them.",
+  ],
+  pricingNote:
+    "GBP pricing is not published on TheDateCompass. Offer copy may mention free account creation or browsing, but free versus paid tools change. Confirm pounds-and-pence amounts, trials, and cancellation paths only on the provider site. If checkout shows an unexpected currency, resolve it with the operator before paying—we cannot adjust billing.",
+  safetyTips: [
+    "Tighten privacy settings before sharing workplace, school, or exact home location details.",
+    "Prefer on-platform chat until you trust the other person; refuse off-site payment requests from new matches.",
+    "Use the provider’s report and block tools for fake or abusive profiles—TheDateCompass cannot remove them.",
+    "Read the operator privacy policy separately from TheDateCompass’s own privacy page.",
+    "Be sceptical of profiles that push video-call “verification fees” or crypto wallets within the first few messages.",
+  ],
+  countryAngle: [
+    "UK adults often explore inclusive dating from larger markets such as London, Manchester, Birmingham, Glasgow, and Bristol—treat those as example hubs people commonly check, not as verified TransDate density figures from our inventory.",
+    "Stack this review with the UK hub so mature dating (MilfFinder) and casual listings (CheekyCrush, RealSexClub) stay visually separate from transgender dating intent.",
+    "Our broader TransDate materials describe wide access, yet UK visitors should still confirm eligibility and language options on the live site after click-out.",
+    "If you travel between UK nations, re-check location and privacy settings on the provider rather than assuming one profile setup covers every city.",
+  ],
+  alternatives: [
+    { href: "/uk/milffinder-review", label: "MilfFinder UK review" },
+    { href: "/uk/cheekycrush-review", label: "CheekyCrush UK review" },
+    { href: "/uk/hookup-dating", label: "UK hookup dating hub" },
+    { href: "/uk", label: "UK dating comparison hub" },
+  ],
+};
+
+const AUSTRALIA_GONAUGHTY: ExpandedReviewExtras = {
+  lastUpdated: BATCH2_LAST_UPDATED,
+  verdictBestFor:
+    "Australian adults 18+ who want casual, discreet adult dating with an Australia-focused listing rather than a multi-country mature or gay niche brand.",
+  verdictNotFor:
+    "Readers who need published AUD price tables, verified suburb-level activity stats, or a dating product TheDateCompass operates.",
+  verdictSummary:
+    "GoNaughty is listed as an Australia-oriented adult dating option on our Australia hub—casual and discreet framing for visitors who want naughty dating without treating the page like a mature-only or gay-only review. TheDateCompass does not publish a verified editorial star rating for GoNaughty in USA inventory, so we omit a numeric score rather than invent one.",
+  verdictPriceLine:
+    "Confirm current AUD pricing, free tiers, and paid unlocks only on the provider site. TheDateCompass does not publish Australian GoNaughty fees.",
+  whoItSuits: [
+    "Aussie adults comparing casual/discreet dating will find GoNaughty framed for that intent on our hub, with outbound Visit buttons using the tracked /go/gonaughty path for Australia.",
+    "It is a better fit when you already accept that signup, moderation, and billing happen on the destination site. It is a weaker fit if you expected a mature-conversation brand like MilfFinder or a men-seeking-men brand like Manfinder.",
+    "Use this review beside FuckFinder and CheekyCrush Australia pages when you want encounter-leaning or playful casual peers in the same research session.",
+    "Travellers who only browse USA casual brands should not assume GoNaughty appears on non-Australia hubs—our inventory treats it as Australia-focused.",
+  ],
+  signupSteps: [
+    "Tap Visit GoNaughty so the Australia-tracked affiliate redirect opens the provider in a new tab.",
+    "Complete age and eligibility checks on the operator’s domain only.",
+    "Create a profile aimed at casual/discreet adult dating with the destination’s photo and preference tools.",
+    "Set privacy options, browse, and message—verify any AUD charges on that site before you subscribe.",
+  ],
+  featuresBody: [
+    "Search and browse: Hub copy positions GoNaughty for casual and discreet Australian adult dating. Live discovery filters stay on the provider product.",
+    "Messaging: Expect private messaging after signup. Keep early chats on-platform and ignore gift-card or crypto payment requests from strangers.",
+    "Profiles: Inventory notes a practical signup path for Aussie visitors; confirm the current field list outbound because operators change forms.",
+    "Mobile: Phone and desktop use is typical for modern adult dating destinations—validate the live AU mobile experience yourself.",
+    "Honesty limits: We summarise inventory and offer-guide language. We do not claim secret Australian member counts or hands-on lab testing unless a page explicitly says so.",
+  ],
+  pricingNote:
+    "AUD pricing is not published on TheDateCompass. Free browsing claims—if shown anywhere in our materials—are not a live Australian price sheet. Confirm dollars-and-cents amounts, renewals, and cancellation rules only on the provider site. Keep a screenshot of checkout if you need a personal record later.",
+  safetyTips: [
+    "Enable privacy controls before sharing exact suburb or workplace details.",
+    "Stay on-platform for early conversations; never wire money to a new match.",
+    "Report suspicious albums or scam scripts with the provider’s tools—we cannot remove profiles.",
+    "Read the operator privacy policy for member data handling.",
+    "Interstate meetup pressure plus refusal of a quick video check is a classic yellow flag—slow down.",
+  ],
+  countryAngle: [
+    "Australian readers commonly start in Sydney, Melbourne, Brisbane, Perth, and Adelaide when they test casual dating apps—those are example capitals people check, not TheDateCompass-verified GoNaughty density scores.",
+    "Because GoNaughty is Australia-focused in our inventory, pair this review with the Australia hookup dating hub for a ranked casual shortlist that also includes FuckFinder, CheekyCrush, DirtyDating, and RealSexClub.",
+    "A dedicated GoNaughty Australia offer landing also exists if you want brand-page creative beyond this review.",
+    "Long distances between cities mean video chat before flights is common sense—platform choice does not remove travel risk.",
+  ],
+  alternatives: [
+    { href: "/australia/fuckfinder-review", label: "FuckFinder Australia review" },
+    { href: "/australia/cheekycrush-review", label: "CheekyCrush Australia review" },
+    { href: "/australia/hookup-dating", label: "Australia hookup dating hub" },
+    { href: "/australia", label: "Australia dating comparison hub" },
+    { href: "/offers/gonaughty-australia", label: "GoNaughty Australia guide" },
+  ],
+};
+
+const AUSTRALIA_FUCKFINDER: ExpandedReviewExtras = {
+  lastUpdated: BATCH2_LAST_UPDATED,
+  verdictBestFor:
+    "Australian adults 18+ who want casual dating with encounter-leaning framing, fast registration notes, and a dedicated Australia FuckFinder path.",
+  verdictNotFor:
+    "People who need published AUD fee tables, verified city activity stats from TheDateCompass, or mature/gay niche positioning instead of casual dating.",
+  verdictSummary:
+    "FuckFinder appears on our Australia hub under casual dating and has a dedicated Australia brand landing for deeper guide copy. Messaging and quick signup themes appear across our FuckFinder country pages. We do not invent an editorial star rating when USA inventory lacks one for this brand.",
+  verdictPriceLine:
+    "Confirm current AUD pricing and any paid upgrades only on the provider site. TheDateCompass does not publish FuckFinder Australian fees.",
+  whoItSuits: [
+    "Aussie adults who want casual encounters and direct messaging will find FuckFinder listed for that category on the Australia inventory, with Visit CTAs using tracked /go/fuckfinder links.",
+    "It fits readers who already compare GoNaughty and CheekyCrush and want an encounter-first peer rather than mature-conversation branding.",
+    "It is a weak fit if you needed transgender-inclusive or gay men-seeking-men focus—use TransDate or Manfinder reviews in markets where we list those brands instead.",
+    "If you already opened the Australia FuckFinder guide, this review adds verdict, safety, AUD honesty, and alternative links without replacing that landing.",
+  ],
+  signupSteps: [
+    "Use Visit FuckFinder so the tracked Australia destination opens in a new tab.",
+    "Pass the provider’s age and eligibility screens on their site only.",
+    "Create a casual-dating profile with photos and preferences using their form.",
+    "Adjust privacy settings, then browse and message—check AUD prompts on the destination before paying.",
+  ],
+  featuresBody: [
+    "Search: Casual dating positioning for Australian adults. Live filters and radius tools belong to the operator product.",
+    "Messaging: Direct messaging is the core post-signup loop. Prefer on-platform chat until trust exists.",
+    "Profiles: Fast-registration notes appear across our FuckFinder country pages—confirm the live Australian form after redirect.",
+    "Mobile: Expect mobile-friendly browsing; validate performance yourself on your device.",
+    "Support boundary: Billing disputes, account recovery, and profile reports go to the operator. Affiliate clicks do not create a support contract with TheDateCompass.",
+  ],
+  pricingNote:
+    "We do not publish FuckFinder prices in Australian dollars. Free versus paid tools appear only on the destination. Confirm amounts, trials, and renewals there before entering card details. If the biller name looks unfamiliar, note the statement descriptor at purchase time.",
+  safetyTips: [
+    "Keep early chats on-platform; refuse gift cards, crypto, or “travel help” payments from new contacts.",
+    "Reverse-search polished photo sets when something feels off; stolen albums are common in casual niches.",
+    "Use block/report tools on the destination for spam or abusive behaviour.",
+    "Limit public profile fields that reveal exact address or employer.",
+    "Video-check before long interstate trips arranged with someone you have not met.",
+  ],
+  countryAngle: [
+    "Australian casual dating research often concentrates on coastal capitals—Sydney, Melbourne, Brisbane, Perth, Adelaide—as example markets, not as audited FuckFinder member maps from our team.",
+    "Compare this page with GoNaughty’s Australia review and the Australia hookup dating hub so local ranking context sits beside brand detail.",
+    "The dedicated /australia/fuckfinder guide remains useful when you want landing-page creative in addition to this review.",
+    "Ready alternatives also include /alternatives/fuckfinder for a multi-market hookup shortlist that still respects country availability notes.",
+  ],
+  alternatives: [
+    { href: "/australia/gonaughty-review", label: "GoNaughty Australia review" },
+    { href: "/australia/cheekycrush-review", label: "CheekyCrush Australia review" },
+    { href: "/australia/hookup-dating", label: "Australia hookup dating hub" },
+    { href: "/alternatives/fuckfinder", label: "FuckFinder alternatives" },
+    { href: "/australia", label: "Australia dating comparison hub" },
+    { href: "/australia/fuckfinder", label: "Australia FuckFinder guide" },
+  ],
+};
+
+const FRANCE_MANFINDER: ExpandedReviewExtras = {
+  lastUpdated: BATCH2_LAST_UPDATED,
+  reviewRating: 4.8,
+  verdictBestFor:
+    "French adults 18+—especially men seeking men—who want gay dating and social chat with quick signup themes from our ManFinder guides.",
+  verdictNotFor:
+    "Anyone who needs published EUR price sheets, verified arrondissement activity stats, or a dating service TheDateCompass operates in France.",
+  verdictSummary:
+    "Manfinder is the gay dating listing we currently publish as review-ready on the France hub. Inventory emphasises men seeking men, private messaging, and a fast signup path. Editorial rating from our USA inventory listing: 4.8/5.",
+  verdictPriceLine:
+    "Confirm current EUR pricing and paid features only on the provider site. TheDateCompass does not publish Manfinder fees for France.",
+  whoItSuits: [
+    "French visitors comparing gay dating options will find Manfinder framed for men seeking men, with points about messaging, mobile/desktop browsing, and France hub placement for adults 18+.",
+    "It fits people ready to finish registration on the provider domain and to treat TheDateCompass as a comparison layer. It does not fit readers who need us to prove live member counts in Paris, Lyon, or Marseille.",
+    "Because other France brand reviews are still drafts on our site, use the France hub cards and the French-language FetishPartner guide when you need neighbouring categories rather than waiting on unpublished review URLs.",
+    "If you also browse Canada or USA Manfinder reviews, keep market differences in mind—billing currency, creative, and acceptance rules can differ after click-out even when the brand name matches.",
+  ],
+  signupSteps: [
+    "Click Visit Manfinder so the tracked France /go/manfinder link opens the provider in a new tab.",
+    "Complete age and eligibility checks on the destination site only.",
+    "Create a profile oriented toward men seeking men using the operator’s forms and photo tools.",
+    "Set privacy controls, then browse and message—verify any EUR upgrade prompts on that site before paying.",
+  ],
+  featuresBody: [
+    "Search: Positioned for gay dating and social discovery for men. Live filters stay on the provider product.",
+    "Messaging: Private messaging is a core listed point across ManFinder materials—use it before sharing personal phone numbers.",
+    "Profiles: Quick signup themes appear in our guides; confirm the live French experience after redirect because forms change.",
+    "Mobile: Mobile and desktop browsing are referenced in France inventory points—validate on your own device.",
+    "Editorial boundary: The 4.8 score is reused from USA inventory for brand consistency. It is not a guarantee of outcomes for French cities.",
+  ],
+  pricingNote:
+    "EUR pricing is not published on TheDateCompass. Free features and paid upgrades—if offered—appear only on the provider site. Confirm euro amounts, VAT presentation, renewals, and cancellation paths there before you pay. Save the checkout summary for your records; we cannot retrieve operator invoices.",
+  safetyTips: [
+    "Prefer on-platform chat until trust exists; refuse gift-card or crypto requests from new contacts.",
+    "Limit public fields that reveal employer, school, or exact home address.",
+    "Use the destination’s block/report tools for fake or abusive profiles.",
+    "Read the operator privacy policy separately from TheDateCompass policies.",
+    "Be cautious with outing risks—share workplace details only when you are ready.",
+  ],
+  countryAngle: [
+    "French adults often start gay dating research in larger markets such as Paris, Lyon, Marseille, Toulouse, and Bordeaux—treat those as example hubs readers commonly check, not as TheDateCompass-verified Manfinder density claims.",
+    "The France hub still lists Grannyhunter, RealSexClub, and FetishPartner for other intents; only Manfinder is review-ready today, so use hub cards and the /fr/fetishpartner guide when you need niche adult social context.",
+    "Language and creative on the destination may switch after click-out—believe the live provider experience over English comparison copy when they differ.",
+    "If you split time between France and another Manfinder market we cover, re-check privacy and location settings when you travel.",
+  ],
+  alternatives: [
+    { href: "/france", label: "France dating comparison hub" },
+    { href: "/fr/fetishpartner", label: "FetishPartner France guide (FR)" },
+    { href: "/gay-dating", label: "Gay dating hub" },
+    { href: "/canada/manfinder-review", label: "Manfinder Canada review" },
+  ],
+};
+
 const BY_PATH: Record<string, ExpandedReviewExtras> = {
   "/canada/milffinder-review": CANADA_MILFFINDER,
   "/canada/manfinder-review": CANADA_MANFINDER,
   "/australia/milffinder-review": AUSTRALIA_MILFFINDER,
   "/uk/milffinder-review": UK_MILFFINDER,
+  "/uk/transdate-review": UK_TRANSDATE,
+  "/australia/gonaughty-review": AUSTRALIA_GONAUGHTY,
+  "/australia/fuckfinder-review": AUSTRALIA_FUCKFINDER,
+  "/france/manfinder-review": FRANCE_MANFINDER,
+};
+
+/** Extra unique paragraphs merged only into the Dec 2026 batch-2 reviews to hit ~1,000+ words. */
+const BATCH2_BODY_TOPUPS: Record<
+  string,
+  Partial<Pick<ExpandedReviewExtras, "whoItSuits" | "featuresBody" | "countryAngle" | "safetyTips" | "pricingNote">>
+> = {
+  "/uk/transdate-review": {
+    whoItSuits: [
+      "Adults who already tried generic UK dating apps and felt misgendered or poorly filtered often look for inclusive inventory next. TransDate’s UK listing is our comparison answer for that search—not a promise that every profile is verified by TheDateCompass.",
+      "If you are supporting a partner who is exploring inclusive dating, read the provider’s community guidelines after click-out so expectations about photos, blocking, and reporting match the live product rather than this review’s summary.",
+    ],
+    featuresBody: [
+      "Photo and media tools: Operators usually let you control who sees albums. Confirm visibility toggles on the destination before you upload sensitive images—comparison pages cannot recover deleted media for you.",
+      "Notifications and inbox hygiene: Turn off noisy alerts if they pressure you into rushed replies. Scammers rely on urgency; slower pacing is a safety feature, not a failure.",
+      "Accessibility of help: Before you pay, open the provider’s help centre and look for billing and safety articles. Empty or generic help pages are a soft warning even when the brand is listed on our hub.",
+    ],
+    countryAngle: [
+      "British readers sometimes bounce between USA TransDate landings and this UK review. Prefer UK Visit CTAs and UK review context when you live in the UK so tracking and editorial notes match your market.",
+      "Rail and city-hop dating is common—state travel limits early in chat so you do not invent weekend plans with someone who will never leave their postcode.",
+      "When LGBTQ+ nightlife or local groups already cover your social needs, treat dating apps as a supplement. This review will not replace in-person community judgement.",
+    ],
+    safetyTips: [
+      "If someone asks for explicit images before any rapport, you can refuse without explanation and report the profile.",
+      "Store screenshots if a scam escalates to blackmail; do not pay, and use local reporting channels available in the UK.",
+    ],
+    pricingNote:
+      "GBP pricing is not published on TheDateCompass. Offer copy may mention free account creation or browsing, but free versus paid tools change. Confirm pounds-and-pence amounts, trials, and cancellation paths only on the provider site. If checkout shows an unexpected currency, resolve it with the operator before paying—we cannot adjust billing. Set a calendar reminder before any renewal date you accept, and cancel inside the official billing portal rather than trusting a chat agent who “will take care of it.” Keep your own record of plan names shown at purchase time.",
+  },
+  "/australia/gonaughty-review": {
+    whoItSuits: [
+      "Adults who want an Australia-only casual listing on TheDateCompass—rather than stretching a USA brand into AU research—should start here, then decide whether FuckFinder or CheekyCrush better matches tone.",
+      "If discreet means “not on my main social graph,” tighten photo visibility and avoid workplace details in public fields after you join the destination site.",
+    ],
+    featuresBody: [
+      "Discovery radius and city tools: Operators change how distance filters work. After signup, test a small radius first so you are not overwhelmed by interstate profiles you cannot meet.",
+      "Upsell walls: Casual dating products often gate messaging or visibility behind premiums. Decide your budget in AUD before the first upgrade screen appears.",
+      "Device hygiene: Use a unique password and enable 2FA if offered so a dating breach does not open your primary email.",
+    ],
+    countryAngle: [
+      "Regional Australians should expect quieter inboxes than capital-city users. Switching brands can help, but it will not invent members in a small town—video chat and realistic radius settings matter more.",
+      "Timezone overlap with overseas scam campaigns is real. Treat “deployed overseas / mining overtime / customs fee” stories as automatic exits regardless of how polished the photos look.",
+      "Pair this review with /offers/gonaughty-australia when you want landing creative, then return here for verdict, safety, and alternative links.",
+    ],
+    safetyTips: [
+      "Never send Interac-style transfers, gift cards, or crypto to someone you have not met—Australian romance-scam patterns still appear on adult apps.",
+      "If a match refuses any live verification after lengthy chat yet pushes for money or travel, end the conversation and report.",
+    ],
+    pricingNote:
+      "AUD pricing is not published on TheDateCompass. Free browsing claims—if shown anywhere in our materials—are not a live Australian price sheet. Confirm dollars-and-cents amounts, renewals, and cancellation rules only on the provider site. Keep a screenshot of checkout if you need a personal record later. Prefer monthly plans until you know the room; annual discounts are rarely worth it on week one of a casual dating trial.",
+  },
+  "/australia/fuckfinder-review": {
+    whoItSuits: [
+      "Adults who already know they want encounter-leaning casual dating—and who have compared GoNaughty’s AU-local framing—can use FuckFinder as the multi-market casual peer that still appears on Australia’s hub.",
+      "If playful casual creative fits better than explicit encounter branding, read CheekyCrush’s Australia review before you pay for two premiums.",
+    ],
+    featuresBody: [
+      "Intent clarity in bios: Encounter-first platforms work better when you state what you want without sharing illegal or unsafe requests. Clear boundaries reduce wasted chat.",
+      "Spam patterns: Copy-paste openers and instant off-platform pushes are common. One thoughtful reply test beats liking fifty profiles in a rush.",
+      "Account compartmentalisation: Do not reuse banking passwords. Adult site credentials leak; isolate the damage surface.",
+    ],
+    countryAngle: [
+      "Australia’s fuckfinder review should be read with /australia/fuckfinder for guide creative and /australia/hookup-dating for ranked casual context—three URLs, three jobs.",
+      "If you also browse Canada or Germany FuckFinder pages, do not assume identical creative or billing partners after click-out.",
+      "Ready multi-market peer shopping also lives at /alternatives/fuckfinder when you want DirtyDating, RealSexClub, and other hookup peers with country notes.",
+    ],
+    safetyTips: [
+      "Public first meetings only; arrange your own transport; tell a friend your plan.",
+      "Blackmail after intimate images is a known risk—never send content you would not want leaked, and never pay if threatened.",
+    ],
+    pricingNote:
+      "We do not publish FuckFinder prices in Australian dollars. Free versus paid tools appear only on the destination. Confirm amounts, trials, and renewals there before entering card details. If the biller name looks unfamiliar, note the statement descriptor at purchase time. Cancel unused premiums promptly; dual subscriptions rarely double results.",
+  },
+  "/france/manfinder-review": {
+    whoItSuits: [
+      "French men who want gay dating without treating TheDateCompass as a Paris nightlife guide will get the most from this page: category clarity, Visit CTAs, and honesty about what we cannot verify.",
+      "Bilingual readers should decide whether they want French-language destination UI after click-out; our review stays English for the France English hub audience.",
+    ],
+    featuresBody: [
+      "Profile presentation: Photos and bios that match men-seeking-men intent reduce mismatched first messages. Avoid oversharing employer details on public fields.",
+      "Inbox quality tests: Send a few specific openers and watch for scripted replies. Templates that ignore your questions are a fake-profile signal.",
+      "Device and privacy: Review location permissions the provider requests on mobile. Deny anything that is not required for core dating features.",
+    ],
+    countryAngle: [
+      "France hub visitors still see Grannyhunter, RealSexClub, and FetishPartner cards for other niches. Until those reviews are expanded and marked reviewReady, use hub copy and the /fr/fetishpartner guide instead of thin draft review URLs.",
+      "Cross-border dating with Belgium, Switzerland, or Spain is common—confirm the provider’s geo rules rather than assuming EU-wide access from a France listing alone.",
+      "If you previously used Manfinder in Canada or the USA, reset expectations for fees (EUR vs CAD/USD) and creative when you open the France Visit path.",
+    ],
+    safetyTips: [
+      "Outing and workplace risk deserve extra care—share identifying details only when you choose to.",
+      "Refuse any request for identity documents or “verification deposits” sent to a personal account.",
+    ],
+    pricingNote:
+      "EUR pricing is not published on TheDateCompass. Free features and paid upgrades—if offered—appear only on the provider site. Confirm euro amounts, VAT presentation, renewals, and cancellation paths there before you pay. Save the checkout summary for your records; we cannot retrieve operator invoices. If a promotion looks too aggressive, walk away—another Visit click later is cheaper than a bad annual plan.",
+  },
 };
 
 export function getExpandedReviewExtras(path: string): ExpandedReviewExtras | undefined {
-  return BY_PATH[path];
+  const base = BY_PATH[path];
+  if (!base) return undefined;
+  const topup = BATCH2_BODY_TOPUPS[path];
+  if (!topup) return base;
+  return {
+    ...base,
+    whoItSuits: [...base.whoItSuits, ...(topup.whoItSuits ?? [])],
+    featuresBody: [...base.featuresBody, ...(topup.featuresBody ?? [])],
+    countryAngle: [...base.countryAngle, ...(topup.countryAngle ?? [])],
+    safetyTips: [...base.safetyTips, ...(topup.safetyTips ?? [])],
+    pricingNote: topup.pricingNote ?? base.pricingNote,
+  };
 }
 
 /** Extra FAQ rows layered onto batch FAQs for the four expanded reviews. */

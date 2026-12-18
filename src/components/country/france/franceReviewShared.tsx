@@ -6,12 +6,16 @@ import UsaProviderReviewPage, {
   type ProviderReviewCountry,
 } from "@/components/country/usa/UsaProviderReviewPage";
 import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
-import { getBrandSeo, SITE_NAME } from "@/lib/pageSeo";
+import {
+  getExpandedReviewExtras,
+  getExpandedReviewFaqExtras,
+} from "@/data/countries/expandedReviewContent";
 import {
   FRANCE_PAGE_LAST_UPDATED,
   franceOffers,
   type FranceOffer,
 } from "@/data/countries/france";
+import { getBrandSeo, SITE_NAME } from "@/lib/pageSeo";
 
 const SITE_URL = "https://www.thedatecompass.com";
 
@@ -68,12 +72,17 @@ export function buildFranceReviewFaqs(offer: FranceOffer): CountryFaqItem[] {
 }
 
 export function franceReviewMetadata(slug: string, displayName: string): Metadata {
+  const path = `/france/${slug}-review`;
   const pageUrl = franceReviewPageUrl(slug);
-  const seo = getBrandSeo(`/france/${slug}-review`);
+  const seo = getBrandSeo(path);
   const title = seo?.title ?? `${displayName} Review – France | ${SITE_NAME}`;
-  const description = seo?.description ?? `Read the ${displayName} review for visitors in France. See what this listing covers before you visit the provider site. Offers are third-party listings.`;
+  const description =
+    seo?.description ??
+    `Read the ${displayName} review for visitors in France. See what this listing covers before you visit the provider site. Offers are third-party listings.`;
   const reviewReady =
     franceOffers.find((entry) => entry.slug === slug)?.reviewReady ?? false;
+  const expanded = getExpandedReviewExtras(path);
+  const modified = expanded?.lastUpdated.iso ?? FRANCE_PAGE_LAST_UPDATED.iso;
 
   return {
     title: { absolute: title },
@@ -89,7 +98,7 @@ export function franceReviewMetadata(slug: string, displayName: string): Metadat
       locale: seo?.locale ?? "en_US",
       type: "article",
       publishedTime: FRANCE_PAGE_LAST_UPDATED.iso,
-      modifiedTime: FRANCE_PAGE_LAST_UPDATED.iso,
+      modifiedTime: modified,
       images: [
         {
           url: getAbsoluteOfferImageUrl(slug, SITE_URL),
@@ -126,7 +135,15 @@ export function FranceReviewDocument({
   offer: FranceOffer;
   faqs: CountryFaqItem[];
 }) {
+  const path = `/france/${offer.slug}-review`;
   const pageUrl = franceReviewPageUrl(offer.slug);
+  const expanded = getExpandedReviewExtras(path);
+  const mergedFaqs = [...faqs, ...getExpandedReviewFaqExtras(path)];
+  const lastUpdated = expanded?.lastUpdated ?? FRANCE_PAGE_LAST_UPDATED;
+  const countryForPage: ProviderReviewCountry = expanded?.lastUpdated
+    ? { ...FRANCE_REVIEW_COUNTRY, lastUpdated: expanded.lastUpdated }
+    : FRANCE_REVIEW_COUNTRY;
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -155,10 +172,13 @@ export function FranceReviewDocument({
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: getBrandSeo(`/france/${offer.slug}-review`)?.headline ?? `${offer.name} Review – France`,
-    description: getBrandSeo(`/france/${offer.slug}-review`)?.description ?? `Read the ${offer.name} review for visitors in France.`,
+    headline:
+      getBrandSeo(path)?.headline ?? `${offer.name} Review – France`,
+    description:
+      getBrandSeo(path)?.description ??
+      `Read the ${offer.name} review for visitors in France.`,
     url: pageUrl,
-    dateModified: FRANCE_PAGE_LAST_UPDATED.iso,
+    dateModified: lastUpdated.iso,
     datePublished: FRANCE_PAGE_LAST_UPDATED.iso,
     inLanguage: "en-FR",
     author: {
@@ -180,7 +200,7 @@ export function FranceReviewDocument({
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: mergedFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -189,6 +209,35 @@ export function FranceReviewDocument({
       },
     })),
   };
+
+  const reviewJsonLd = expanded
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Review",
+        itemReviewed: {
+          "@type": "Organization",
+          name: offer.name,
+        },
+        author: {
+          "@type": "Organization",
+          name: "TheDateCompass",
+          url: SITE_URL,
+        },
+        datePublished: lastUpdated.iso,
+        dateModified: lastUpdated.iso,
+        reviewBody: expanded.verdictSummary,
+        ...(typeof expanded.reviewRating === "number"
+          ? {
+              reviewRating: {
+                "@type": "Rating",
+                ratingValue: expanded.reviewRating,
+                bestRating: 5,
+                worstRating: 1,
+              },
+            }
+          : {}),
+      }
+    : null;
 
   return (
     <>
@@ -204,6 +253,12 @@ export function FranceReviewDocument({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      {reviewJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
+        />
+      ) : null}
 
       <Header />
       <main className="min-h-screen bg-ink text-white antialiased selection:bg-brand-rose/40 selection:text-white">
@@ -213,9 +268,10 @@ export function FranceReviewDocument({
             listedHighlights: offer.points,
             pros: offer.pros,
             cons: offer.cons,
+            expansion: expanded,
           }}
-          faqs={faqs}
-          country={FRANCE_REVIEW_COUNTRY}
+          faqs={mergedFaqs}
+          country={countryForPage}
         />
         <Footer />
       </main>

@@ -505,6 +505,26 @@ const EXPANDED_REVIEW_SEO: Record<string, { titleCore: string; description: stri
     description:
       "Is MilfFinder legit in the UK? Our 2026 mature dating review covers who it suits, GBP pricing honesty, signup, safety tips, and UK alternatives. 18+ only.",
   },
+  "/uk/transdate-review": {
+    titleCore: "TransDate UK Review 2026: Inclusive Dating",
+    description:
+      "Is TransDate legit in the UK? Our 2026 inclusive transgender dating review covers who it suits, GBP pricing honesty, signup, safety, and UK alternatives. 18+ only.",
+  },
+  "/australia/gonaughty-review": {
+    titleCore: "GoNaughty AU Review 2026: Casual Dating",
+    description:
+      "Is GoNaughty legit in Australia? Our 2026 casual dating review covers who it suits, AUD pricing honesty, signup, safety tips, and Aussie alternatives. 18+ only.",
+  },
+  "/australia/fuckfinder-review": {
+    titleCore: "FuckFinder AU Review 2026: Casual Dating",
+    description:
+      "Is FuckFinder legit in Australia? Our 2026 casual dating review covers who it suits, AUD pricing honesty, signup, safety, and local alternatives. 18+ only.",
+  },
+  "/france/manfinder-review": {
+    titleCore: "Manfinder France Review 2026: Gay Dating",
+    description:
+      "Is Manfinder legit in France? Our 2026 gay dating review covers who it suits, EUR pricing honesty, signup steps, safety tips, and French alternatives. 18+ only.",
+  },
 };
 
 for (const [path, override] of Object.entries(EXPANDED_REVIEW_SEO)) {
