@@ -1,4 +1,5 @@
 import type { HubCountrySlug } from "@/data/seo/offerRegistry";
+import { seoBatch2Versus } from "@/data/seo/seoBatch2Content";
 import { withExpandedSections } from "@/data/seo/seoContentExpansions";
 import type { SeoFaq, SeoLastUpdated, SeoRelatedLink, SeoSection } from "@/data/seo/seoTypes";
 
@@ -317,6 +318,7 @@ export const seoVersus: SeoVersusEntry[] = [
     lastUpdated: { label: "December 2026", iso: "2026-12-16" },
     ctaCountry: "usa",
   },
+  ...seoBatch2Versus,
 ];
 
 export function getSeoVersus(slug: string): SeoVersusEntry | undefined {

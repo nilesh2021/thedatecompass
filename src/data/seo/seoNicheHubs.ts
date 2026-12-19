@@ -1,4 +1,5 @@
 import type { HubCountrySlug } from "@/data/seo/offerRegistry";
+import { seoBatch2NicheHubs } from "@/data/seo/seoBatch2Content";
 import { withExpandedSections } from "@/data/seo/seoContentExpansions";
 import type { SeoFaq, SeoLastUpdated, SeoRelatedLink, SeoSection } from "@/data/seo/seoTypes";
 
@@ -338,6 +339,7 @@ export const seoNicheHubs: SeoNicheHubEntry[] = [
     hubLabel: "Australia dating hub",
     lastUpdated: { label: "December 2026", iso: "2026-12-16" },
   },
+  ...seoBatch2NicheHubs,
 ];
 
 export function getSeoNicheHub(path: string): SeoNicheHubEntry | undefined {

@@ -235,6 +235,16 @@ export default function TransDateDatingLanding() {
                     tools, secure messaging, and a supportive community —
                     available worldwide.
                   </p>
+                  <p className="mt-3 text-sm leading-6 text-fog">
+                    For a wider look beyond this listing, see{" "}
+                    <a
+                      href="https://getdatefinder.com/trans-dating"
+                      className="font-semibold text-brand-mint underline-offset-4 hover:underline"
+                    >
+                      independent trans dating site reviews on GetDateFinder
+                    </a>
+                    .
+                  </p>
 
                   <ul className="mt-6 space-y-3">
                     {transDateOffer.highlights.map((item) => (

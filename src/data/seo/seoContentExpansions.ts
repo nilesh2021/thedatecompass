@@ -1,4 +1,5 @@
 import type { SeoSection } from "@/data/seo/seoTypes";
+import { SEO_BATCH2_SECTION_EXPANSIONS } from "@/data/seo/seoBatch2Expansions";
 
 /** Extra unique sections merged into first-batch pages to hit 900–1400 words. */
 export const SEO_SECTION_EXPANSIONS: Record<string, SeoSection[]> = {
@@ -315,7 +316,7 @@ export function withExpandedSections(
   path: string,
   sections: SeoSection[],
 ): SeoSection[] {
-  const extra = SEO_SECTION_EXPANSIONS[path] ?? [];
+  const extra = SEO_SECTION_EXPANSIONS[path] ?? SEO_BATCH2_SECTION_EXPANSIONS[path] ?? [];
   const topup = SEO_SECTION_TOPUPS[path];
   return topup ? [...sections, ...extra, topup] : [...sections, ...extra];
 }

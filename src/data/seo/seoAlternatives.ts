@@ -1,4 +1,5 @@
 import type { HubCountrySlug } from "@/data/seo/offerRegistry";
+import { seoBatch2Alternatives } from "@/data/seo/seoBatch2Content";
 import { withExpandedSections } from "@/data/seo/seoContentExpansions";
 import type { SeoFaq, SeoLastUpdated, SeoRelatedLink, SeoSection } from "@/data/seo/seoTypes";
 
@@ -578,6 +579,7 @@ export const seoAlternatives: SeoAlternativesEntry[] = [
     lastUpdated: { label: "December 2026", iso: "2026-12-16" },
     ctaCountry: "usa",
   },
+  ...seoBatch2Alternatives,
 ];
 
 export function getSeoAlternative(offerSlug: string): SeoAlternativesEntry | undefined {

@@ -572,6 +572,18 @@ export default function UsaPage() {
                 sensitive financial or personal details.
               </p>
 
+              <p>
+                If you are also researching casual dating in Germany or
+                elsewhere in Europe, you can compare{" "}
+                <a
+                  href="https://getdatefinder.com/de"
+                  className={linkFocus}
+                >
+                  GetDateFinder&apos;s German casual dating comparison
+                </a>{" "}
+                as a regional cross-check.
+              </p>
+
               <div className="border-t border-white/10 pt-6">
                 <h3 className="font-serif text-xl font-bold text-white">
                   Related guides
