@@ -65,6 +65,12 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
               </Link>
             ) : null}
             <Link
+              href="/blog"
+              className="text-white/55 transition hover:text-[#E83E9B]"
+            >
+              Blog
+            </Link>
+            <Link
               href="/creators"
               className="text-white/55 transition hover:text-[#E83E9B]"
             >

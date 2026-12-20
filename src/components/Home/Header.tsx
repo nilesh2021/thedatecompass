@@ -9,6 +9,7 @@ import BrandLogo from "@/components/Home/BrandLogo";
 const primaryNav = [
   { href: "/#featured", label: "Offers" },
   { href: "/#countries", label: "Countries" },
+  { href: "/blog", label: "Blog" },
   { href: "/#faq", label: "FAQ" },
 ];
 

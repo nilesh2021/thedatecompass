@@ -2,8 +2,11 @@ const CLICK_ID_STORAGE_KEY = "tdc_click_id";
 export const CLICK_ID_COOKIE = "tdc_click_id";
 const CLICK_ID_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 const GO_URL_ORIGIN = "https://www.thedatecompass.com";
-/** Safe token for page, country, and placement query values. aff_sub stays reserved for paid click IDs. */
-const TOKEN_PATTERN = /^[a-z0-9_-]{1,32}$/;
+/**
+ * Safe token for page, country, and placement query values. aff_sub stays reserved for paid click IDs.
+ * Blog page slugs such as blog-beste-casual-dating-seiten-deutschland-oesterreich-2027 need up to 80 chars.
+ */
+const TOKEN_PATTERN = /^[a-z0-9_-]{1,80}$/;
 export const AFFILIATE_SITE_SUB = "thedatecompass";
 
 /**
@@ -37,6 +40,10 @@ export const GO_PLACEMENTS = [
   "streaming_card",
   "streaming_end",
   "streaming_fallback",
+  // /blog CTAs (aff_sub4)
+  "hero-card",
+  "inline-table",
+  "bottom-cta",
   // SinParty cams widget token (aff_sub4)
   "at_0018",
 ] as const;
@@ -61,7 +68,7 @@ export function pagePathToSlug(pathname?: string | null): string | null {
     .replace(/\//g, "-")
     .toLowerCase()
     .replace(/[^a-z0-9_-]+/g, "")
-    .slice(0, 32)
+    .slice(0, 80)
     .replace(/^-+|-+$/g, "");
   return sanitizeToken(slug);
 }

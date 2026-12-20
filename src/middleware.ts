@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { BLOG_HTML_LANG } from "@/data/blog/ui";
 import { VISITOR_GEO_COOKIE, readVisitorCountry } from "@/lib/visitorCountry";
+
+function blogHtmlLang(pathname: string): string | null {
+  if (pathname === "/blog" || pathname === "/blog/") return "en";
+  const match = pathname.match(/^\/blog\/([^/]+)\/?$/);
+  if (!match) return null;
+  return BLOG_HTML_LANG[match[1]] ?? "en";
+}
 
 const APEX_HOST = "thedatecompass.com";
 const WWW_HOST = "www.thedatecompass.com";
@@ -42,8 +50,15 @@ export function middleware(request: NextRequest) {
   const httpsWww = forceHttpsWww(request);
   if (httpsWww) return httpsWww;
 
-  const response = NextResponse.next();
   const { pathname } = request.nextUrl;
+  const requestHeaders = new Headers(request.headers);
+  const htmlLang = blogHtmlLang(pathname);
+  if (htmlLang) {
+    requestHeaders.set("x-tdc-html-lang", htmlLang);
+  }
+  const response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
   if (
     pathname === "/" ||
     pathname === "/creators" ||

@@ -9,6 +9,7 @@ export function routeToAppFile(route: string): string {
   const candidates = [
     `src/app${page}`,
     `src/app/(site)${page}`,
+    `src/app/(blog)${page}`,
     `src/app/(de)${page}`,
     `src/app/(fr)${page}`,
     `src/app/(pt)${page}`,

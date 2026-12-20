@@ -10,6 +10,7 @@ import { fuckFinderCountryPages } from "@/data/fuckFinderCountryPages";
 import { manfinderCountryPages } from "@/data/manfinderCountryPages";
 import { realSexClubCountryPages } from "@/data/realSexClubCountryPages";
 import { germanyOffers } from "@/data/germanyOffers";
+import { blogSitemapRoutes } from "@/data/blog/posts";
 import { getReadySeoSitemapRoutes } from "@/data/seo/seoReadyRoutes";
 import { streamingSiloPages } from "@/data/streaming/platforms";
 import { USA_REVIEW_SLUGS } from "@/data/usaOffers";
@@ -196,6 +197,10 @@ function getRouteMeta(route: string): RouteMeta {
     return { priority: 0.8, changeFrequency: "weekly" };
   }
 
+  if (route === "/blog" || route.startsWith("/blog/")) {
+    return { priority: 0.8, changeFrequency: "weekly" };
+  }
+
   if (
     route.startsWith("/alternatives/") ||
     route.startsWith("/compare/") ||
@@ -256,6 +261,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...DENMARK_REVIEW_ROUTES,
     ...CREATOR_ROUTES,
     ...STREAMING_ROUTES,
+    ...blogSitemapRoutes(),
     ...getReadySeoSitemapRoutes(),
   ];
 
