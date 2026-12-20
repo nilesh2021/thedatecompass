@@ -7,7 +7,20 @@ export default function RootDocument({
   lang,
   children,
 }: {
-  lang: "en" | "de" | "fr" | "pt" | "cs" | "hu" | "it" | "nl" | "da" | "nb" | "sv" | "fi";
+  lang:
+    | "en"
+    | "de"
+    | "fr"
+    | "pt"
+    | "cs"
+    | "hu"
+    | "it"
+    | "nl"
+    | "pl"
+    | "da"
+    | "nb"
+    | "sv"
+    | "fi";
   children: React.ReactNode;
 }) {
   return (

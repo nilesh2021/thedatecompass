@@ -29,6 +29,7 @@ export const englishBlogPosts: BlogPost[] = [
     geos: ["US"],
     featuredSlugs: [
       "gaybloom",
+      "wannahookup",
       "transdate",
       "naughtycharm",
       "cheekycrush",
@@ -53,7 +54,7 @@ export const englishBlogPosts: BlogPost[] = [
         paragraphs: [
           "If you want gay dating in the USA, GayBloom and Manfinder are the two community-focused names on this list. GayBloom is listed for the United States specifically. Manfinder is listed for US adults as well as several other countries. Both are better starting points than a general site if your goal is meeting other men.",
           "If inclusive dating matters, TransDate is listed for US visitors and is built around a trans-friendly community. Read the community guidelines before you join, and use the same caution you would on any dating app: keep early conversations on the platform and do not share financial details.",
-          "For broader casual dating, NaughtyCharm, CheekyCrush, RealSexClub, and Singleflirt cover different styles. NaughtyCharm and CheekyCrush are positioned as casual dating options. RealSexClub is a wider adult dating and social listing. Singleflirt is a lighter online dating start with nearby chat. None of these replaces reading the rules on the destination site.",
+          "For broader casual dating, WannaHookup, NaughtyCharm, CheekyCrush, RealSexClub, and Singleflirt cover different styles. WannaHookup is listed for US adults who want another casual dating signup beside the longer-running names. NaughtyCharm and CheekyCrush are positioned as casual dating options. RealSexClub is a wider adult dating and social listing. Singleflirt is a lighter online dating start with nearby chat. None of these replaces reading the rules on the destination site.",
           "Mature dating is a separate lane. MilfFinder and Grannyhunter are listed for US adults who are specifically looking for age-related preferences. Keep that search respectful, confirm that everyone involved is an adult, and ignore profiles that pressure you to move off-platform immediately.",
         ],
       },
@@ -78,7 +79,7 @@ export const englishBlogPosts: BlogPost[] = [
       {
         heading: "How to use this 2027 list without overcommitting",
         paragraphs: [
-          "Start with one or two platforms that match your intent, not all nine. Create a simple profile, browse for a few days, and notice whether the conversations feel local and adult. If a site is quiet in your city, that is useful information, not a reason to pay for a boost on day one.",
+          "Start with one or two platforms that match your intent, not all ten. Create a simple profile, browse for a few days, and notice whether the conversations feel local and adult. If a site is quiet in your city, that is useful information, not a reason to pay for a boost on day one.",
           "Keep notes on what each site actually lets you do before payment. Can you search? Can you send a first message? Can you hide your profile from search engines? Those practical answers matter more than a homepage promise.",
           "Revisit this page when your goal changes. A person looking for gay dating in New York does not need the same shortlist as someone comparing mature dating in Texas. The cards above stay tied to US availability so the list does not drift into countries we have not confirmed for this guide.",
           "When you are ready to visit a provider, use the buttons on this page so the visit is tracked consistently. Then judge the destination on its current terms, not on our summary alone.",
@@ -117,6 +118,17 @@ export const englishBlogPosts: BlogPost[] = [
         cons: [
           "Nearby activity varies by city",
           "Not a substitute for reading privacy settings",
+        ],
+      },
+      {
+        name: "WannaHookup",
+        pros: [
+          "Listed for US adults",
+          "Casual dating option with a straightforward start",
+        ],
+        cons: [
+          "Not listed for other countries in this guide",
+          "Confirm current signup and pricing on the provider site",
         ],
       },
     ],
@@ -177,6 +189,8 @@ export const englishBlogPosts: BlogPost[] = [
       "manfinder",
       "realsexclub",
       "milffinder",
+      "milffindr-uk",
+      "secondmatchfinder",
       "grannyhunter",
     ],
     sections: [
@@ -195,7 +209,7 @@ export const englishBlogPosts: BlogPost[] = [
           "TransDate is listed for UK adults who want trans-inclusive dating. Read the community standards and decide whether the space matches the conversations you want. Inclusive does not mean unmoderated, and you should still report harassment.",
           "Manfinder is listed for UK men seeking gay dating. If that is your goal, a community site is usually clearer than a general casual dating product. Keep the same privacy habits: limited profile details, no financial sharing, and no pressure to move to an encrypted app in the first five minutes.",
           "NaughtyCharm and CheekyCrush are casual dating options listed for the UK. They suit adults who want a straightforward profile and chat flow. Compare how much you can do before payment, and ignore any profile that claims you must pay them directly.",
-          "RealSexClub is a broader adult dating listing for UK visitors. MilfFinder and Grannyhunter cover mature dating preferences. Those mature options should be used by adults only, with respectful language and a clear check that every person involved is over 18.",
+          "RealSexClub is a broader adult dating listing for UK visitors. MilfFinder, Milffindr, and Grannyhunter cover mature dating preferences. Milffindr is listed for the United Kingdom. SecondMatchFinder is another UK casual dating option and is marked mobile only (iOS and Android), so use a phone if you want to open that signup. Those mature options should be used by adults only, with respectful language and a clear check that every person involved is over 18.",
         ],
       },
       {
@@ -260,12 +274,34 @@ export const englishBlogPosts: BlogPost[] = [
           "Respectful use and adult-only checks still apply",
         ],
       },
+      {
+        name: "Milffindr",
+        pros: [
+          "Listed for the United Kingdom",
+          "Mature dating focus with a respectful tone",
+        ],
+        cons: [
+          "Only relevant if mature dating is your goal",
+          "Confirm current signup terms on the provider site",
+        ],
+      },
+      {
+        name: "SecondMatchFinder",
+        pros: [
+          "Listed for UK adults",
+          "Casual dating option designed for phones",
+        ],
+        cons: [
+          "Mobile only (iOS and Android)",
+          "Desktop visitors should choose another listed UK platform",
+        ],
+      },
     ],
     faqs: [
       {
         question: "Which casual dating sites are listed for the UK in this guide?",
         answer:
-          "This 2027 UK guide features TransDate, NaughtyCharm, CheekyCrush, Manfinder, RealSexClub, MilfFinder, and Grannyhunter. Always confirm current availability on the provider site.",
+          "This 2027 UK guide features TransDate, NaughtyCharm, CheekyCrush, Manfinder, RealSexClub, MilfFinder, Milffindr, SecondMatchFinder, and Grannyhunter. SecondMatchFinder is mobile only. Always confirm current availability on the provider site.",
       },
       {
         question: "Can I join these sites if I live outside the UK?",
@@ -313,6 +349,7 @@ export const englishBlogPosts: BlogPost[] = [
     geos: ["CA", "AU"],
     featuredSlugs: [
       "transdate",
+      "gonaughty",
       "cheekycrush",
       "manfinder",
       "realsexclub",
@@ -325,7 +362,7 @@ export const englishBlogPosts: BlogPost[] = [
         heading: "Why Canada and Australia need a split shortlist",
         paragraphs: [
           "Search results often blend North American and Australian reviews into one “English dating” pile. That is convenient for publishers and confusing for visitors. Payment currency, local activity, and accepted countries can all differ.",
-          "In this 2027 list, TransDate, RealSexClub, DirtyDating, and Grannyhunter are listed for both Canada and Australia. CheekyCrush is listed for Australia, not Canada. Manfinder and Singleflirt are listed for Canada, not Australia. The comparison table repeats those country notes so you do not have to memorise them.",
+          "In this 2027 list, TransDate, RealSexClub, DirtyDating, and Grannyhunter are listed for both Canada and Australia. CheekyCrush and GoNaughty are listed for Australia, not Canada. Manfinder and Singleflirt are listed for Canada, not Australia. Cards and the comparison table show CA and AU badges so the split stays visible. Visit links for CheekyCrush and GoNaughty use country=au.",
           "If you travel between the two countries, do not assume your account will behave the same way. Some sites apply location checks. Read the help pages if a feature disappears after you land.",
           "Start with the country where you currently live. A quiet local pool is more important than a brand that looks busy in another market.",
         ],
@@ -342,7 +379,7 @@ export const englishBlogPosts: BlogPost[] = [
       {
         heading: "Australia: matching intent to a listed platform",
         paragraphs: [
-          "Australian adults can compare TransDate for inclusive dating, CheekyCrush and DirtyDating for casual dating, RealSexClub for broader adult listings, and Grannyhunter for mature dating. Manfinder and Singleflirt are not listed for Australia in this guide.",
+          "Australian adults can compare TransDate for inclusive dating, GoNaughty, CheekyCrush, and DirtyDating for casual dating, RealSexClub for broader adult listings, and Grannyhunter for mature dating. GoNaughty and CheekyCrush are listed for Australia. Manfinder and Singleflirt are not listed for Australia in this guide.",
           "Australian cities can feel far apart online as well as offline. A platform that looks active in Melbourne may be quieter in a regional area. Give a site a few days of browsing before you decide it is empty, and do not pay for a boost just to test the water.",
           "Check AUD pricing and renewal language on the provider site. Screenshots from US reviews are not a billing source.",
           "The [USA hub](/usa/) is useful if you want to see how we present a larger English-language market, but use this page for Canada and Australia availability.",
@@ -402,12 +439,23 @@ export const englishBlogPosts: BlogPost[] = [
           "Check AUD billing on the provider site",
         ],
       },
+      {
+        name: "GoNaughty",
+        pros: [
+          "Listed for Australia",
+          "Casual dating option for Australian adults",
+        ],
+        cons: [
+          "Not listed for Canada in this guide",
+          "Confirm current signup terms on the provider site",
+        ],
+      },
     ],
     faqs: [
       {
         question: "Are the same dating sites listed for Canada and Australia?",
         answer:
-          "No. TransDate, RealSexClub, DirtyDating, and Grannyhunter are listed for both. CheekyCrush is listed for Australia. Manfinder and Singleflirt are listed for Canada.",
+          "No. TransDate, RealSexClub, DirtyDating, and Grannyhunter are listed for both. CheekyCrush and GoNaughty are listed for Australia. Manfinder and Singleflirt are listed for Canada.",
       },
       {
         question: "Should I use a VPN to join a site listed in the other country?",
@@ -457,7 +505,7 @@ export const englishBlogPosts: BlogPost[] = [
         paragraphs: [
           "FuckFinder is listed for Denmark, Norway, Sweden, and Finland, and also for Germany. It is the broadest casual dating option in this Nordic shortlist. If you want one platform to check first across the four countries, start there and then confirm the local signup flow.",
           "TransDate is listed for Denmark in this guide. It is an inclusive dating option, not a general Nordic catalog. If you live in Norway, Sweden, or Finland, do not assume TransDate will accept your signup just because a Danish visitor can.",
-          "MilfFinder and DirtyDating are listed for Sweden. They are not listed for Denmark, Norway, or Finland in this 2027 batch. Swedish adults comparing mature dating or casual dating can include them; visitors in the other three countries should not treat them as local defaults.",
+          "MilfFinder and DirtyDating are listed for Sweden. They are not listed for Denmark, Norway, or Finland in this 2027 batch. Swedish adults comparing mature dating or casual dating can include them; visitors in the other three countries should not treat them as local defaults. Cards show DK, NO, SE, and FI badges, and visit links for MilfFinder and DirtyDating use country=se.",
           "These country notes come from our current publisher records. Providers can change accepted markets. The destination site is the final check.",
         ],
       },

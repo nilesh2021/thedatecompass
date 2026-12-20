@@ -13,7 +13,7 @@ const PAGE_URL = `${SITE_URL}/blog`;
 export const metadata: Metadata = {
   title: { absolute: "Dating Blog 2027 | TheDateCompass" },
   description:
-    "Country guides and safety articles for adults comparing casual dating sites. Browse USA, UK, Canada, Australia, Germany, France, Nordics, and Italy.",
+    "Country guides and safety articles for adults comparing casual dating sites. Browse USA, UK, Canada, Australia, Germany, France, Nordics, Italy, Belgium, Netherlands, Czechia, Poland, Hungary, and Portugal.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Dating Blog 2027 | TheDateCompass",

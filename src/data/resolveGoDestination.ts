@@ -16,6 +16,7 @@ import { sinpartyGoDestinations } from "@/data/sinpartyOffers";
 import { singleflirtGoDestinations } from "@/data/singleflirtOffers";
 import { usaGoDestinations } from "@/data/usaOffers";
 import { extraGoDestinations } from "@/data/extraGoDestinations";
+import { getAffiliateOffer } from "@/data/affiliateOfferRegistry";
 
 const GO_DESTINATION_MAPS: readonly Record<string, string>[] = [
   extraGoDestinations,
@@ -41,6 +42,10 @@ const GO_DESTINATION_MAPS: readonly Record<string, string>[] = [
 /** Lowercase slug → outbound affiliate URL, or undefined if not registered. */
 export function lookupGoDestination(slug: string): string | undefined {
   const key = slug.toLowerCase();
+  const registryOffer = getAffiliateOffer(key);
+  if (registryOffer?.status === "active" && registryOffer.baseUrl) {
+    return registryOffer.baseUrl;
+  }
   for (const map of GO_DESTINATION_MAPS) {
     const value = map[key];
     if (value) return value;
@@ -55,6 +60,21 @@ export function listRegisteredGoSlugs(): string[] {
     for (const key of Object.keys(map)) {
       slugs.add(key);
     }
+  }
+  for (const offer of [
+    "wannahookup",
+    "gonaughty",
+    "funchat",
+    "singlesoesterreich",
+    "milffindr-uk",
+    "secondmatchfinder",
+    "erofantasie",
+    "flirticzech",
+    "flirtwokolicy",
+    "kalandosvagyak",
+    "beijosquentes",
+  ]) {
+    slugs.add(offer);
   }
   return Array.from(slugs).sort();
 }

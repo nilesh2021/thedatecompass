@@ -25,6 +25,8 @@ export const localizedBlogPosts: BlogPost[] = [
     geos: ["DE", "AT"],
     featuredSlugs: [
       "fremdgehen69",
+      "funchat",
+      "singlesoesterreich",
       "fuckfinder",
       "realsexclub",
       "singleflirt",
@@ -36,7 +38,7 @@ export const localizedBlogPosts: BlogPost[] = [
       {
         heading: "Warum Deutschland und Österreich getrennt geprüft werden sollten",
         paragraphs: [
-          "Viele Suchergebnisse werfen den deutschsprachigen Raum in einen Topf. Für die Anmeldung zählt jedoch, welche Länder ein Anbieter aktuell akzeptiert. In diesem Ratgeber ist Fremdgehen69 für Deutschland und Österreich gelistet. Die übrigen Plattformen sind für Deutschland gelistet. Österreichische Besucherinnen und Besucher sollten deshalb zuerst Fremdgehen69 prüfen und auf der Zielseite nachsehen, ob weitere Angebote den Standort akzeptieren.",
+          "Viele Suchergebnisse werfen den deutschsprachigen Raum in einen Topf. Für die Anmeldung zählt jedoch, welche Länder ein Anbieter aktuell akzeptiert. In diesem Ratgeber sind Fremdgehen69 und Fun-Chat für Deutschland und Österreich gelistet. Fun-Chat ist außerdem für die Schweiz und Liechtenstein geführt. SinglesÖsterreich ist für Österreich gelistet. Die übrigen Plattformen sind für Deutschland gelistet. Österreichische Besucherinnen und Besucher sollten deshalb Fremdgehen69, Fun-Chat und SinglesÖsterreich zuerst prüfen.",
           "Ein Länderhinweis ist keine Garantie für Aktivität in jeder Stadt. Berlin, Wien, Hamburg oder kleinere Orte können sich nach der Anmeldung sehr unterschiedlich anfühlen. Nutzen Sie die ersten Tage zum Stöbern, nicht für ein vorschnelles Abo.",
           "Preise können in Euro erscheinen oder umgerechnet werden. Verlassen Sie sich nicht auf Screenshots aus anderen Ländern. Öffnen Sie die Abrechnung auf der Anbieterseite und lesen Sie Verlängerung, Testphase und Kündigung.",
           "Wenn eine Seite sofort eine unbekannte App außerhalb des offiziellen Stores verlangt, pausieren Sie. Nutzen Sie die Website des Anbieters oder einen Store-Eintrag, den Sie prüfen können.",
@@ -45,7 +47,7 @@ export const localizedBlogPosts: BlogPost[] = [
       {
         heading: "Plattform nach Ziel wählen, nicht nach Design",
         paragraphs: [
-          "Fremdgehen69 ist für Erwachsene in Deutschland und Österreich gelistet, die diskretes Casual Dating vergleichen möchten. Lesen Sie die Community-Regeln und bleiben Sie in den ersten Gesprächen auf der Plattform.",
+          "Fremdgehen69 ist für Erwachsene in Deutschland und Österreich gelistet, die diskretes Casual Dating vergleichen möchten. Fun-Chat ist für Deutschland, Österreich, die Schweiz und Liechtenstein gelistet. SinglesÖsterreich ist ein lokaler Online-Dating-Einstieg für Österreich. Lesen Sie die Community-Regeln und bleiben Sie in den ersten Gesprächen auf der Plattform.",
           "FuckFinder und DirtyDating sind Casual-Dating-Optionen für Deutschland. RealSexClub ist ein breiteres Erwachsenen-Dating- und Social-Angebot. Singleflirt ist ein leichterer Online-Dating-Einstieg. Keine dieser Seiten ersetzt das Lesen der aktuellen Nutzungsbedingungen.",
           "Grannyhunter richtet sich an Erwachsene mit Interesse an reiferem Dating. FetishPartner ist für Deutschland gelistet und spricht Erwachsene an, die Kontakte rund um bestimmte Interessen suchen. Nutzen Sie beide Angebote nur respektvoll und nur, wenn alle Beteiligten volljährig sind.",
           "Mischen Sie diese Ziele nicht in einer einzigen Rangliste. Eine Seite kann für Ihr Land gelistet und trotzdem die falsche Community sein.",
@@ -72,7 +74,7 @@ export const localizedBlogPosts: BlogPost[] = [
       {
         heading: "So nutzen Sie diese Liste 2027 ohne sich zu übernehmen",
         paragraphs: [
-          "Wählen Sie ein oder zwei Plattformen, die zu Ihrem Land und Ihrem Ziel passen, nicht alle sieben auf einmal. Erstellen Sie ein einfaches Profil und prüfen Sie, ob die Gespräche erwachsen und nachvollziehbar wirken.",
+          "Wählen Sie ein oder zwei Plattformen, die zu Ihrem Land und Ihrem Ziel passen, nicht alle neun auf einmal. Erstellen Sie ein einfaches Profil und prüfen Sie, ob die Gespräche erwachsen und nachvollziehbar wirken.",
           "Notieren Sie, was vor einer Zahlung möglich ist. Können Sie suchen? Können Sie eine erste Nachricht senden? Können Sie Ihr Profil vor Suchmaschinen verbergen? Diese Antworten zählen mehr als ein Werbesatz.",
           "Kommen Sie auf diese Seite zurück, wenn sich Ihr Ziel ändert. Diskretes Casual Dating, reiferes Dating und interessebasiertes Dating sind unterschiedliche Suchen.",
           "Die Besuchsschaltflächen sind Affiliate-Links. Wir können eine Provision erhalten, wenn Sie sich anmelden. Das ändert den Preis beim Anbieter nicht und macht TheDateCompass nicht zum Betreiber der Dating-Seite.",
@@ -116,12 +118,34 @@ export const localizedBlogPosts: BlogPost[] = [
           "Respektvolle Nutzung und Volljährigkeit bleiben Pflicht",
         ],
       },
+      {
+        name: "Fun-Chat",
+        pros: [
+          "Für Deutschland und Österreich gelistet",
+          "Auch für die Schweiz und Liechtenstein geführt",
+        ],
+        cons: [
+          "Aktivität hängt von Region und Sprache ab",
+          "Aktuelle Preise auf der Anbieterseite prüfen",
+        ],
+      },
+      {
+        name: "SinglesÖsterreich",
+        pros: [
+          "Für Österreich gelistet",
+          "Lokaler Online-Dating-Einstieg",
+        ],
+        cons: [
+          "In diesem Ratgeber nicht als Deutschland-Angebot geführt",
+          "Prüfen Sie, welche Funktionen nach der Anmeldung bleiben",
+        ],
+      },
     ],
     faqs: [
       {
         question: "Welche Seite ist für Deutschland und Österreich gelistet?",
         answer:
-          "Fremdgehen69 ist in diesem Ratgeber für Deutschland und Österreich gelistet. Die übrigen genannten Plattformen sind für Deutschland geführt. Prüfen Sie die aktuelle Verfügbarkeit auf der Anbieterseite.",
+          "Fremdgehen69 und Fun-Chat sind in diesem Ratgeber für Deutschland und Österreich gelistet. Fun-Chat ist zusätzlich für die Schweiz und Liechtenstein geführt. SinglesÖsterreich ist für Österreich gelistet. Die übrigen genannten Plattformen sind für Deutschland geführt. Prüfen Sie die aktuelle Verfügbarkeit auf der Anbieterseite.",
       },
       {
         question: "Sind diese Dating-Seiten kostenlos?",

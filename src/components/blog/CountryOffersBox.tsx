@@ -1,5 +1,6 @@
 import BlogOfferCard from "@/components/blog/BlogOfferCard";
 import {
+  blogClickCountry,
   listAffiliateOffers,
   type OfferGeo,
 } from "@/data/affiliateOfferRegistry";
@@ -60,7 +61,12 @@ export default function CountryOffersBox({
             placement={placement}
             copy={copy}
             locale={locale}
-            country={country?.toLowerCase() ?? geos[0]?.toLowerCase()}
+            postGeos={geos}
+            country={
+              country?.toLowerCase() ??
+              blogClickCountry(offer, geos) ??
+              geos[0]?.toLowerCase()
+            }
           />
         ))}
       </div>

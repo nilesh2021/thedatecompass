@@ -38,7 +38,17 @@ export function generateMetadata({
             ? "fr_FR"
             : post.locale === "it"
               ? "it_IT"
-              : "en_US",
+              : post.locale === "nl"
+                ? "nl_NL"
+                : post.locale === "cs"
+                  ? "cs_CZ"
+                  : post.locale === "pl"
+                    ? "pl_PL"
+                    : post.locale === "hu"
+                      ? "hu_HU"
+                      : post.locale === "pt"
+                        ? "pt_PT"
+                        : "en_US",
     },
   };
 }

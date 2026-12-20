@@ -9,6 +9,11 @@ export const BLOG_FILTERS: { id: BlogFilterId; label: string }[] = [
   { id: "fr", label: "France (FR)" },
   { id: "nordics", label: "Nordics" },
   { id: "it", label: "Italy (IT)" },
+  { id: "be-nl", label: "Belgium & Netherlands" },
+  { id: "cz", label: "Czechia (CZ)" },
+  { id: "pl", label: "Poland (PL)" },
+  { id: "hu", label: "Hungary (HU)" },
+  { id: "pt", label: "Portugal (PT)" },
   { id: "safety", label: "Safety & Guides" },
 ];
 
@@ -41,6 +46,7 @@ export const BLOG_UI: Record<BlogLocale, BlogUiCopy> = {
     switcherIntro:
       "Dating rules, language, and listed platforms change by country. Open the guide that matches where you live.",
     adultsOnly: "Adults 18+ only.",
+    mobileOnlyBadge: "Mobile only (iOS & Android)",
   },
   de: {
     home: "Startseite",
@@ -70,6 +76,7 @@ export const BLOG_UI: Record<BlogLocale, BlogUiCopy> = {
     switcherIntro:
       "Regeln, Sprache und gelistete Plattformen unterscheiden sich je nach Land.",
     adultsOnly: "Nur für Erwachsene ab 18.",
+    mobileOnlyBadge: "Nur mobil (iOS & Android)",
   },
   fr: {
     home: "Accueil",
@@ -99,6 +106,7 @@ export const BLOG_UI: Record<BlogLocale, BlogUiCopy> = {
     switcherIntro:
       "Les règles, la langue et les plateformes listées changent selon le pays.",
     adultsOnly: "Réservé aux adultes de 18 ans et plus.",
+    mobileOnlyBadge: "Mobile uniquement (iOS et Android)",
   },
   it: {
     home: "Home",
@@ -128,6 +136,157 @@ export const BLOG_UI: Record<BlogLocale, BlogUiCopy> = {
     switcherIntro:
       "Regole, lingua e piattaforme elencate cambiano da paese a paese.",
     adultsOnly: "Solo per adulti 18+.",
+    mobileOnlyBadge: "Solo mobile (iOS e Android)",
+  },
+  nl: {
+    home: "Home",
+    blog: "Blog",
+    lastUpdated: "Laatst bijgewerkt",
+    disclosure:
+      "TheDateCompass is een onafhankelijke vergelijkingssite. Sommige links op deze pagina zijn affiliatelinks. Als u zich aanmeldt bij een genoemd platform, kunnen wij een commissie ontvangen zonder extra kosten voor u. Wij beheren de genoemde datingsites niet.",
+    disclosureLink: "Lees de affiliateverklaring",
+    offersHeading: "Vermeld platform in deze gids",
+    offersIntro:
+      "Beschikbaarheid hangt af van de aanbieder en uw locatie. Controleer aanmelding, privacy en prijzen op de doelsite voordat u een account maakt. Alleen voor volwassenen 18+.",
+    tableHeading: "Snelle vergelijking",
+    tableName: "Platform",
+    tableBestFor: "Geschikt voor",
+    tableAvailability: "Vermeld landen",
+    tableCta: "Bezoek",
+    visit: "Open site",
+    prosHeading: "Voordelen",
+    consHeading: "Nadelen",
+    faqHeading: "Veelgestelde vragen",
+    relatedHeading: "Lees verder",
+    bottomHeading: "Een vermeld platform vergelijken?",
+    bottomBody:
+      "Open de aanbiederpagina, lees de actuele voorwaarden en ga alleen verder als de aanmelding duidelijk is. U kunt altijd stoppen.",
+    bottomCta: "Open een vermelde site",
+    switcherHeading: "Kies een regionale gids",
+    switcherIntro:
+      "Regels, taal en vermelde platforms verschillen per land.",
+    adultsOnly: "Alleen voor volwassenen 18+.",
+    mobileOnlyBadge: "Alleen mobiel (iOS en Android)",
+  },
+  cs: {
+    home: "Domů",
+    blog: "Blog",
+    lastUpdated: "Naposledy aktualizováno",
+    disclosure:
+      "TheDateCompass je nezávislý srovnávací web. Některé odkazy na této stránce jsou affiliate odkazy. Pokud se zaregistrujete na uvedené platformě, můžeme získat provizi bez dalších nákladů pro vás. Uvedené seznamky neprovozujeme.",
+    disclosureLink: "Přečíst affiliate prohlášení",
+    offersHeading: "Uvedená platforma v tomto průvodci",
+    offersIntro:
+      "Dostupnost závisí na poskytovateli a vaší poloze. Před vytvořením účtu zkontrolujte registraci, soukromí a ceny na cílovém webu. Pouze pro dospělé 18+.",
+    tableHeading: "Rychlé srovnání",
+    tableName: "Platforma",
+    tableBestFor: "Vhodné pro",
+    tableAvailability: "Uvedené země",
+    tableCta: "Navštívit",
+    visit: "Otevřít web",
+    prosHeading: "Klady",
+    consHeading: "Zápory",
+    faqHeading: "Časté otázky",
+    relatedHeading: "Čtěte dál",
+    bottomHeading: "Chcete porovnat uvedenou platformu?",
+    bottomBody:
+      "Otevřete stránku poskytovatele, přečtěte si aktuální podmínky a pokračujte jen tehdy, když je registrace srozumitelná. Kdykoli můžete odejít.",
+    bottomCta: "Otevřít uvedený web",
+    switcherHeading: "Vyberte regionálního průvodce",
+    switcherIntro:
+      "Pravidla, jazyk a uvedené platformy se liší podle země.",
+    adultsOnly: "Pouze pro dospělé 18+.",
+    mobileOnlyBadge: "Pouze mobil (iOS a Android)",
+  },
+  pl: {
+    home: "Strona główna",
+    blog: "Blog",
+    lastUpdated: "Ostatnia aktualizacja",
+    disclosure:
+      "TheDateCompass to niezależny serwis porównawczy. Niektóre linki na tej stronie są linkami partnerskimi. Jeśli zarejestrujesz się na wymienionej platformie, możemy otrzymać prowizję bez dodatkowych kosztów dla Ciebie. Nie prowadzimy wymienionych portali randkowych.",
+    disclosureLink: "Przeczytaj informację o afiliacji",
+    offersHeading: "Platforma wymieniona w tym przewodniku",
+    offersIntro:
+      "Dostępność zależy od dostawcy i Twojej lokalizacji. Przed utworzeniem konta sprawdź rejestrację, prywatność i ceny na stronie docelowej. Tylko dla dorosłych 18+.",
+    tableHeading: "Szybkie porównanie",
+    tableName: "Platforma",
+    tableBestFor: "Najlepsze dla",
+    tableAvailability: "Wymienione kraje",
+    tableCta: "Odwiedź",
+    visit: "Otwórz stronę",
+    prosHeading: "Zalety",
+    consHeading: "Wady",
+    faqHeading: "Najczęstsze pytania",
+    relatedHeading: "Czytaj dalej",
+    bottomHeading: "Chcesz porównać wymienioną platformę?",
+    bottomBody:
+      "Otwórz stronę dostawcy, przeczytaj aktualne warunki i kontynuuj tylko wtedy, gdy rejestracja jest jasna. Możesz przerwać w każdej chwili.",
+    bottomCta: "Otwórz wymienioną stronę",
+    switcherHeading: "Wybierz przewodnik regionalny",
+    switcherIntro:
+      "Zasady, język i wymienione platformy różnią się w zależności od kraju.",
+    adultsOnly: "Tylko dla dorosłych 18+.",
+    mobileOnlyBadge: "Tylko mobile (iOS i Android)",
+  },
+  hu: {
+    home: "Kezdőlap",
+    blog: "Blog",
+    lastUpdated: "Utolsó frissítés",
+    disclosure:
+      "A TheDateCompass független összehasonlító oldal. Az ezen az oldalon található egyes linkek affiliate linkek. Ha regisztrál egy említett platformon, jutalékot kaphatunk Önnek többletköltség nélkül. Az említett társkeresőket nem mi üzemeltetjük.",
+    disclosureLink: "Affiliate nyilatkozat elolvasása",
+    offersHeading: "Az útmutatóban szereplő platform",
+    offersIntro:
+      "Az elérhetőség a szolgáltatótól és az Ön tartózkodási helyétől függ. Fiók létrehozása előtt ellenőrizze a regisztrációt, az adatvédelmet és az árakat a céloldalon. Csak 18 éven felülieknek.",
+    tableHeading: "Gyors összehasonlítás",
+    tableName: "Platform",
+    tableBestFor: "Kinek ajánlott",
+    tableAvailability: "Felsorolt országok",
+    tableCta: "Megnyitás",
+    visit: "Oldal megnyitása",
+    prosHeading: "Előnyök",
+    consHeading: "Hátrányok",
+    faqHeading: "Gyakori kérdések",
+    relatedHeading: "Olvasson tovább",
+    bottomHeading: "Összehasonlítana egy felsorolt platformot?",
+    bottomBody:
+      "Nyissa meg a szolgáltató oldalát, olvassa el a jelenlegi feltételeket, és csak akkor folytassa, ha a regisztráció egyértelmű. Bármikor kiléphet.",
+    bottomCta: "Felsorolt oldal megnyitása",
+    switcherHeading: "Válasszon regionális útmutatót",
+    switcherIntro:
+      "A szabályok, a nyelv és a felsorolt platformok országonként eltérnek.",
+    adultsOnly: "Csak 18 éven felülieknek.",
+    mobileOnlyBadge: "Csak mobil (iOS és Android)",
+  },
+  pt: {
+    home: "Início",
+    blog: "Blog",
+    lastUpdated: "Última atualização",
+    disclosure:
+      "O TheDateCompass é um site de comparação independente. Alguns links nesta página são links de afiliado. Se se registar numa plataforma mencionada, podemos receber uma comissão sem custo extra para si. Não operamos os sites de encontros mencionados.",
+    disclosureLink: "Ler a divulgação de afiliados",
+    offersHeading: "Plataforma listada neste guia",
+    offersIntro:
+      "A disponibilidade depende do fornecedor e da sua localização. Confirme o registo, a privacidade e os preços no site de destino antes de criar uma conta. Apenas para adultos 18+.",
+    tableHeading: "Comparação rápida",
+    tableName: "Plataforma",
+    tableBestFor: "Ideal para",
+    tableAvailability: "Países listados",
+    tableCta: "Visitar",
+    visit: "Abrir site",
+    prosHeading: "Prós",
+    consHeading: "Contras",
+    faqHeading: "Perguntas frequentes",
+    relatedHeading: "Continue a ler",
+    bottomHeading: "Quer comparar uma plataforma listada?",
+    bottomBody:
+      "Abra a página do fornecedor, leia os termos atuais e continue apenas se o registo parecer claro. Pode sair a qualquer momento.",
+    bottomCta: "Abrir um site listado",
+    switcherHeading: "Escolher um guia regional",
+    switcherIntro:
+      "As regras, a língua e as plataformas listadas mudam de país para país.",
+    adultsOnly: "Apenas para adultos 18+.",
+    mobileOnlyBadge: "Apenas telemóvel (iOS e Android)",
   },
 };
 
@@ -135,4 +294,9 @@ export const BLOG_HTML_LANG: Record<string, BlogLocale> = {
   "beste-casual-dating-seiten-deutschland-oesterreich-2027": "de",
   "meilleurs-sites-rencontre-france-2027": "fr",
   "migliori-siti-incontri-italia-2027": "it",
+  "beste-datingsites-nederland-belgie-2027": "nl",
+  "nejlepsi-seznamky-cesko-2027": "cs",
+  "najlepsze-portale-randkowe-polska-2027": "pl",
+  "legjobb-tarskereso-oldalak-magyarorszag-2027": "hu",
+  "melhores-sites-encontros-portugal-2027": "pt",
 };

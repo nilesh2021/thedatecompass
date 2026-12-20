@@ -1,6 +1,15 @@
 import type { OfferGeo } from "@/data/affiliateOfferRegistry";
 
-export type BlogLocale = "en" | "de" | "fr" | "it";
+export type BlogLocale =
+  | "en"
+  | "de"
+  | "fr"
+  | "it"
+  | "nl"
+  | "cs"
+  | "pl"
+  | "hu"
+  | "pt";
 
 export type BlogFilterId =
   | "all"
@@ -11,6 +20,11 @@ export type BlogFilterId =
   | "fr"
   | "nordics"
   | "it"
+  | "be-nl"
+  | "cz"
+  | "pl"
+  | "hu"
+  | "pt"
   | "safety";
 
 export type BlogFaq = { question: string; answer: string };
@@ -52,6 +66,7 @@ export type BlogUiCopy = {
   switcherHeading: string;
   switcherIntro: string;
   adultsOnly: string;
+  mobileOnlyBadge: string;
 };
 
 export type BlogPost = {

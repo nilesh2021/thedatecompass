@@ -11,7 +11,10 @@ import SeoArticleChrome, {
   SeoLastUpdatedLine,
   seoLinkClass,
 } from "@/components/seo/SeoArticleChrome";
-import { getAffiliateOffer } from "@/data/affiliateOfferRegistry";
+import {
+  blogClickCountry,
+  getAffiliateOffer,
+} from "@/data/affiliateOfferRegistry";
 import { BLOG_UI } from "@/data/blog/ui";
 import type { BlogPost } from "@/data/blog/types";
 import { getGoHref } from "@/lib/affiliateUrl";
@@ -78,6 +81,18 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
             <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl">
               {post.h1}
             </h1>
+            {post.geos.length > 1 ? (
+              <div className="flex flex-wrap gap-2">
+                {post.geos.map((geo) => (
+                  <span
+                    key={geo}
+                    className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold tracking-wide text-white/75"
+                  >
+                    {geo}
+                  </span>
+                ))}
+              </div>
+            ) : null}
             {post.intro.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 48)}
@@ -207,7 +222,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
                   href={getGoHref(bottomOffer.slug)}
                   placement="bottom-cta"
                   offerName={bottomOffer.name}
-                  country={country}
+                  country={blogClickCountry(bottomOffer, post.geos) ?? country}
                   page={post.pageSlug}
                   className="tdc-btn-primary"
                 >
