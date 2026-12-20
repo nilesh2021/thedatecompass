@@ -8,11 +8,13 @@ const linkClass =
 
 export function SeoBreadcrumbs({
   items,
+  ariaLabel = "Breadcrumb",
 }: {
   items: { href: string; label: string }[];
+  ariaLabel?: string;
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-white/55">
+    <nav aria-label={ariaLabel} className="text-sm text-white/55">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => (
           <li key={item.href} className="flex items-center gap-2">
@@ -33,12 +35,14 @@ export function SeoBreadcrumbs({
 
 export function SeoLastUpdatedLine({
   lastUpdated,
+  label = "Last updated",
 }: {
   lastUpdated: SeoLastUpdated;
+  label?: string;
 }) {
   return (
     <p className="text-sm text-white/50">
-      Last updated:{" "}
+      {label}:{" "}
       <time dateTime={lastUpdated.iso}>{lastUpdated.label}</time>
     </p>
   );

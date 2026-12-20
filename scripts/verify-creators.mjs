@@ -1,0 +1,468 @@
+// Checks the six /creators pages on a running production server:
+// metadata, JSON-LD, internal links, /go/ CTAs, silo cross-links, header and
+// footer wiring, sitemap entries and SafeSearch-clean copy.
+// Usage: npm run build && npm run start, then
+//        node scripts/verify-creators.mjs [baseUrl]
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const base = process.argv[2] ?? "http://localhost:3000";
+const SITE = "https://www.thedatecompass.com";
+// Middleware forces https; mimic the production proxy header.
+const init = { redirect: "manual", headers: { "x-forwarded-proto": "https" } };
+
+const PAGES = [
+  {
+    path: "/creators",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "Best Creator & Fansite Platforms (2027 Guide)",
+    types: ["BreadcrumbList", "FAQPage", "ItemList"],
+    heroSlug: "fanvue",
+    breadcrumbs: 2,
+  },
+  {
+    path: "/creators/onlyfans-alternatives",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "Best OnlyFans Alternatives in 2027 (Compared)",
+    types: ["BreadcrumbList", "FAQPage", "ItemList"],
+    heroSlug: "fanvue",
+    breadcrumbs: 3,
+  },
+  {
+    path: "/creators/fanvue-review",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "Fanvue Review 2027: Pricing, Features & Is It Legit?",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "fanvue",
+    breadcrumbs: 3,
+  },
+  {
+    path: "/creators/sexpanther-review",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "SextPanther Review 2027: How It Works, Costs & Pros/Cons",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "sexpanther",
+    breadcrumbs: 3,
+  },
+  {
+    path: "/creators/flirtbate-review",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "Flirtbate Review 2027: Features, Pricing & Who It Suits",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "flirtbate",
+    breadcrumbs: 3,
+  },
+  {
+    path: "/creators/4based-erfahrungen",
+    lang: "de",
+    ogLocale: "de_DE",
+    title: "4Based Erfahrungen 2027: Kosten, Seriös & Alternativen (DE/AT/CH)",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "4based",
+    heroCountry: "germany",
+    breadcrumbs: 3,
+  },
+];
+
+const GO_SLUGS = ["fanvue", "sexpanther", "flirtbate", "4based", "mymfans"];
+const CREATOR_PLACEMENTS = [
+  "creators_hero",
+  "creators_table",
+  "creators_card",
+  "creators_end",
+];
+const DESC_MIN = 120;
+const DESC_MAX = 155;
+const VERDICT_LINE_MAX = 80;
+
+// Explicit terms that must not appear as whole words in silo copy. Brand
+// names such as SextPanther pass because the match is whole-word only.
+const BLOCKLIST = [
+  "sex", "sexy", "sexual", "sext", "sexting", "porn", "porno", "pornos",
+  "nude", "nudes", "naked", "nackt", "xxx", "nsfw", "erotic", "erotik",
+  "erotisch", "fetish", "fetisch", "kink", "kinky", "horny", "hookup",
+  "hookups", "escort", "escorts", "camgirl", "camgirls", "explicit",
+];
+const BLOCK_RE = new RegExp(
+  `(?<![\\p{L}\\p{N}])(${BLOCKLIST.join("|")})(?![\\p{L}\\p{N}])`,
+  "giu",
+);
+
+const failures = [];
+const warnings = [];
+const fail = (where, message) => failures.push(`${where}: ${message}`);
+
+const decode = (text) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+const attr = (tag, name) =>
+  decode(tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "");
+
+const visibleText = (html) =>
+  decode(
+    html
+      .replace(/<script[\s\S]*?<\/script>/g, " ")
+      .replace(/<style[\s\S]*?<\/style>/g, " ")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<[^>]+>/g, " "),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+
+const metaContent = (html, key, value) => {
+  for (const tag of html.match(/<meta\b[^>]*>/g) ?? []) {
+    if (attr(tag, key) === value) return attr(tag, "content");
+  }
+  return "";
+};
+
+const pathOf = (href) => href.split("#")[0].split("?")[0].replace(/\/$/, "") || "/";
+
+function walk(dir, files = []) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, files);
+    else files.push(full);
+  }
+  return files;
+}
+
+// ---- Fetch the six pages -------------------------------------------------
+
+const pages = [];
+for (const spec of PAGES) {
+  const res = await fetch(`${base}${spec.path}`, init);
+  if (res.status !== 200) {
+    fail(spec.path, `status ${res.status}`);
+    continue;
+  }
+  pages.push({ spec, html: await res.text() });
+}
+
+const internalLinks = new Map(); // path -> first page that links to it
+const fragmentLinks = new Map(); // "path#id" -> first page that links to it
+const goLinks = new Map(); // full /go/ href -> first page that links to it
+const seen = { title: new Map(), description: new Map(), canonical: new Map() };
+
+for (const { spec, html } of pages) {
+  const where = spec.path;
+  const url = `${SITE}${spec.path}`;
+
+  // ---- Document and metadata ----
+  const lang = html.match(/<html[^>]*\blang="([^"]+)"/)?.[1];
+  if (lang !== spec.lang) fail(where, `html lang is "${lang}", expected "${spec.lang}"`);
+
+  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "");
+  if (title !== spec.title) fail(where, `title is "${title}"`);
+
+  const description = metaContent(html, "name", "description");
+  if (description.length < DESC_MIN || description.length > DESC_MAX) {
+    fail(where, `description is ${description.length} chars (want ${DESC_MIN}-${DESC_MAX})`);
+  }
+
+  const canonicalTag = (html.match(/<link\b[^>]*>/g) ?? []).find(
+    (tag) => attr(tag, "rel") === "canonical",
+  );
+  const canonical = canonicalTag ? attr(canonicalTag, "href") : "";
+  if (canonical !== url) fail(where, `canonical is "${canonical}"`);
+
+  for (const [kind, value] of [
+    ["title", title],
+    ["description", description],
+    ["canonical", canonical],
+  ]) {
+    if (seen[kind].has(value)) fail(where, `${kind} duplicates ${seen[kind].get(value)}`);
+    seen[kind].set(value, where);
+  }
+
+  const robots = metaContent(html, "name", "robots");
+  if (/noindex/i.test(robots)) fail(where, `robots is "${robots}"`);
+
+  const og = {
+    "og:title": spec.title,
+    "og:description": description,
+    "og:url": url,
+    "og:locale": spec.ogLocale,
+    "og:site_name": "TheDateCompass",
+  };
+  for (const [property, expected] of Object.entries(og)) {
+    const actual = metaContent(html, "property", property);
+    if (actual !== expected) fail(where, `${property} is "${actual}"`);
+  }
+  for (const property of ["og:image", "og:type"]) {
+    if (!metaContent(html, "property", property)) fail(where, `${property} missing`);
+  }
+
+  const h1s = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g) ?? [];
+  if (h1s.length !== 1) fail(where, `${h1s.length} h1 elements`);
+  else if (visibleText(h1s[0]) !== spec.title) fail(where, `h1 is "${visibleText(h1s[0])}"`);
+
+  const main = html.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? "";
+  const mainText = visibleText(main);
+  if (!main) fail(where, "no <main>");
+
+  // ---- JSON-LD ----
+  const blocks = [];
+  for (const match of html.matchAll(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+  )) {
+    try {
+      blocks.push(JSON.parse(match[1]));
+    } catch (error) {
+      fail(where, `JSON-LD does not parse: ${error.message}`);
+    }
+  }
+  for (const block of blocks) {
+    if (block["@context"] !== "https://schema.org") {
+      fail(where, `JSON-LD ${block["@type"]} has @context "${block["@context"]}"`);
+    }
+  }
+  const byType = (type) => blocks.filter((block) => block["@type"] === type);
+  for (const type of spec.types) {
+    if (byType(type).length !== 1) fail(where, `${byType(type).length} ${type} blocks (want 1)`);
+  }
+  for (const type of ["Review", "ItemList"]) {
+    if (!spec.types.includes(type) && byType(type).length) fail(where, `unexpected ${type} block`);
+  }
+
+  const crumbs = byType("BreadcrumbList")[0]?.itemListElement ?? [];
+  if (crumbs.length !== spec.breadcrumbs) fail(where, `${crumbs.length} breadcrumb items`);
+  crumbs.forEach((crumb, index) => {
+    if (crumb["@type"] !== "ListItem" || crumb.position !== index + 1 || !crumb.name) {
+      fail(where, `breadcrumb ${index + 1} is malformed`);
+    }
+    if (!String(crumb.item).startsWith(SITE)) fail(where, `breadcrumb item "${crumb.item}"`);
+  });
+  if (crumbs.length && crumbs[0].item !== SITE) fail(where, "first breadcrumb is not the home page");
+  if (crumbs.length && crumbs.at(-1).item !== url) fail(where, "last breadcrumb is not this page");
+  if (spec.breadcrumbs === 3 && crumbs[1]?.item !== `${SITE}/creators`) {
+    fail(where, "second breadcrumb is not /creators");
+  }
+
+  const questions = byType("FAQPage")[0]?.mainEntity ?? [];
+  if (questions.length < 4 || questions.length > 5) fail(where, `${questions.length} FAQs (want 4-5)`);
+  for (const question of questions) {
+    const answer = question.acceptedAnswer;
+    if (question["@type"] !== "Question" || !question.name) fail(where, "FAQ question is malformed");
+    if (answer?.["@type"] !== "Answer" || !answer.text) fail(where, `FAQ "${question.name}" has no answer`);
+    // Google requires FAQ markup to match text visible on the page.
+    if (!mainText.includes(question.name)) fail(where, `FAQ question not visible: "${question.name}"`);
+    if (answer?.text && !mainText.includes(answer.text)) {
+      fail(where, `FAQ answer not visible: "${question.name}"`);
+    }
+  }
+
+  const review = byType("Review")[0];
+  if (review) {
+    const rating = review.reviewRating;
+    if (!review.itemReviewed?.name) fail(where, "Review has no itemReviewed.name");
+    if (!review.author?.name) fail(where, "Review has no author");
+    if (!review.reviewBody) fail(where, "Review has no reviewBody");
+    if (!/^\d{4}-\d{2}-\d{2}/.test(review.datePublished ?? "")) fail(where, "Review has no datePublished");
+    if (review.url !== url) fail(where, `Review url is "${review.url}"`);
+    if (
+      rating?.["@type"] !== "Rating" ||
+      typeof rating.ratingValue !== "number" ||
+      rating.ratingValue < rating.worstRating ||
+      rating.ratingValue > rating.bestRating
+    ) {
+      fail(where, "Review rating is malformed");
+    }
+    // The badge must show the same score as the markup.
+    const shown = rating ? rating.ratingValue.toFixed(1).replace(".", spec.lang === "de" ? "," : ".") : "";
+    if (shown && !mainText.includes(`${shown} /5`) && !mainText.includes(`${shown}/5`)) {
+      fail(where, `rating ${shown}/5 not visible`);
+    }
+  }
+
+  const list = byType("ItemList")[0]?.itemListElement;
+  if (list) {
+    if (list.length !== 5) fail(where, `ItemList has ${list.length} items`);
+    list.forEach((item, index) => {
+      if (item.position !== index + 1 || !item.name || !String(item.url).startsWith(SITE)) {
+        fail(where, `ItemList item ${index + 1} is malformed`);
+      }
+    });
+  }
+
+  // ---- Links ----
+  const anchors = html.match(/<a\b[^>]*>/g) ?? [];
+  const linkedPaths = new Set();
+  for (const tag of anchors) {
+    const href = attr(tag, "href");
+    if (!href.startsWith("/") || href.startsWith("//")) continue;
+
+    if (href.startsWith("/go/")) {
+      if (!goLinks.has(href)) goLinks.set(href, where);
+      const rel = attr(tag, "rel").split(/\s+/);
+      for (const token of ["sponsored", "nofollow", "noopener"]) {
+        if (!rel.includes(token)) fail(where, `${href} is missing rel="${token}"`);
+      }
+      const target = new URL(href, SITE);
+      const slug = target.pathname.slice("/go/".length);
+      if (!GO_SLUGS.includes(slug)) fail(where, `unexpected /go/ slug "${slug}"`);
+      if (!CREATOR_PLACEMENTS.includes(target.searchParams.get("placement"))) {
+        fail(where, `${href} has no creators_* placement`);
+      }
+      const expectedPage = spec.path.slice(1).replace(/\//g, "-");
+      if (target.searchParams.get("page") !== expectedPage) {
+        fail(where, `${href} has page="${target.searchParams.get("page")}"`);
+      }
+      continue;
+    }
+
+    const path = pathOf(href);
+    linkedPaths.add(path);
+    if (!internalLinks.has(path)) internalLinks.set(path, where);
+    const fragment = href.split("#")[1];
+    if (fragment && path.startsWith("/creators")) {
+      const key = `${path}#${fragment}`;
+      if (!fragmentLinks.has(key)) fragmentLinks.set(key, where);
+    }
+  }
+
+  for (const other of PAGES) {
+    if (other.path !== spec.path && !linkedPaths.has(other.path)) {
+      fail(where, `no link to ${other.path}`);
+    }
+  }
+
+  // Hero CTA sits inside the above-the-fold verdict box.
+  const verdictBox = main.match(/<section id="quick-verdict"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const heroHref = (verdictBox.match(/<a\b[^>]*>/g) ?? [])
+    .map((tag) => attr(tag, "href"))
+    .find((href) => href.startsWith(`/go/${spec.heroSlug}?`));
+  if (!heroHref) {
+    fail(where, `verdict box has no /go/${spec.heroSlug} CTA`);
+  } else {
+    const params = new URL(heroHref, SITE).searchParams;
+    if (params.get("placement") !== "creators_hero") fail(where, `hero CTA is ${heroHref}`);
+    if (spec.heroCountry && params.get("country") !== spec.heroCountry) {
+      fail(where, `hero CTA country is "${params.get("country")}"`);
+    }
+  }
+  for (const needle of ["/5", "rounded-full border border-white/15"]) {
+    if (!verdictBox.includes(needle)) fail(where, "verdict box is missing its rating badge or GEO pills");
+  }
+  // A long verdict line pushes the CTA below the fold on a phone.
+  const verdictLine = visibleText(
+    verdictBox.match(/<\/h2>[\s\S]*?<p\b[^>]*class="mt-2[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "",
+  );
+  if (!verdictLine) fail(where, "verdict box has no verdict line");
+  else if (verdictLine.length > VERDICT_LINE_MAX) {
+    fail(where, `verdict line is ${verdictLine.length} chars (max ${VERDICT_LINE_MAX})`);
+  }
+
+  // ---- Header and footer wiring ----
+  const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
+  if (!header) fail(where, "no <header>");
+  if (header.includes("/creators")) fail(where, "header links to /creators");
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+  const footerLinks = (footer.match(/<a\b[^>]*>/g) ?? [])
+    .map((tag) => attr(tag, "href"))
+    .filter((href) => href.startsWith("/creators"));
+  if (footerLinks.length !== 1 || footerLinks[0] !== "/creators") {
+    fail(where, `footer /creators links: ${JSON.stringify(footerLinks)}`);
+  }
+
+  // ---- SafeSearch-clean copy ----
+  for (const [label, text] of [
+    ["main", mainText],
+    ["title", title],
+    ["description", description],
+  ]) {
+    const hits = [...new Set([...text.matchAll(BLOCK_RE)].map((m) => m[1].toLowerCase()))];
+    if (hits.length) fail(where, `blocked terms in ${label}: ${hits.join(", ")}`);
+  }
+  if (/<img\b/.test(main)) fail(where, "page body contains an image");
+}
+
+// ---- Every internal link resolves ----------------------------------------
+
+const htmlByPath = new Map(pages.map(({ spec, html }) => [spec.path, html]));
+for (const [path, from] of internalLinks) {
+  if (path.startsWith("/_next/")) continue;
+  const res = await fetch(`${base}${path}`, init);
+  if (res.status !== 200) fail(from, `link ${path} -> ${res.status}`);
+}
+for (const [key, from] of fragmentLinks) {
+  const [path, fragment] = key.split("#");
+  const html = htmlByPath.get(path);
+  if (html && !html.includes(`id="${fragment}"`)) fail(from, `link ${key} has no target element`);
+}
+
+const placeholderSlugs = new Set();
+for (const [href, from] of goLinks) {
+  const res = await fetch(`${base}${href}`, init);
+  const location = res.headers.get("location") ?? "";
+  if (res.status !== 307 || !location) {
+    fail(from, `${href} -> ${res.status} ${location}`);
+    continue;
+  }
+  const slug = new URL(href, SITE).pathname.slice("/go/".length);
+  if (new URL(location, SITE).pathname === "/creators") placeholderSlugs.add(slug);
+}
+for (const slug of GO_SLUGS) {
+  if (![...goLinks.keys()].some((href) => href.startsWith(`/go/${slug}?`))) {
+    fail("silo", `no CTA links to /go/${slug}`);
+  }
+}
+if (placeholderSlugs.size) {
+  warnings.push(
+    `placeholder destinations still redirect to /creators: ${[...placeholderSlugs].sort().join(", ")}`,
+  );
+}
+
+// ---- Sitemap --------------------------------------------------------------
+
+const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+const now = new Date();
+const pad = (n) => String(n).padStart(2, "0");
+const today = new Set([
+  now.toISOString().slice(0, 10),
+  `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+]);
+for (const spec of PAGES) {
+  const entry = sitemap.match(
+    new RegExp(`<url>\\s*<loc>${SITE}${spec.path}</loc>[\\s\\S]*?</url>`),
+  )?.[0];
+  if (!entry) {
+    fail("sitemap", `${spec.path} missing`);
+    continue;
+  }
+  const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? "";
+  if (!today.has(lastmod.slice(0, 10))) {
+    fail("sitemap", `${spec.path} lastmod is "${lastmod}", expected today (${[...today].join(" or ")})`);
+  }
+}
+
+// ---- Source scan -----------------------------------------------------------
+
+for (const dir of ["src/data/creators", "src/components/creators"]) {
+  for (const file of walk(join(process.cwd(), dir))) {
+    const hits = [
+      ...new Set([...readFileSync(file, "utf8").matchAll(BLOCK_RE)].map((m) => m[1].toLowerCase())),
+    ];
+    if (hits.length) fail(file, `blocked terms in source: ${hits.join(", ")}`);
+  }
+}
+
+// ---- Report ---------------------------------------------------------------
+
+console.log(`pages checked: ${pages.length}/${PAGES.length}`);
+console.log(`internal links checked: ${internalLinks.size}, /go/ CTAs checked: ${goLinks.size}`);
+for (const warning of warnings) console.log(`WARNING: ${warning}`);
+console.log(failures.length ? failures.join("\n") : "all OK");
+process.exit(failures.length ? 1 : 0);

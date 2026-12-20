@@ -1,3 +1,7 @@
+import {
+  GO_PLACEHOLDER_FALLBACK_PATH,
+  isGoPlaceholder,
+} from "@/data/extraGoDestinations";
 import { germanyGoDestinations } from "@/data/germanyOffers";
 import { lookupGoDestination } from "@/data/resolveGoDestination";
 import {
@@ -41,6 +45,12 @@ export async function GET(request: Request, context: RouteContext) {
 
   if (!destination) {
     notFound();
+  }
+
+  // Partner URL not filled in yet: keep the visitor on the site instead of
+  // redirecting to a broken address.
+  if (isGoPlaceholder(destination)) {
+    redirect(GO_PLACEHOLDER_FALLBACK_PATH);
   }
 
   const outbound = resolveGoDestination(key, destination, affiliateCountry);

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { australiaOffers } from "@/data/countries/australia";
 import { canadaOffers } from "@/data/countries/canada";
+import { creatorSiloPages } from "@/data/creators/platforms";
 import { denmarkOffers } from "@/data/countries/denmark";
 import { franceOffers } from "@/data/countries/france";
 import { ukOffers } from "@/data/countries/uk";
@@ -46,6 +47,9 @@ const UK_REVIEW_ROUTES = ukOffers
 const DENMARK_REVIEW_ROUTES = denmarkOffers
   .filter((offer) => offer.reviewReady)
   .map((offer) => `/denmark/${offer.slug}-review`);
+
+// /creators silo: hub, OnlyFans alternatives and the four platform reviews.
+const CREATOR_ROUTES = creatorSiloPages.map((page) => page.path);
 
 type RouteMeta = {
   changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -180,6 +184,10 @@ function getRouteMeta(route: string): RouteMeta {
     return { priority: 0.8, changeFrequency: "weekly" };
   }
 
+  if (route === "/creators" || route.startsWith("/creators/")) {
+    return { priority: 0.8, changeFrequency: "weekly" };
+  }
+
   if (
     route.startsWith("/alternatives/") ||
     route.startsWith("/compare/") ||
@@ -238,6 +246,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...AUSTRALIA_REVIEW_ROUTES,
     ...UK_REVIEW_ROUTES,
     ...DENMARK_REVIEW_ROUTES,
+    ...CREATOR_ROUTES,
     ...getReadySeoSitemapRoutes(),
   ];
 

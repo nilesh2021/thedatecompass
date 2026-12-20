@@ -64,6 +64,12 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
                 Guides
               </Link>
             ) : null}
+            <Link
+              href="/creators"
+              className="text-white/55 transition hover:text-[#E83E9B]"
+            >
+              Creator Platforms
+            </Link>
             {legalLinks.map((link) => (
               <Link
                 key={link.href}

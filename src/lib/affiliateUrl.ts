@@ -26,6 +26,11 @@ export const GO_PLACEMENTS = [
   "usa_comparison_table",
   "verdict",
   "alternatives",
+  // /creators silo
+  "creators_hero",
+  "creators_table",
+  "creators_card",
+  "creators_end",
   // SinParty cams widget token (aff_sub4)
   "at_0018",
 ] as const;

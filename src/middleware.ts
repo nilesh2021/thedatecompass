@@ -34,15 +34,21 @@ function forceHttpsWww(request: NextRequest): NextResponse | null {
 }
 
 /**
- * Force https/www. The homepage HTML is the same for every visitor; the
- * visitor country is passed to client-side picks through a cookie.
+ * Force https/www. The homepage and /creators HTML is the same for every
+ * visitor; the visitor country is passed to client-side picks and CTAs
+ * through a cookie.
  */
 export function middleware(request: NextRequest) {
   const httpsWww = forceHttpsWww(request);
   if (httpsWww) return httpsWww;
 
   const response = NextResponse.next();
-  if (request.nextUrl.pathname === "/") {
+  const { pathname } = request.nextUrl;
+  if (
+    pathname === "/" ||
+    pathname === "/creators" ||
+    pathname.startsWith("/creators/")
+  ) {
     const country = readVisitorCountry(request.headers.get("x-vercel-ip-country"));
     response.cookies.set(VISITOR_GEO_COOKIE, country, {
       path: "/",

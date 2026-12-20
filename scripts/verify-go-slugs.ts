@@ -2,6 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 import {
+  GO_PLACEHOLDER_FALLBACK_PATH,
+  isGoPlaceholder,
+} from "../src/data/extraGoDestinations";
+import {
   listRegisteredGoSlugs,
   lookupGoDestination,
 } from "../src/data/resolveGoDestination";
@@ -72,6 +76,19 @@ if (unused.length) {
   console.log("\nRegistered but not referenced in src (ok):");
   for (const slug of unused) {
     console.log(`  - ${slug}`);
+  }
+}
+
+const placeholders = [...registered].filter((slug) =>
+  isGoPlaceholder(lookupGoDestination(slug) ?? ""),
+);
+
+if (placeholders.length) {
+  console.warn(
+    `\nWARNING: placeholder destinations (redirect to ${GO_PLACEHOLDER_FALLBACK_PATH} until replaced):`,
+  );
+  for (const slug of placeholders) {
+    console.warn(`  - ${slug} -> ${lookupGoDestination(slug)}`);
   }
 }
 

@@ -12,7 +12,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "verify:go": "npx --yes tsx scripts/verify-go-slugs.ts"
+    "verify:go": "npx --yes tsx scripts/verify-go-slugs.ts",
+    "verify:creators": "node scripts/verify-creators.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
