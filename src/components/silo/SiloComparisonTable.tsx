@@ -1,35 +1,36 @@
 import Link from "next/link";
-import CreatorCta from "@/components/creators/CreatorCta";
+import SiloCta from "@/components/silo/SiloCta";
 import { seoLinkClass } from "@/components/seo/SeoArticleChrome";
 import {
-  creatorPathLang,
-  creatorPlatformCopy,
-  creatorPlatforms,
-  formatCreatorRating,
-  type CreatorPlatformId,
-} from "@/data/creators/platforms";
-import { fillName, type CreatorLabels } from "@/data/creators/types";
+  fillName,
+  formatSiloRating,
+  siloPathLang,
+  siloPlatformCopy,
+} from "@/data/silo/helpers";
+import type { SiloConfig, SiloLabels } from "@/data/silo/types";
 
 /**
- * All five platforms side by side: best for, GEO availability, free signup
- * vs paid membership, standout feature and a tracked CTA
- * (placement creators_table).
+ * Every platform of the silo side by side: best for, GEO availability,
+ * billing model, the silo's highlight column and a tracked CTA (the silo's
+ * table placement).
  */
-export default function CreatorComparisonTable({
+export default function SiloComparisonTable({
+  silo,
   labels,
   caption,
   highlightId,
   fallbackCountry,
   showRank = false,
 }: {
-  labels: CreatorLabels;
+  silo: SiloConfig;
+  labels: SiloLabels;
   caption: string;
   /** Platform reviewed on the current page; its row is marked. */
-  highlightId?: CreatorPlatformId;
+  highlightId?: string;
   fallbackCountry?: string;
   showRank?: boolean;
 }) {
-  const rows = [...creatorPlatforms].sort((a, b) => a.rank - b.rank);
+  const rows = [...silo.platforms].sort((a, b) => a.rank - b.rank);
 
   return (
     <div className="overflow-x-auto">
@@ -47,10 +48,10 @@ export default function CreatorComparisonTable({
               {labels.table.geo}
             </th>
             <th scope="col" className="py-3 pr-4 font-semibold">
-              {labels.table.signup}
+              {labels.table.billing}
             </th>
             <th scope="col" className="py-3 pr-4 font-semibold">
-              {labels.table.standout}
+              {labels.table.highlight}
             </th>
             <th scope="col" className="py-3 font-semibold">
               {labels.table.action}
@@ -59,9 +60,9 @@ export default function CreatorComparisonTable({
         </thead>
         <tbody>
           {rows.map((platform) => {
-            const copy = creatorPlatformCopy(platform, labels.locale);
+            const copy = siloPlatformCopy(platform, labels.locale);
             const current = platform.id === highlightId;
-            const detailLang = creatorPathLang(platform.detailHref);
+            const detailLang = siloPathLang(silo, platform.detailHref);
 
             return (
               <tr
@@ -76,7 +77,7 @@ export default function CreatorComparisonTable({
                   ) : null}
                   {platform.name}
                   <div className="mt-1 text-xs font-medium text-white/55">
-                    {formatCreatorRating(platform.rating, labels.locale)}/5
+                    {formatSiloRating(platform.rating, labels.locale)}/5
                   </div>
                   <div className="mt-2 text-xs">
                     {current ? (
@@ -100,18 +101,18 @@ export default function CreatorComparisonTable({
                 <td className="py-4 pr-4 text-white/70">
                   {copy.geoAvailability}
                 </td>
-                <td className="py-4 pr-4 text-white/70">{copy.signupModel}</td>
-                <td className="py-4 pr-4 text-white/70">{copy.standout}</td>
+                <td className="py-4 pr-4 text-white/70">{copy.billingModel}</td>
+                <td className="py-4 pr-4 text-white/70">{copy.highlight}</td>
                 <td className="py-4">
-                  <CreatorCta
+                  <SiloCta
                     href={platform.goHref}
                     offerName={platform.name}
-                    placement="creators_table"
+                    placement={silo.placements.table}
                     fallbackCountry={fallbackCountry}
                     variant="small"
                   >
                     {fillName(labels.table.visit, platform.name)}
-                  </CreatorCta>
+                  </SiloCta>
                 </td>
               </tr>
             );

@@ -1,5 +1,7 @@
-import { CREATORS_LAST_UPDATED } from "@/data/creators/platforms";
-import type { CreatorReviewContent } from "@/data/creators/types";
+import {
+  CREATORS_LAST_UPDATED,
+  type CreatorReviewContent,
+} from "@/data/creators/platforms";
 
 /**
  * English review content. No prices are published here: rates are set by

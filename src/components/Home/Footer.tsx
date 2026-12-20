@@ -70,6 +70,12 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "home"
             >
               Creator Platforms
             </Link>
+            <Link
+              href="/streaming"
+              className="text-white/55 transition hover:text-[#E83E9B]"
+            >
+              Streaming Platforms
+            </Link>
             {legalLinks.map((link) => (
               <Link
                 key={link.href}

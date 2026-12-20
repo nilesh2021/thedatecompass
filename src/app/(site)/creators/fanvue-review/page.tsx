@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import CreatorReviewPage from "@/components/creators/CreatorReviewPage";
-import { creatorLabelsEn } from "@/data/creators/labels";
+import SiloReviewPage from "@/components/silo/SiloReviewPage";
+import { creatorsSilo } from "@/data/creators/platforms";
 import { fanvueReview } from "@/data/creators/reviews";
-import { buildCreatorMetadata } from "@/lib/creatorsMetadata";
+import { buildSiloMetadata } from "@/lib/siloMetadata";
 
-export const metadata: Metadata = buildCreatorMetadata(fanvueReview, "article");
+export const metadata: Metadata = buildSiloMetadata(fanvueReview, "article");
 
 export default function FanvueReviewRoute() {
-  return <CreatorReviewPage review={fanvueReview} labels={creatorLabelsEn} />;
+  return <SiloReviewPage silo={creatorsSilo} review={fanvueReview} />;
 }

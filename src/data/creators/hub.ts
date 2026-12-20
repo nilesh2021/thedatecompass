@@ -1,34 +1,8 @@
 import {
   CREATORS_HUB_PATH,
   CREATORS_LAST_UPDATED,
-  type CreatorPlatformId,
+  type CreatorHubContent,
 } from "@/data/creators/platforms";
-import type {
-  CreatorBottomCta,
-  CreatorPageMeta,
-  CreatorStep,
-  CreatorVerdict,
-} from "@/data/creators/types";
-import type { SeoFaq } from "@/data/seo/seoTypes";
-
-export type CreatorHubContent = CreatorPageMeta & {
-  /** Platform behind the hero and bottom CTAs. */
-  topPickId: CreatorPlatformId;
-  heroCta: string;
-  verdict: CreatorVerdict;
-  tableHeading: string;
-  tableIntro: string;
-  filterHeading: string;
-  filterIntro: string;
-  signupIntro: string;
-  signupSteps: CreatorStep[];
-  billingNotes: string[];
-  prosConsIntro: string;
-  pros: string[];
-  cons: string[];
-  faqs: SeoFaq[];
-  bottomCta: CreatorBottomCta;
-};
 
 export const creatorsHub: CreatorHubContent = {
   path: CREATORS_HUB_PATH,
@@ -55,12 +29,19 @@ export const creatorsHub: CreatorHubContent = {
       "We list platforms we can link to through a partner programme, and TheDateCompass may earn a commission when you sign up. Ratings are editorial opinions, not measured scores. Creators set their own prices and those change, so each review points to the provider site for current figures.",
     ],
   },
+  itemListName: "Best creator and fansite platforms",
   tableHeading: "Key specs: all five platforms compared",
   tableIntro:
     "Every platform is free to join. The columns that matter are what you pay for afterwards and whether the platform is available where you live.",
   filterHeading: "Find a platform for your region",
   filterIntro:
     "Filter the five platforms by where they are available, then open the review for the full picture.",
+  crossLink: {
+    before: "Coming from another platform? See our ranked list of the",
+    href: "/creators/onlyfans-alternatives",
+    label: "best OnlyFans alternatives",
+    after: ".",
+  },
   signupIntro:
     "The steps are similar on every platform in this guide. The billing model is what changes, so settle that first.",
   signupSteps: [
@@ -106,6 +87,7 @@ export const creatorsHub: CreatorHubContent = {
     "Availability differs by country",
     "The experience depends on the individual creator",
   ],
+  faqTitle: "Creator platforms: common questions",
   faqs: [
     {
       question: "What is a creator platform or fansite?",

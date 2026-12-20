@@ -1,5 +1,7 @@
-import { CREATORS_LAST_UPDATED_DE } from "@/data/creators/platforms";
-import type { CreatorReviewContent } from "@/data/creators/types";
+import {
+  CREATORS_LAST_UPDATED_DE,
+  type CreatorReviewContent,
+} from "@/data/creators/platforms";
 
 /**
  * German-language 4Based review for DE/AT/CH. As in the English reviews, no

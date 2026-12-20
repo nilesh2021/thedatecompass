@@ -11,6 +11,7 @@ import { manfinderCountryPages } from "@/data/manfinderCountryPages";
 import { realSexClubCountryPages } from "@/data/realSexClubCountryPages";
 import { germanyOffers } from "@/data/germanyOffers";
 import { getReadySeoSitemapRoutes } from "@/data/seo/seoReadyRoutes";
+import { streamingSiloPages } from "@/data/streaming/platforms";
 import { USA_REVIEW_SLUGS } from "@/data/usaOffers";
 import { SITE_URL } from "@/lib/sitemap";
 import {
@@ -50,6 +51,9 @@ const DENMARK_REVIEW_ROUTES = denmarkOffers
 
 // /creators silo: hub, OnlyFans alternatives and the four platform reviews.
 const CREATOR_ROUTES = creatorSiloPages.map((page) => page.path);
+
+// /streaming silo: hub, BellesaPlus vs AdultTime and the four platform reviews.
+const STREAMING_ROUTES = streamingSiloPages.map((page) => page.path);
 
 type RouteMeta = {
   changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -188,6 +192,10 @@ function getRouteMeta(route: string): RouteMeta {
     return { priority: 0.8, changeFrequency: "weekly" };
   }
 
+  if (route === "/streaming" || route.startsWith("/streaming/")) {
+    return { priority: 0.8, changeFrequency: "weekly" };
+  }
+
   if (
     route.startsWith("/alternatives/") ||
     route.startsWith("/compare/") ||
@@ -247,6 +255,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...UK_REVIEW_ROUTES,
     ...DENMARK_REVIEW_ROUTES,
     ...CREATOR_ROUTES,
+    ...STREAMING_ROUTES,
     ...getReadySeoSitemapRoutes(),
   ];
 

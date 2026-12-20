@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import CreatorReviewPage from "@/components/creators/CreatorReviewPage";
+import SiloReviewPage from "@/components/silo/SiloReviewPage";
 import { fourBasedReviewDe } from "@/data/creators/fourBasedDe";
-import { creatorLabelsDe } from "@/data/creators/labels";
-import { buildCreatorMetadata } from "@/lib/creatorsMetadata";
+import { creatorsSilo } from "@/data/creators/platforms";
+import { buildSiloMetadata } from "@/lib/siloMetadata";
 
 // Lives in the (de) route group so the root layout renders <html lang="de">.
-export const metadata: Metadata = buildCreatorMetadata(
+export const metadata: Metadata = buildSiloMetadata(
   fourBasedReviewDe,
   "article",
 );
 
 export default function FourBasedErfahrungenRoute() {
-  return (
-    <CreatorReviewPage review={fourBasedReviewDe} labels={creatorLabelsDe} />
-  );
+  return <SiloReviewPage silo={creatorsSilo} review={fourBasedReviewDe} />;
 }

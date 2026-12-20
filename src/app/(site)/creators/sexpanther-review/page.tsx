@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import CreatorReviewPage from "@/components/creators/CreatorReviewPage";
-import { creatorLabelsEn } from "@/data/creators/labels";
+import SiloReviewPage from "@/components/silo/SiloReviewPage";
+import { creatorsSilo } from "@/data/creators/platforms";
 import { sextPantherReview } from "@/data/creators/reviews";
-import { buildCreatorMetadata } from "@/lib/creatorsMetadata";
+import { buildSiloMetadata } from "@/lib/siloMetadata";
 
-export const metadata: Metadata = buildCreatorMetadata(
+export const metadata: Metadata = buildSiloMetadata(
   sextPantherReview,
   "article",
 );
 
 export default function SextPantherReviewRoute() {
-  return (
-    <CreatorReviewPage review={sextPantherReview} labels={creatorLabelsEn} />
-  );
+  return <SiloReviewPage silo={creatorsSilo} review={sextPantherReview} />;
 }

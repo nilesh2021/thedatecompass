@@ -1,6 +1,6 @@
-import type { CreatorLabels } from "@/data/creators/types";
+import type { SiloLabels } from "@/data/silo/types";
 
-export const creatorLabelsEn: CreatorLabels = {
+export const creatorLabelsEn: SiloLabels = {
   locale: "en",
   home: "Home",
   hub: "Creator Platforms",
@@ -29,8 +29,8 @@ export const creatorLabelsEn: CreatorLabels = {
     platform: "Platform",
     bestFor: "Best for",
     geo: "GEO availability",
-    signup: "Free signup vs paid membership",
-    standout: "Standout feature",
+    billing: "Free signup vs paid membership",
+    highlight: "Standout feature",
     action: "Visit",
     visit: "Visit {name}",
     review: "{name} review",
@@ -38,7 +38,7 @@ export const creatorLabelsEn: CreatorLabels = {
   },
 };
 
-export const creatorLabelsDe: CreatorLabels = {
+export const creatorLabelsDe: SiloLabels = {
   locale: "de",
   home: "Start",
   hub: "Creator-Plattformen",
@@ -67,8 +67,8 @@ export const creatorLabelsDe: CreatorLabels = {
     platform: "Plattform",
     bestFor: "Geeignet für",
     geo: "Verfügbarkeit",
-    signup: "Kostenlose Anmeldung vs. Bezahlfunktionen",
-    standout: "Besonderheit",
+    billing: "Kostenlose Anmeldung vs. Bezahlfunktionen",
+    highlight: "Besonderheit",
     action: "Zum Anbieter",
     visit: "Zu {name}",
     review: "{name}-Review",

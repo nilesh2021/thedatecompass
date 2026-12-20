@@ -23,4 +23,11 @@ export const extraGoDestinations: Record<string, string> = {
   flirtbate: "https://t.othsk5.com/358917/7950?aff_sub5=SF_006OG000004lmDN", // iOS mobile only: US, UK, CA, AU, BR
   "4based": "https://t.othsk5.com/358917/10465/0?aff_sub5=SF_006OG000004lmDN", // DE, AT, CH
   mymfans: "https://t.othsk5.com/358917/9304/0?aff_sub5=SF_006OG000004lmDN", // Worldwide / FR / EU
+
+  // Streaming platforms (/streaming silo): CrakRevenue tracking URLs. /go/
+  // keeps the existing parameters (aff_sub5, po) and adds aff_sub2/3/4.
+  bellesaplus: "https://t.othsk5.com/358917/7378?aff_sub5=SF_006OG000004lmDN", // US, UK, CA, AU, NZ; all devices
+  dorcelclub: "https://t.othsk5.com/358917/5063/0?po=6532&aff_sub5=SF_006OG000004lmDN", // Worldwide; best in FR, BE, DE, CH, US, UK; mobile and desktop
+  adulttime: "https://t.othsk5.com/358917/7582?aff_sub5=SF_006OG000004lmDN", // Worldwide; best in US, UK, CA, AU, NZ, DE, SE; all devices
+  playboytv: "https://t.othsk5.com/358917/8036?aff_sub5=SF_006OG000004lmDN", // Worldwide; best in US, UK, CA, AU, NZ; all devices
 };

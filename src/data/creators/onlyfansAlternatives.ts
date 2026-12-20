@@ -1,49 +1,7 @@
 import {
   CREATORS_LAST_UPDATED,
-  type CreatorPlatformId,
+  type CreatorAlternativesContent,
 } from "@/data/creators/platforms";
-import type {
-  CreatorBottomCta,
-  CreatorPageMeta,
-  CreatorStep,
-  CreatorVerdict,
-} from "@/data/creators/types";
-import type { SeoFaq } from "@/data/seo/seoTypes";
-
-export type CreatorMiniReview = {
-  platformId: CreatorPlatformId;
-  /** Heading after the rank number, for example "best overall". */
-  tagline: string;
-  paragraphs: string[];
-  chooseIf: string;
-};
-
-export type CreatorFitRow = {
-  need: string;
-  platformId: CreatorPlatformId;
-  why: string;
-};
-
-export type CreatorAlternativesContent = CreatorPageMeta & {
-  topPickId: CreatorPlatformId;
-  heroCta: string;
-  verdict: CreatorVerdict;
-  tableHeading: string;
-  miniReviewsHeading: string;
-  miniReviewsIntro: string;
-  miniReviews: CreatorMiniReview[];
-  signupIntro: string;
-  signupSteps: CreatorStep[];
-  billingNotes: string[];
-  prosConsIntro: string;
-  pros: string[];
-  cons: string[];
-  fitHeading: string;
-  fitIntro: string;
-  fitRows: CreatorFitRow[];
-  faqs: SeoFaq[];
-  bottomCta: CreatorBottomCta;
-};
 
 export const onlyfansAlternatives: CreatorAlternativesContent = {
   path: "/creators/onlyfans-alternatives",
@@ -70,6 +28,7 @@ export const onlyfansAlternatives: CreatorAlternativesContent = {
       "TheDateCompass may earn a commission if you sign up through the links on this page. Ratings are editorial opinions, not measured scores, and we do not publish prices because creators set and change them.",
     ],
   },
+  itemListName: "Best OnlyFans alternatives",
   tableHeading: "Quick comparison",
   miniReviewsHeading: "The 5 best OnlyFans alternatives, ranked",
   miniReviewsIntro:
@@ -192,6 +151,7 @@ export const onlyfansAlternatives: CreatorAlternativesContent = {
       why: "German interface and support, focused on the DACH region.",
     },
   ],
+  faqTitle: "OnlyFans alternatives: common questions",
   faqs: [
     {
       question: "What is the best OnlyFans alternative in 2027?",

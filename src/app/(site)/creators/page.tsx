@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import CreatorHubPage from "@/components/creators/CreatorHubPage";
+import SiloHubPage from "@/components/silo/SiloHubPage";
 import { creatorsHub } from "@/data/creators/hub";
-import { buildCreatorMetadata } from "@/lib/creatorsMetadata";
+import { creatorsSilo } from "@/data/creators/platforms";
+import { buildSiloMetadata } from "@/lib/siloMetadata";
 
-export const metadata: Metadata = buildCreatorMetadata(creatorsHub, "website");
+export const metadata: Metadata = buildSiloMetadata(creatorsHub, "website");
 
 export default function CreatorsHubRoute() {
-  return <CreatorHubPage hub={creatorsHub} />;
+  return <SiloHubPage silo={creatorsSilo} hub={creatorsHub} />;
 }

@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import CreatorCta from "@/components/creators/CreatorCta";
-import CreatorDeviceNote from "@/components/creators/CreatorDeviceNote";
-import {
-  CREATOR_REGION_FILTERS,
-  type CreatorPlatform,
-  type CreatorRegion,
-} from "@/data/creators/platforms";
+import SiloAvailabilityNote from "@/components/silo/SiloAvailabilityNote";
+import SiloCta from "@/components/silo/SiloCta";
+import type {
+  SiloPlatform,
+  SiloRegionFilter,
+  SiloResolvedNote,
+} from "@/data/silo/types";
 
-type FilterId = "all" | CreatorRegion;
+/** Id of the filter that shows every platform. */
+const ALL_REGIONS = "all";
 
-export type CreatorHubCard = Pick<
-  CreatorPlatform,
+export type SiloHubCard = Pick<
+  SiloPlatform,
   | "id"
   | "name"
   | "goHref"
@@ -24,21 +25,33 @@ export type CreatorHubCard = Pick<
   | "geoPills"
   | "regions"
   | "summary"
-  | "deviceLimit"
 > & {
   /** hreflang for the detail link when it leaves English. */
   detailLang?: string;
+  /** Pill and note for a platform that only takes some visitors. */
+  notePill?: string;
+  note?: SiloResolvedNote;
 };
 
 /**
  * Region filter plus one card per platform. Every card is in the server
  * HTML; the filter only hides the ones outside the chosen region.
  */
-export default function CreatorHubFilter({ cards }: { cards: CreatorHubCard[] }) {
-  const [active, setActive] = useState<FilterId>("all");
+export default function SiloHubFilter({
+  cards,
+  filters,
+  cardPlacement,
+  fallbackPlacement,
+}: {
+  cards: SiloHubCard[];
+  filters: SiloRegionFilter[];
+  cardPlacement: string;
+  fallbackPlacement: string;
+}) {
+  const [active, setActive] = useState(ALL_REGIONS);
 
-  const matches = (card: CreatorHubCard) =>
-    active === "all" || card.regions.includes(active);
+  const matches = (card: SiloHubCard) =>
+    active === ALL_REGIONS || card.regions.includes(active);
   const shown = cards.filter(matches).length;
 
   return (
@@ -48,7 +61,7 @@ export default function CreatorHubFilter({ cards }: { cards: CreatorHubCard[] })
         aria-label="Filter platforms by region"
         className="flex flex-wrap gap-2"
       >
-        {CREATOR_REGION_FILTERS.map((filter) => {
+        {filters.map((filter) => {
           const pressed = filter.id === active;
           return (
             <button
@@ -100,9 +113,9 @@ export default function CreatorHubFilter({ cards }: { cards: CreatorHubCard[] })
                   {pill}
                 </li>
               ))}
-              {card.deviceLimit ? (
+              {card.notePill ? (
                 <li className="rounded-full border border-amber-300/50 bg-amber-300/10 px-2.5 py-0.5 text-[0.7rem] font-semibold text-amber-200">
-                  {card.deviceLimit.pill}
+                  {card.notePill}
                 </li>
               ) : null}
             </ul>
@@ -111,17 +124,21 @@ export default function CreatorHubFilter({ cards }: { cards: CreatorHubCard[] })
               {card.summary}
             </p>
 
-            <CreatorDeviceNote platform={card} className="mt-3" />
+            <SiloAvailabilityNote
+              note={card.note}
+              placement={fallbackPlacement}
+              className="mt-3"
+            />
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <CreatorCta
+              <SiloCta
                 href={card.goHref}
                 offerName={card.name}
-                placement="creators_card"
+                placement={cardPlacement}
                 variant="small"
               >
                 Visit {card.name}
-              </CreatorCta>
+              </SiloCta>
               <Link
                 href={card.detailHref}
                 hrefLang={card.detailLang}

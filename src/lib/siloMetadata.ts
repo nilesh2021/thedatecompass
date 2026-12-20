@@ -1,32 +1,36 @@
 import type { Metadata } from "next";
-import type { CreatorPageMeta } from "@/data/creators/types";
+import type { SiloLocale, SiloPageMeta } from "@/data/silo/types";
 import { SITE_URL } from "@/lib/sitemap";
 
 const OG_IMAGE = `${SITE_URL}/images/og/default.jpg`;
 
-export function creatorPageUrl(path: string): string {
+/** hreflang regions for pages written in a language other than English. */
+const HREFLANG_REGIONS: Partial<Record<SiloLocale, string[]>> = {
+  de: ["de-DE", "de-AT", "de-CH"],
+  fr: ["fr-FR", "fr-BE", "fr-CH"],
+};
+
+export function siloPageUrl(path: string): string {
   return `${SITE_URL}${path}`;
 }
 
-/** Title, description, canonical and OpenGraph for a /creators page. */
-export function buildCreatorMetadata(
-  page: CreatorPageMeta,
+/** Title, description, canonical and OpenGraph for a review silo page. */
+export function buildSiloMetadata(
+  page: SiloPageMeta,
   type: "website" | "article",
 ): Metadata {
-  const url = creatorPageUrl(page.path);
-  const german = page.locale === "de";
+  const url = siloPageUrl(page.path);
+  const regions = HREFLANG_REGIONS[page.locale];
 
   return {
     title: { absolute: page.title },
     description: page.metaDescription,
     alternates: {
       canonical: url,
-      ...(german
+      ...(regions
         ? {
             languages: {
-              "de-DE": url,
-              "de-AT": url,
-              "de-CH": url,
+              ...Object.fromEntries(regions.map((region) => [region, url])),
               "x-default": url,
             },
           }

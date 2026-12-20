@@ -10,6 +10,8 @@ type AffiliateCtaProps = {
   placement: string;
   offerName: string;
   country?: string;
+  /** Page slug for aff_sub3; defaults to the current pathname. */
+  page?: string;
   className?: string;
   children: ReactNode;
   target?: string;
@@ -24,6 +26,7 @@ export default function AffiliateCta({
   placement,
   offerName,
   country,
+  page,
   className,
   children,
   target = "_blank",
@@ -34,6 +37,7 @@ export default function AffiliateCta({
       placement={placement}
       offerName={offerName}
       country={country}
+      page={page}
       target={target}
       rel={REL}
       className={className}

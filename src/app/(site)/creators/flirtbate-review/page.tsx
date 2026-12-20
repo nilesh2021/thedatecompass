@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import CreatorReviewPage from "@/components/creators/CreatorReviewPage";
-import { creatorLabelsEn } from "@/data/creators/labels";
+import SiloReviewPage from "@/components/silo/SiloReviewPage";
+import { creatorsSilo } from "@/data/creators/platforms";
 import { flirtbateReview } from "@/data/creators/reviews";
-import { buildCreatorMetadata } from "@/lib/creatorsMetadata";
+import { buildSiloMetadata } from "@/lib/siloMetadata";
 
-export const metadata: Metadata = buildCreatorMetadata(
-  flirtbateReview,
-  "article",
-);
+export const metadata: Metadata = buildSiloMetadata(flirtbateReview, "article");
 
 export default function FlirtbateReviewRoute() {
-  return <CreatorReviewPage review={flirtbateReview} labels={creatorLabelsEn} />;
+  return <SiloReviewPage silo={creatorsSilo} review={flirtbateReview} />;
 }

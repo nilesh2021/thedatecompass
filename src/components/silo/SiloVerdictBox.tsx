@@ -1,18 +1,15 @@
 import Link from "next/link";
-import CreatorCta from "@/components/creators/CreatorCta";
-import CreatorDeviceNote from "@/components/creators/CreatorDeviceNote";
+import SiloAvailabilityNote from "@/components/silo/SiloAvailabilityNote";
+import SiloCta from "@/components/silo/SiloCta";
 import { seoLinkClass } from "@/components/seo/SeoArticleChrome";
-import {
-  formatCreatorRating,
-  type CreatorPlatform,
-} from "@/data/creators/platforms";
-import type { CreatorLabels } from "@/data/creators/types";
+import { formatSiloRating, resolveSiloNote } from "@/data/silo/helpers";
+import type { SiloConfig, SiloLabels, SiloPlatform } from "@/data/silo/types";
 
-export function CreatorDisclosure({
+export function SiloDisclosure({
   labels,
   className = "",
 }: {
-  labels: CreatorLabels;
+  labels: SiloLabels;
   className?: string;
 }) {
   return (
@@ -25,17 +22,17 @@ export function CreatorDisclosure({
   );
 }
 
-export function CreatorRatingBadge({
+export function SiloRatingBadge({
   rating,
   labels,
 }: {
   rating: number;
-  labels: CreatorLabels;
+  labels: SiloLabels;
 }) {
   return (
     <div className="shrink-0 rounded-2xl border border-[#ff2d87]/40 bg-[#ff2d87]/10 px-3 py-2 text-center sm:px-4 sm:py-3">
       <p className="text-2xl font-extrabold leading-none text-white sm:text-3xl">
-        {formatCreatorRating(rating, labels.locale)}
+        {formatSiloRating(rating, labels.locale)}
         <span className="text-sm font-semibold text-white/55 sm:text-base">
           /5
         </span>
@@ -47,15 +44,15 @@ export function CreatorRatingBadge({
   );
 }
 
-export function CreatorGeoPills({
+export function SiloGeoPills({
   pills,
   label,
-  devicePill,
+  notePill,
 }: {
   pills: string[];
   label?: string;
-  /** Device restriction, highlighted after the GEO pills. */
-  devicePill?: string;
+  /** Device or country restriction, highlighted after the GEO pills. */
+  notePill?: string;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -77,9 +74,9 @@ export function CreatorGeoPills({
             {pill}
           </li>
         ))}
-        {devicePill ? (
+        {notePill ? (
           <li className="rounded-full border border-amber-300/50 bg-amber-300/10 px-2.5 py-0.5 text-[0.7rem] font-semibold text-amber-200">
-            {devicePill}
+            {notePill}
           </li>
         ) : null}
       </ul>
@@ -89,25 +86,44 @@ export function CreatorGeoPills({
 
 /**
  * Above-the-fold summary: one-line verdict, rating badge, GEO pills and the
- * primary CTA (placement creators_hero). Everything above the button is kept
- * short so the button stays on screen on a phone, clear of the cookie banner.
+ * primary CTA (the silo's hero placement). Everything above the button is
+ * kept short so the button stays on screen on a phone, clear of the cookie
+ * banner.
  */
-export default function CreatorVerdictBox({
+export default function SiloVerdictBox({
+  silo,
   platform,
   labels,
   headline,
   ctaLabel,
   fallbackCountry,
   topPick,
+  secondary,
 }: {
-  platform: CreatorPlatform;
-  labels: CreatorLabels;
+  silo: SiloConfig;
+  platform: SiloPlatform;
+  labels: SiloLabels;
   headline: string;
   ctaLabel: string;
   fallbackCountry?: string;
   /** Shown after the heading on pages that cover several platforms. */
   topPick?: string;
+  /** Second platform with its own CTA, on head-to-head pages. */
+  secondary?: { platform: SiloPlatform; ctaLabel: string };
 }) {
+  const cta = (
+    <SiloCta
+      href={platform.goHref}
+      offerName={platform.name}
+      placement={silo.placements.hero}
+      fallbackCountry={fallbackCountry}
+      variant={secondary ? "pairPrimary" : "primary"}
+      className={secondary ? "" : "w-full shrink-0 sm:w-auto"}
+    >
+      {ctaLabel}
+    </SiloCta>
+  );
+
   return (
     <section
       id="quick-verdict"
@@ -122,37 +138,54 @@ export default function CreatorVerdictBox({
           {labels.quickVerdict}
           {topPick ? `: ${topPick}` : ""}
         </h2>
-        <CreatorRatingBadge rating={platform.rating} labels={labels} />
+        <SiloRatingBadge rating={platform.rating} labels={labels} />
       </div>
-      <p className="mt-2 text-sm leading-6 text-white/85 sm:text-base sm:leading-relaxed">
+      <p className="mt-2 text-sm leading-5 text-white/85 sm:text-base sm:leading-relaxed">
         {headline}
       </p>
 
       <div className="mt-3 sm:mt-4">
-        <CreatorGeoPills
+        <SiloGeoPills
           pills={platform.geoPills}
           label={labels.availableIn}
-          devicePill={platform.deviceLimit?.pill}
+          notePill={platform.availabilityNote?.pill}
         />
       </div>
 
       <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
-        <CreatorCta
-          href={platform.goHref}
-          offerName={platform.name}
-          placement="creators_hero"
-          fallbackCountry={fallbackCountry}
-          className="w-full shrink-0 sm:w-auto"
-        >
-          {ctaLabel}
-        </CreatorCta>
+        {secondary ? (
+          // Side by side even on phones, so both stay above the fold.
+          <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:gap-3">
+            {cta}
+            <SiloCta
+              href={secondary.platform.goHref}
+              offerName={secondary.platform.name}
+              placement={silo.placements.hero}
+              fallbackCountry={fallbackCountry}
+              variant="pairOutline"
+            >
+              {secondary.ctaLabel}
+            </SiloCta>
+          </div>
+        ) : (
+          cta
+        )}
         {/* Directly under the button on phones, full width below it on desktop. */}
-        <CreatorDeviceNote
-          platform={platform}
+        <SiloAvailabilityNote
+          note={resolveSiloNote(silo, platform)}
+          placement={silo.placements.fallback}
           fallbackCountry={fallbackCountry}
           className="sm:order-last sm:w-full"
         />
-        <CreatorDisclosure labels={labels} className="sm:min-w-0 sm:flex-1" />
+        {secondary ? (
+          <SiloAvailabilityNote
+            note={resolveSiloNote(silo, secondary.platform)}
+            placement={silo.placements.fallback}
+            fallbackCountry={fallbackCountry}
+            className="sm:order-last sm:w-full"
+          />
+        ) : null}
+        <SiloDisclosure labels={labels} className="sm:min-w-0 sm:flex-1" />
       </div>
     </section>
   );

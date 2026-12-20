@@ -1,17 +1,23 @@
-// Checks the six /creators pages on a running production server:
-// metadata, JSON-LD, internal links, /go/ CTAs, silo cross-links, header and
-// footer wiring, sitemap entries and SafeSearch-clean copy.
+// Checks the pages of one review silo (/creators or /streaming) on a running
+// production server: metadata, JSON-LD, internal links, /go/ CTAs and their
+// redirects, silo cross-links, header and footer wiring, sitemap entries and
+// SafeSearch-clean copy.
 // Usage: npm run build && npm run start, then
-//        node scripts/verify-creators.mjs [baseUrl]
+//        node scripts/verify-silo.mjs <creators|streaming> [baseUrl] [--lastmod-today]
+// --lastmod-today also requires every sitemap entry to be dated today.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const base = process.argv[2] ?? "http://localhost:3000";
+const args = process.argv.slice(2);
+const flags = new Set(args.filter((arg) => arg.startsWith("--")));
+const [siloName, base = "http://localhost:3000"] = args.filter(
+  (arg) => !arg.startsWith("--"),
+);
 const SITE = "https://www.thedatecompass.com";
 // Middleware forces https; mimic the production proxy header.
 const init = { redirect: "manual", headers: { "x-forwarded-proto": "https" } };
 
-const PAGES = [
+const CREATORS_PAGES = [
   {
     path: "/creators",
     lang: "en",
@@ -20,7 +26,7 @@ const PAGES = [
     types: ["BreadcrumbList", "FAQPage", "ItemList"],
     heroSlug: "fanvue",
     breadcrumbs: 2,
-    iosNote: true,
+    note: true,
   },
   {
     path: "/creators/onlyfans-alternatives",
@@ -30,7 +36,7 @@ const PAGES = [
     types: ["BreadcrumbList", "FAQPage", "ItemList"],
     heroSlug: "fanvue",
     breadcrumbs: 3,
-    iosNote: true,
+    note: true,
   },
   {
     path: "/creators/fanvue-review",
@@ -58,8 +64,8 @@ const PAGES = [
     types: ["BreadcrumbList", "FAQPage", "Review"],
     heroSlug: "flirtbate",
     breadcrumbs: 3,
-    iosNote: true,
-    iosNoteInHero: true,
+    note: true,
+    noteInHero: true,
   },
   {
     path: "/creators/4based-erfahrungen",
@@ -73,22 +79,115 @@ const PAGES = [
   },
 ];
 
-const GO_SLUGS = ["fanvue", "sexpanther", "flirtbate", "4based", "mymfans"];
-const CREATOR_PLACEMENTS = [
-  "creators_hero",
-  "creators_table",
-  "creators_card",
-  "creators_end",
-  "creators_fallback",
+const STREAMING_PAGES = [
+  {
+    path: "/streaming",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "Best Premium Streaming & Membership Platforms (2027 Guide)",
+    types: ["BreadcrumbList", "FAQPage", "ItemList"],
+    heroSlug: "adulttime",
+    breadcrumbs: 2,
+    note: true,
+  },
+  {
+    path: "/streaming/bellesa-plus-vs-adulttime",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "BellesaPlus vs AdultTime (2027): Pricing, Library & Which Is Worth It?",
+    types: ["BreadcrumbList", "FAQPage"],
+    heroSlug: "adulttime",
+    // Both platforms need a CTA in the verdict box and in the bottom box.
+    versusSlugs: ["adulttime", "bellesaplus"],
+    // The path-derived slug is 35 characters; aff_sub3 allows 32.
+    pageSlug: "streaming-bellesa-vs-adulttime",
+    breadcrumbs: 3,
+    note: true,
+  },
+  {
+    path: "/streaming/bellesa-plus-review",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "BellesaPlus Review 2027: Pricing, Features & Is It Worth It?",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "bellesaplus",
+    breadcrumbs: 3,
+    note: true,
+    noteInHero: true,
+  },
+  {
+    path: "/streaming/adulttime-review",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "AdultTime Review 2027: Membership Plans, Catalog & Pros/Cons",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "adulttime",
+    breadcrumbs: 3,
+  },
+  {
+    path: "/streaming/playboytv-review",
+    lang: "en",
+    ogLocale: "en_US",
+    title: "PlayboyTV Review 2027: Streaming Plans, Features & Billing Guide",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "playboytv",
+    breadcrumbs: 3,
+  },
+  {
+    path: "/streaming/dorcel-club-avis",
+    lang: "fr",
+    ogLocale: "fr_FR",
+    title: "Dorcel Club Avis 2027 : Prix, Abonnement, Fiabilité et Alternatives (FR/BE/CH)",
+    types: ["BreadcrumbList", "FAQPage", "Review"],
+    heroSlug: "dorcelclub",
+    heroCountry: "france",
+    breadcrumbs: 3,
+  },
 ];
-// Flirtbate only takes iOS mobile visitors; wherever it has a CTA card the
-// page must say so and offer one of these platforms instead.
-const IOS_NOTE = "Flirtbate is iOS mobile only (US, UK, CA, AU, BR).";
-const IOS_FALLBACK_SLUGS = ["fanvue", "sexpanther"];
+
+// `note`: a platform that only takes some visitors. Wherever it has a CTA
+// card (pages flagged `note`) the page must say so and link to a fallback.
+const SILOS = {
+  creators: {
+    hub: "/creators",
+    pages: CREATORS_PAGES,
+    goSlugs: ["fanvue", "sexpanther", "flirtbate", "4based", "mymfans"],
+    placementPrefix: "creators_",
+    note: {
+      text: "Flirtbate is iOS mobile only (US, UK, CA, AU, BR).",
+      fallbackSlugs: ["fanvue", "sexpanther"],
+    },
+  },
+  streaming: {
+    hub: "/streaming",
+    pages: STREAMING_PAGES,
+    goSlugs: ["adulttime", "bellesaplus", "dorcelclub", "playboytv"],
+    placementPrefix: "streaming_",
+    note: {
+      text: "BellesaPlus is available in the US, UK, CA, AU and NZ only.",
+      fallbackSlugs: ["adulttime", "dorcelclub"],
+    },
+  },
+};
+
+const silo = SILOS[siloName];
+if (!silo) {
+  console.error(`usage: node scripts/verify-silo.mjs <${Object.keys(SILOS).join("|")}> [baseUrl] [--lastmod-today]`);
+  process.exit(2);
+}
+const PAGES = silo.pages;
+const GO_SLUGS = silo.goSlugs;
+const PLACEMENTS = ["hero", "table", "card", "end", "fallback"].map(
+  (name) => `${silo.placementPrefix}${name}`,
+);
+const FALLBACK_PLACEMENT = `${silo.placementPrefix}fallback`;
+// Where /go/ sends a slug whose partner URL is still a placeholder.
+const PLACEHOLDER_PATH = "/creators";
 const AFFILIATE_SITE_SUB = "thedatecompass";
 const DESC_MIN = 120;
 const DESC_MAX = 155;
 const VERDICT_LINE_MAX = 80;
+const HERO_PILLS_MAX = 6;
 
 // Explicit terms that must not appear as whole words in silo copy. Brand
 // names such as SextPanther pass because the match is whole-word only.
@@ -97,6 +196,11 @@ const BLOCKLIST = [
   "nude", "nudes", "naked", "nackt", "xxx", "nsfw", "erotic", "erotik",
   "erotisch", "fetish", "fetisch", "kink", "kinky", "horny", "hookup",
   "hookups", "escort", "escorts", "camgirl", "camgirls", "explicit",
+  "adult", "adults", "hardcore", "softcore", "uncensored",
+  // French
+  "sexe", "sexuel", "sexuelle", "sexuels", "sexuelles", "pornographie",
+  "pornographique", "érotique", "érotiques", "adulte", "adultes", "nu",
+  "nue", "nus", "nues", "coquin", "coquine", "libertin", "libertine",
 ];
 const BLOCK_RE = new RegExp(
   `(?<![\\p{L}\\p{N}])(${BLOCKLIST.join("|")})(?![\\p{L}\\p{N}])`,
@@ -257,8 +361,8 @@ for (const { spec, html } of pages) {
   });
   if (crumbs.length && crumbs[0].item !== SITE) fail(where, "first breadcrumb is not the home page");
   if (crumbs.length && crumbs.at(-1).item !== url) fail(where, "last breadcrumb is not this page");
-  if (spec.breadcrumbs === 3 && crumbs[1]?.item !== `${SITE}/creators`) {
-    fail(where, "second breadcrumb is not /creators");
+  if (spec.breadcrumbs === 3 && crumbs[1]?.item !== `${SITE}${silo.hub}`) {
+    fail(where, `second breadcrumb is not ${silo.hub}`);
   }
 
   const questions = byType("FAQPage")[0]?.mainEntity ?? [];
@@ -291,7 +395,7 @@ for (const { spec, html } of pages) {
       fail(where, "Review rating is malformed");
     }
     // The badge must show the same score as the markup.
-    const shown = rating ? rating.ratingValue.toFixed(1).replace(".", spec.lang === "de" ? "," : ".") : "";
+    const shown = rating ? rating.ratingValue.toFixed(1).replace(".", spec.lang === "en" ? "." : ",") : "";
     if (shown && !mainText.includes(`${shown} /5`) && !mainText.includes(`${shown}/5`)) {
       fail(where, `rating ${shown}/5 not visible`);
     }
@@ -299,7 +403,7 @@ for (const { spec, html } of pages) {
 
   const list = byType("ItemList")[0]?.itemListElement;
   if (list) {
-    if (list.length !== 5) fail(where, `ItemList has ${list.length} items`);
+    if (list.length !== GO_SLUGS.length) fail(where, `ItemList has ${list.length} items`);
     list.forEach((item, index) => {
       if (item.position !== index + 1 || !item.name || !String(item.url).startsWith(SITE)) {
         fail(where, `ItemList item ${index + 1} is malformed`);
@@ -323,10 +427,11 @@ for (const { spec, html } of pages) {
       const target = new URL(href, SITE);
       const slug = target.pathname.slice("/go/".length);
       if (!GO_SLUGS.includes(slug)) fail(where, `unexpected /go/ slug "${slug}"`);
-      if (!CREATOR_PLACEMENTS.includes(target.searchParams.get("placement"))) {
-        fail(where, `${href} has no creators_* placement`);
+      if (!PLACEMENTS.includes(target.searchParams.get("placement"))) {
+        fail(where, `${href} has no ${silo.placementPrefix}* placement`);
       }
-      const expectedPage = spec.path.slice(1).replace(/\//g, "-");
+      const expectedPage = spec.pageSlug ?? spec.path.slice(1).replace(/\//g, "-");
+      if (expectedPage.length > 32) fail(where, `page slug "${expectedPage}" is longer than 32 characters`);
       if (target.searchParams.get("page") !== expectedPage) {
         fail(where, `${href} has page="${target.searchParams.get("page")}"`);
       }
@@ -337,7 +442,7 @@ for (const { spec, html } of pages) {
     linkedPaths.add(path);
     if (!internalLinks.has(path)) internalLinks.set(path, where);
     const fragment = href.split("#")[1];
-    if (fragment && path.startsWith("/creators")) {
+    if (fragment && path.startsWith(silo.hub)) {
       const key = `${path}#${fragment}`;
       if (!fragmentLinks.has(key)) fragmentLinks.set(key, where);
     }
@@ -358,7 +463,7 @@ for (const { spec, html } of pages) {
     fail(where, `verdict box has no /go/${spec.heroSlug} CTA`);
   } else {
     const params = new URL(heroHref, SITE).searchParams;
-    if (params.get("placement") !== "creators_hero") fail(where, `hero CTA is ${heroHref}`);
+    if (params.get("placement") !== `${silo.placementPrefix}hero`) fail(where, `hero CTA is ${heroHref}`);
     if (spec.heroCountry && params.get("country") !== spec.heroCountry) {
       fail(where, `hero CTA country is "${params.get("country")}"`);
     }
@@ -374,34 +479,84 @@ for (const { spec, html } of pages) {
   else if (verdictLine.length > VERDICT_LINE_MAX) {
     fail(where, `verdict line is ${verdictLine.length} chars (max ${VERDICT_LINE_MAX})`);
   }
+  // So do GEO pills that wrap onto a second row.
+  const pillCount =
+    (verdictBox.match(/rounded-full border border-white\/15/g) ?? []).length +
+    (verdictBox.match(/rounded-full border border-amber-300\/50/g) ?? []).length;
+  if (pillCount > HERO_PILLS_MAX) {
+    fail(where, `verdict box shows ${pillCount} pills (max ${HERO_PILLS_MAX})`);
+  }
 
-  // ---- Flirtbate iOS-only note with a fallback link ----
-  if (spec.iosNote) {
-    if (!mainText.includes(IOS_NOTE)) fail(where, "Flirtbate iOS-only note is missing");
-    const scope = spec.iosNoteInHero ? verdictBox : main;
-    if (spec.iosNoteInHero && !visibleText(verdictBox).includes(IOS_NOTE)) {
-      fail(where, "Flirtbate iOS-only note is not in the verdict box");
+  // ---- Head-to-head pages: a CTA for both platforms, top and bottom ----
+  if (spec.versusSlugs) {
+    const bottomBox =
+      main.match(/<section aria-labelledby="bottom-cta-heading"[\s\S]*?<\/section>/)?.[0] ?? "";
+    for (const [label, box, placement] of [
+      ["verdict box", verdictBox, "hero"],
+      ["bottom CTA box", bottomBox, "end"],
+    ]) {
+      const targets = (box.match(/<a\b[^>]*>/g) ?? []).map(
+        (tag) => new URL(attr(tag, "href"), SITE),
+      );
+      for (const slug of spec.versusSlugs) {
+        const found = targets.some(
+          (target) =>
+            target.pathname === `/go/${slug}` &&
+            target.searchParams.get("placement") === `${silo.placementPrefix}${placement}`,
+        );
+        if (!found) fail(where, `${label} has no /go/${slug} CTA`);
+      }
+    }
+    // The side-by-side table sits in the hero, before any other section.
+    const hero = main.slice(0, main.indexOf("</section>", main.indexOf("</section>") + 1));
+    if (!/<table\b/.test(hero)) fail(where, "no side-by-side table in the hero");
+  }
+
+  // ---- Availability note with a fallback link ----
+  if (spec.note) {
+    if (!mainText.includes(silo.note.text)) fail(where, `note is missing: "${silo.note.text}"`);
+    const scope = spec.noteInHero ? verdictBox : main;
+    if (spec.noteInHero && !visibleText(verdictBox).includes(silo.note.text)) {
+      fail(where, "availability note is not in the verdict box");
     }
     const hasFallback = (scope.match(/<a\b[^>]*>/g) ?? [])
       .map((tag) => new URL(attr(tag, "href"), SITE))
       .some(
         (target) =>
-          target.searchParams.get("placement") === "creators_fallback" &&
-          IOS_FALLBACK_SLUGS.includes(target.pathname.slice("/go/".length)),
+          target.searchParams.get("placement") === FALLBACK_PLACEMENT &&
+          silo.note.fallbackSlugs.includes(target.pathname.slice("/go/".length)),
       );
-    if (!hasFallback) fail(where, "iOS-only note has no fallback link to Fanvue or SextPanther");
+    if (!hasFallback) {
+      fail(where, `availability note has no fallback link to ${silo.note.fallbackSlugs.join(" or ")}`);
+    }
+  }
+
+  // ---- Hub: every platform in the comparison table and in a card ----
+  if (spec.path === silo.hub) {
+    const targets = anchors.map((tag) => new URL(attr(tag, "href") || "/", SITE));
+    for (const slug of GO_SLUGS) {
+      for (const placement of ["table", "card"]) {
+        const found = targets.some(
+          (target) =>
+            target.pathname === `/go/${slug}` &&
+            target.searchParams.get("placement") === `${silo.placementPrefix}${placement}`,
+        );
+        if (!found) fail(where, `hub has no ${placement} CTA for /go/${slug}`);
+      }
+    }
+    if ((main.match(/aria-pressed=/g) ?? []).length < 3) fail(where, "hub has no region filter");
   }
 
   // ---- Header and footer wiring ----
   const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
   if (!header) fail(where, "no <header>");
-  if (header.includes("/creators")) fail(where, "header links to /creators");
+  if (header.includes(silo.hub)) fail(where, `header links to ${silo.hub}`);
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
   const footerLinks = (footer.match(/<a\b[^>]*>/g) ?? [])
     .map((tag) => attr(tag, "href"))
-    .filter((href) => href.startsWith("/creators"));
-  if (footerLinks.length !== 1 || footerLinks[0] !== "/creators") {
-    fail(where, `footer /creators links: ${JSON.stringify(footerLinks)}`);
+    .filter((href) => href.startsWith(silo.hub));
+  if (footerLinks.length !== 1 || footerLinks[0] !== silo.hub) {
+    fail(where, `footer ${silo.hub} links: ${JSON.stringify(footerLinks)}`);
   }
 
   // ---- SafeSearch-clean copy ----
@@ -450,7 +605,7 @@ for (const [href, from] of goLinks) {
   const clicked = new URL(href, SITE);
   const slug = clicked.pathname.slice("/go/".length);
   const outbound = new URL(location, SITE);
-  if (outbound.pathname === "/creators") {
+  if (outbound.origin === SITE && outbound.pathname === PLACEHOLDER_PATH) {
     placeholderSlugs.add(slug);
     continue;
   }
@@ -489,7 +644,7 @@ for (const slug of GO_SLUGS) {
 }
 if (placeholderSlugs.size) {
   warnings.push(
-    `placeholder destinations still redirect to /creators: ${[...placeholderSlugs].sort().join(", ")}`,
+    `placeholder destinations still redirect to ${PLACEHOLDER_PATH}: ${[...placeholderSlugs].sort().join(", ")}`,
   );
 }
 
@@ -511,14 +666,17 @@ for (const spec of PAGES) {
     continue;
   }
   const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? "";
-  if (!today.has(lastmod.slice(0, 10))) {
+  const modified = Date.parse(lastmod);
+  if (Number.isNaN(modified) || modified > now.getTime() + 86_400_000) {
+    fail("sitemap", `${spec.path} lastmod is "${lastmod}"`);
+  } else if (flags.has("--lastmod-today") && !today.has(lastmod.slice(0, 10))) {
     fail("sitemap", `${spec.path} lastmod is "${lastmod}", expected today (${[...today].join(" or ")})`);
   }
 }
 
 // ---- Source scan -----------------------------------------------------------
 
-for (const dir of ["src/data/creators", "src/components/creators"]) {
+for (const dir of [`src/data/${siloName}`, "src/components/silo"]) {
   for (const file of walk(join(process.cwd(), dir))) {
     const hits = [
       ...new Set([...readFileSync(file, "utf8").matchAll(BLOCK_RE)].map((m) => m[1].toLowerCase())),

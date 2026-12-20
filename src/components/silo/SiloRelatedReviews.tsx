@@ -1,30 +1,31 @@
 import Link from "next/link";
 import { seoLinkClass } from "@/components/seo/SeoArticleChrome";
-import { creatorSiloPages } from "@/data/creators/platforms";
-import type { CreatorLabels } from "@/data/creators/types";
+import { siloPageCopy } from "@/data/silo/helpers";
+import type { SiloConfig, SiloLabels } from "@/data/silo/types";
 
 /**
- * "Related Creator Reviews": links from the current page to the other five
- * pages of the /creators silo.
+ * "Related ... Reviews": links from the current page to the other pages of
+ * the same silo.
  */
-export default function CreatorRelatedReviews({
+export default function SiloRelatedReviews({
+  silo,
   currentPath,
   labels,
 }: {
+  silo: SiloConfig;
   currentPath: string;
-  labels: CreatorLabels;
+  labels: SiloLabels;
 }) {
-  const german = labels.locale === "de";
-  const pages = creatorSiloPages.filter((page) => page.path !== currentPath);
+  const pages = silo.pages.filter((page) => page.path !== currentPath);
 
   return (
     <section
-      aria-labelledby="related-creator-reviews-heading"
+      aria-labelledby="related-reviews-heading"
       className="border-t border-white/10 px-6 py-12 sm:px-8 lg:px-12"
     >
       <div className="mx-auto max-w-3xl">
         <h2
-          id="related-creator-reviews-heading"
+          id="related-reviews-heading"
           className="font-serif text-2xl font-bold text-white"
         >
           {labels.relatedHeading}
@@ -32,7 +33,7 @@ export default function CreatorRelatedReviews({
         <p className="mt-2 text-sm text-white/55">{labels.relatedIntro}</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {pages.map((page) => {
-            const copy = german ? page.de : page;
+            const copy = siloPageCopy(page, labels.locale);
             return (
               <li
                 key={page.path}

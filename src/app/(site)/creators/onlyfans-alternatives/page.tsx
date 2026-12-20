@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import CreatorAlternativesPage from "@/components/creators/CreatorAlternativesPage";
+import SiloAlternativesPage from "@/components/silo/SiloAlternativesPage";
 import { onlyfansAlternatives } from "@/data/creators/onlyfansAlternatives";
-import { buildCreatorMetadata } from "@/lib/creatorsMetadata";
+import { creatorsSilo } from "@/data/creators/platforms";
+import { buildSiloMetadata } from "@/lib/siloMetadata";
 
-export const metadata: Metadata = buildCreatorMetadata(
+export const metadata: Metadata = buildSiloMetadata(
   onlyfansAlternatives,
   "website",
 );
 
 export default function OnlyfansAlternativesRoute() {
-  return <CreatorAlternativesPage content={onlyfansAlternatives} />;
+  return (
+    <SiloAlternativesPage silo={creatorsSilo} content={onlyfansAlternatives} />
+  );
 }
