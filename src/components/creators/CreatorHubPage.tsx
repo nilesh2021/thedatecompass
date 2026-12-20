@@ -47,6 +47,7 @@ export default function CreatorHubPage({ hub }: { hub: CreatorHubContent }) {
       geoPills: platform.geoPills,
       regions: platform.regions,
       summary: platform.summary,
+      deviceLimit: platform.deviceLimit,
       detailLang: detailLang === "en" ? undefined : detailLang,
     };
   });

@@ -70,7 +70,7 @@ export const creatorsHub: CreatorHubContent = {
     },
     {
       title: "Check your country",
-      text: "Fanvue and MYM.fans are open worldwide. The others are limited to the regions shown in the table.",
+      text: "Fanvue and MYM.fans are open worldwide. The others are limited to the regions shown in the table, and Flirtbate is iOS mobile only.",
     },
     {
       title: "Create a free account",
@@ -125,7 +125,7 @@ export const creatorsHub: CreatorHubContent = {
     {
       question: "Which platforms work in my country?",
       answer:
-        "Fanvue and MYM.fans are open worldwide. SextPanther covers the US, UK, Canada, Australia and the EU. Flirtbate covers the US, UK, Canada, Australia and Brazil. 4Based is for Germany, Austria and Switzerland. Use the region filter on this page to narrow the list.",
+        "Fanvue and MYM.fans are open worldwide. SextPanther covers the US, UK, Canada, Australia and the EU. Flirtbate covers the US, UK, Canada, Australia and Brazil, on iOS mobile only. 4Based is for Germany, Austria and Switzerland. Use the region filter on this page to narrow the list.",
     },
     {
       question: "How do billing and privacy work on fan subscription sites?",

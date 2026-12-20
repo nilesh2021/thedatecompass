@@ -276,13 +276,13 @@ export const flirtbateReview: CreatorReviewContent = {
   heroCta: "Visit Flirtbate",
   verdict: {
     headline:
-      "Our pick for live interactive sessions: real-time video, paid as you go.",
+      "Our pick for live sessions, paid as you go. iOS mobile only.",
     summary:
-      "Flirtbate is our pick for live interactive sessions. You connect with a creator in real time and pay as you go rather than by monthly membership. Check the rate shown before each session starts.",
+      "Flirtbate is our pick for live interactive sessions. You connect with a creator in real time and pay as you go rather than by monthly membership. It is iOS mobile only, so you need an iPhone. Check the rate shown before each session starts.",
     bestFor:
-      "Fans who want real-time video sessions with a creator rather than posts or text.",
+      "iPhone users who want real-time video sessions with a creator rather than posts or text.",
     notIdealFor:
-      "Fans on a fixed monthly budget, or anyone who prefers to browse content in their own time.",
+      "Anyone on desktop or Android, since Flirtbate is iOS mobile only. Also fans on a fixed monthly budget, or anyone who prefers to browse content in their own time.",
     detail: [
       "Flirtbate is a live platform. The product is time spent in a real-time session with a creator, not a feed you scroll later. That suits people who value interaction, and it means the cost depends directly on how long you stay.",
       AFFILIATE_NOTE,
@@ -306,8 +306,9 @@ export const flirtbateReview: CreatorReviewContent = {
     },
     { label: "Format", value: "Real-time video with chat alongside" },
     {
-      label: "Access",
-      value: "Web browser on desktop and mobile; a stable connection matters",
+      label: "Devices",
+      value:
+        "iOS mobile only (iPhone). Not available on desktop or Android; a stable connection matters",
     },
     { label: "Minimum age", value: "18+" },
     {
@@ -320,7 +321,7 @@ export const flirtbateReview: CreatorReviewContent = {
   signupSteps: [
     {
       title: "Create a free account",
-      text: "Sign up with an email address and confirm that you are 18 or older.",
+      text: "Sign up on your iPhone with an email address and confirm that you are 18 or older. Flirtbate is iOS mobile only, so signup does not work on desktop or Android.",
     },
     {
       title: "See who is online",
@@ -342,7 +343,7 @@ export const flirtbateReview: CreatorReviewContent = {
   billingNotes: [
     "Time-based billing moves fast. Decide how long you want to stay before you connect.",
     "See the provider's help pages for how charges appear on your statement and for the refund rules.",
-    "Live video uses your camera and microphone only if you allow it. Check your browser permissions.",
+    "Live video uses your camera and microphone only if you allow it. Check the permissions on your iPhone.",
     "Do not share personal contact details or payment details during a session.",
   ],
   pros: [
@@ -353,14 +354,14 @@ export const flirtbateReview: CreatorReviewContent = {
     "A simple format that is quick to understand",
   ],
   cons: [
+    "iOS mobile only: it does not work on desktop or Android",
     "Time-based billing adds up quickly",
     "Availability depends on who is online and on your time zone",
-    "Needs a stable connection for a good session",
     "There is no library of content to return to afterwards",
     "Not listed for most of continental Europe in our comparison",
   ],
   alternativesIntro:
-    "How Flirtbate compares with the other four platforms in our creator guide. It is the only one here centred on live sessions.",
+    "How Flirtbate compares with the other four platforms in our creator guide. It is the only one here centred on live sessions. On desktop or Android, look at Fanvue or SextPanther instead.",
   faqs: [
     {
       question: "What is Flirtbate?",
@@ -375,7 +376,7 @@ export const flirtbateReview: CreatorReviewContent = {
     {
       question: "Who is Flirtbate best for?",
       answer:
-        "It suits fans who want live interaction and are comfortable paying for time. If you prefer a fixed monthly cost, a fan subscription site such as Fanvue is easier to budget for.",
+        "It suits iPhone users who want live interaction and are comfortable paying for time. If you prefer a fixed monthly cost, a fan subscription site such as Fanvue is easier to budget for.",
     },
     {
       question: "Is Flirtbate legit?",
@@ -383,14 +384,14 @@ export const flirtbateReview: CreatorReviewContent = {
         "Flirtbate publishes terms of service and a privacy policy, and billing runs through its own checkout. Read both before adding funds, and check the rate before each session. TheDateCompass does not operate the platform and cannot vouch for individual creators.",
     },
     {
-      question: "Which countries can use Flirtbate?",
+      question: "Which countries and devices can use Flirtbate?",
       answer:
-        "In our comparison it is listed for the United States, the United Kingdom, Canada, Australia and Brazil. For Germany, Austria and Switzerland see 4Based, and for France see MYM.fans.",
+        "Flirtbate is iOS mobile only, so you need an iPhone. In our comparison it is listed for the United States, the United Kingdom, Canada, Australia and Brazil. On desktop or Android, Fanvue and SextPanther are the alternatives to look at. For Germany, Austria and Switzerland see 4Based, and for France see MYM.fans.",
     },
   ],
   bottomCta: {
     heading: "Ready to try Flirtbate?",
-    text: "Create a free account, see who is online and check the rate before you connect. 18+ only.",
+    text: "Create a free account on your iPhone, see who is online and check the rate before you connect. 18+ only.",
     button: "Visit Flirtbate",
   },
 };

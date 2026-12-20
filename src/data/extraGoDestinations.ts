@@ -16,11 +16,11 @@ export function isGoPlaceholder(destination: string): boolean {
 }
 
 export const extraGoDestinations: Record<string, string> = {
-  // Creator platforms (/creators silo). Replace each value with the
-  // CrakRevenue tracking URL for the offer ID in its name.
-  fanvue: "REPLACE_WITH_CRAKREVENUE_URL_10340", // Worldwide
-  sexpanther: "REPLACE_WITH_CRAKREVENUE_URL_9768", // US, UK, CA, AU, EU
-  flirtbate: "REPLACE_WITH_CRAKREVENUE_URL_10272", // US, UK, CA, AU, BR
-  "4based": "REPLACE_WITH_CRAKREVENUE_URL_10465", // DE, AT, CH
-  mymfans: "REPLACE_WITH_CRAKREVENUE_URL_9304", // Worldwide / FR / EU
+  // Creator platforms (/creators silo): CrakRevenue tracking URLs. /go/ keeps
+  // aff_sub5 and adds aff_sub2 (site), aff_sub3 (page) and aff_sub4 (placement).
+  fanvue: "https://t.othsk5.com/358917/10340/0?aff_sub5=SF_006OG000004lmDN", // Worldwide
+  sexpanther: "https://t.othsk5.com/358917/7127?aff_sub5=SF_006OG000004lmDN", // US, UK, CA, AU, EU
+  flirtbate: "https://t.othsk5.com/358917/7950?aff_sub5=SF_006OG000004lmDN", // iOS mobile only: US, UK, CA, AU, BR
+  "4based": "https://t.othsk5.com/358917/10465/0?aff_sub5=SF_006OG000004lmDN", // DE, AT, CH
+  mymfans: "https://t.othsk5.com/358917/9304/0?aff_sub5=SF_006OG000004lmDN", // Worldwide / FR / EU
 };

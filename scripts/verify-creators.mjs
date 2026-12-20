@@ -20,6 +20,7 @@ const PAGES = [
     types: ["BreadcrumbList", "FAQPage", "ItemList"],
     heroSlug: "fanvue",
     breadcrumbs: 2,
+    iosNote: true,
   },
   {
     path: "/creators/onlyfans-alternatives",
@@ -29,6 +30,7 @@ const PAGES = [
     types: ["BreadcrumbList", "FAQPage", "ItemList"],
     heroSlug: "fanvue",
     breadcrumbs: 3,
+    iosNote: true,
   },
   {
     path: "/creators/fanvue-review",
@@ -56,6 +58,8 @@ const PAGES = [
     types: ["BreadcrumbList", "FAQPage", "Review"],
     heroSlug: "flirtbate",
     breadcrumbs: 3,
+    iosNote: true,
+    iosNoteInHero: true,
   },
   {
     path: "/creators/4based-erfahrungen",
@@ -75,7 +79,13 @@ const CREATOR_PLACEMENTS = [
   "creators_table",
   "creators_card",
   "creators_end",
+  "creators_fallback",
 ];
+// Flirtbate only takes iOS mobile visitors; wherever it has a CTA card the
+// page must say so and offer one of these platforms instead.
+const IOS_NOTE = "Flirtbate is iOS mobile only (US, UK, CA, AU, BR).";
+const IOS_FALLBACK_SLUGS = ["fanvue", "sexpanther"];
+const AFFILIATE_SITE_SUB = "thedatecompass";
 const DESC_MIN = 120;
 const DESC_MAX = 155;
 const VERDICT_LINE_MAX = 80;
@@ -365,6 +375,23 @@ for (const { spec, html } of pages) {
     fail(where, `verdict line is ${verdictLine.length} chars (max ${VERDICT_LINE_MAX})`);
   }
 
+  // ---- Flirtbate iOS-only note with a fallback link ----
+  if (spec.iosNote) {
+    if (!mainText.includes(IOS_NOTE)) fail(where, "Flirtbate iOS-only note is missing");
+    const scope = spec.iosNoteInHero ? verdictBox : main;
+    if (spec.iosNoteInHero && !visibleText(verdictBox).includes(IOS_NOTE)) {
+      fail(where, "Flirtbate iOS-only note is not in the verdict box");
+    }
+    const hasFallback = (scope.match(/<a\b[^>]*>/g) ?? [])
+      .map((tag) => new URL(attr(tag, "href"), SITE))
+      .some(
+        (target) =>
+          target.searchParams.get("placement") === "creators_fallback" &&
+          IOS_FALLBACK_SLUGS.includes(target.pathname.slice("/go/".length)),
+      );
+    if (!hasFallback) fail(where, "iOS-only note has no fallback link to Fanvue or SextPanther");
+  }
+
   // ---- Header and footer wiring ----
   const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
   if (!header) fail(where, "no <header>");
@@ -403,6 +430,15 @@ for (const [key, from] of fragmentLinks) {
   if (html && !html.includes(`id="${fragment}"`)) fail(from, `link ${key} has no target element`);
 }
 
+// Partner URLs as configured, to compare each redirect against.
+const destinations = new Map(
+  [
+    ...readFileSync(join(process.cwd(), "src/data/extraGoDestinations.ts"), "utf8").matchAll(
+      /^\s*"?([a-z0-9-]+)"?:\s*"(https:\/\/[^"]+)"/gm,
+    ),
+  ].map((match) => [match[1], new URL(match[2])]),
+);
+
 const placeholderSlugs = new Set();
 for (const [href, from] of goLinks) {
   const res = await fetch(`${base}${href}`, init);
@@ -411,8 +447,40 @@ for (const [href, from] of goLinks) {
     fail(from, `${href} -> ${res.status} ${location}`);
     continue;
   }
-  const slug = new URL(href, SITE).pathname.slice("/go/".length);
-  if (new URL(location, SITE).pathname === "/creators") placeholderSlugs.add(slug);
+  const clicked = new URL(href, SITE);
+  const slug = clicked.pathname.slice("/go/".length);
+  const outbound = new URL(location, SITE);
+  if (outbound.pathname === "/creators") {
+    placeholderSlugs.add(slug);
+    continue;
+  }
+
+  // The redirect keeps the partner URL and its own parameters (aff_sub5) and
+  // adds the site, page and placement tags exactly once each.
+  const expected = destinations.get(slug);
+  if (!expected) {
+    fail(from, `${href} -> ${location}, but ${slug} has no partner URL in extraGoDestinations.ts`);
+    continue;
+  }
+  if (outbound.origin !== expected.origin || outbound.pathname !== expected.pathname) {
+    fail(from, `${href} -> ${location}, expected ${expected.origin}${expected.pathname}`);
+  }
+  if ((location.match(/\?/g) ?? []).length !== 1) fail(from, `${href} -> ${location} has a malformed query`);
+  const tags = {
+    ...Object.fromEntries(expected.searchParams),
+    aff_sub2: AFFILIATE_SITE_SUB,
+    aff_sub3: clicked.searchParams.get("page"),
+    aff_sub4: clicked.searchParams.get("placement"),
+  };
+  for (const [key, value] of Object.entries(tags)) {
+    const actual = outbound.searchParams.getAll(key);
+    if (actual.length !== 1 || actual[0] !== value) {
+      fail(from, `${href} -> ${location}: ${key} is ${JSON.stringify(actual)}, expected "${value}"`);
+    }
+  }
+}
+for (const slug of GO_SLUGS) {
+  if (!destinations.has(slug)) warnings.push(`/go/${slug} has no partner URL yet`);
 }
 for (const slug of GO_SLUGS) {
   if (![...goLinks.keys()].some((href) => href.startsWith(`/go/${slug}?`))) {

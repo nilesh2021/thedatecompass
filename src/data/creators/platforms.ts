@@ -22,7 +22,9 @@ export type CreatorPlacement =
   | "creators_hero"
   | "creators_table"
   | "creators_card"
-  | "creators_end";
+  | "creators_end"
+  /** Link to another platform for visitors a device-limited one cannot take. */
+  | "creators_fallback";
 
 export type CreatorLastUpdated = { label: string; iso: string };
 
@@ -54,6 +56,18 @@ export type CreatorPlatformCopy = {
   standout: string;
 };
 
+/** A platform that only works on some devices, with where to send the rest. */
+export type CreatorDeviceLimit = {
+  /** Short pill shown with the GEO pills. */
+  pill: string;
+  /** One sentence shown next to every CTA card for the platform. */
+  note: string;
+  /** Lead-in to the fallback links, for example "On desktop or Android? Try". */
+  fallbackPrompt: string;
+  /** Platforms that take the other devices, best first. */
+  fallbackIds: CreatorPlatformId[];
+};
+
 export type CreatorPlatform = CreatorPlatformCopy & {
   id: CreatorPlatformId;
   name: string;
@@ -72,6 +86,8 @@ export type CreatorPlatform = CreatorPlatformCopy & {
   geoPills: string[];
   regions: CreatorRegion[];
   summary: string;
+  /** Set when the platform only works on some devices. */
+  deviceLimit?: CreatorDeviceLimit;
   de: CreatorPlatformCopy;
 };
 
@@ -139,14 +155,21 @@ export const creatorPlatforms: CreatorPlatform[] = [
     geoPills: ["US", "UK", "CA", "AU", "BR"],
     regions: ["anglo"],
     bestFor: "Live interactive sessions",
-    geoAvailability: "US, UK, CA, AU, BR",
+    geoAvailability: "US, UK, CA, AU, BR (iOS mobile only)",
     signupModel: "Free account; pay-as-you-go credits for live sessions",
     standout: "Real-time 1-on-1 video sessions",
     summary:
       "A live platform built around real-time video sessions with creators, billed as you go rather than by monthly membership.",
+    deviceLimit: {
+      pill: "iOS only",
+      note: "Flirtbate is iOS mobile only (US, UK, CA, AU, BR).",
+      fallbackPrompt: "On desktop or Android? Try",
+      // Fanvue first: it is worldwide, so it also covers Brazil.
+      fallbackIds: ["fanvue", "sextpanther"],
+    },
     de: {
       bestFor: "Interaktive Live-Sitzungen",
-      geoAvailability: "US, UK, CA, AU, BR",
+      geoAvailability: "US, UK, CA, AU, BR (nur iOS-Mobilgeräte)",
       signupModel: "Kostenloses Konto; Guthaben für Live-Sitzungen",
       standout: "1:1-Videositzungen in Echtzeit",
     },

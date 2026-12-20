@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import CreatorCta from "@/components/creators/CreatorCta";
+import CreatorDeviceNote from "@/components/creators/CreatorDeviceNote";
 import {
   CREATOR_REGION_FILTERS,
   type CreatorPlatform,
@@ -23,6 +24,7 @@ export type CreatorHubCard = Pick<
   | "geoPills"
   | "regions"
   | "summary"
+  | "deviceLimit"
 > & {
   /** hreflang for the detail link when it leaves English. */
   detailLang?: string;
@@ -98,11 +100,18 @@ export default function CreatorHubFilter({ cards }: { cards: CreatorHubCard[] })
                   {pill}
                 </li>
               ))}
+              {card.deviceLimit ? (
+                <li className="rounded-full border border-amber-300/50 bg-amber-300/10 px-2.5 py-0.5 text-[0.7rem] font-semibold text-amber-200">
+                  {card.deviceLimit.pill}
+                </li>
+              ) : null}
             </ul>
 
             <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">
               {card.summary}
             </p>
+
+            <CreatorDeviceNote platform={card} className="mt-3" />
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               <CreatorCta

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CreatorCta from "@/components/creators/CreatorCta";
+import CreatorDeviceNote from "@/components/creators/CreatorDeviceNote";
 import { seoLinkClass } from "@/components/seo/SeoArticleChrome";
 import {
   formatCreatorRating,
@@ -49,9 +50,12 @@ export function CreatorRatingBadge({
 export function CreatorGeoPills({
   pills,
   label,
+  devicePill,
 }: {
   pills: string[];
   label?: string;
+  /** Device restriction, highlighted after the GEO pills. */
+  devicePill?: string;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -73,6 +77,11 @@ export function CreatorGeoPills({
             {pill}
           </li>
         ))}
+        {devicePill ? (
+          <li className="rounded-full border border-amber-300/50 bg-amber-300/10 px-2.5 py-0.5 text-[0.7rem] font-semibold text-amber-200">
+            {devicePill}
+          </li>
+        ) : null}
       </ul>
     </div>
   );
@@ -120,10 +129,14 @@ export default function CreatorVerdictBox({
       </p>
 
       <div className="mt-3 sm:mt-4">
-        <CreatorGeoPills pills={platform.geoPills} label={labels.availableIn} />
+        <CreatorGeoPills
+          pills={platform.geoPills}
+          label={labels.availableIn}
+          devicePill={platform.deviceLimit?.pill}
+        />
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center sm:gap-5">
+      <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
         <CreatorCta
           href={platform.goHref}
           offerName={platform.name}
@@ -133,7 +146,13 @@ export default function CreatorVerdictBox({
         >
           {ctaLabel}
         </CreatorCta>
-        <CreatorDisclosure labels={labels} />
+        {/* Directly under the button on phones, full width below it on desktop. */}
+        <CreatorDeviceNote
+          platform={platform}
+          fallbackCountry={fallbackCountry}
+          className="sm:order-last sm:w-full"
+        />
+        <CreatorDisclosure labels={labels} className="sm:min-w-0 sm:flex-1" />
       </div>
     </section>
   );

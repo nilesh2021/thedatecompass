@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import CreatorCta from "@/components/creators/CreatorCta";
+import CreatorDeviceNote from "@/components/creators/CreatorDeviceNote";
 import { CreatorDisclosure } from "@/components/creators/CreatorVerdictBox";
 import {
   SeoBreadcrumbs,
@@ -299,6 +300,12 @@ export function CreatorBottomCta({
             {content.button}
           </CreatorCta>
         </div>
+        <CreatorDeviceNote
+          platform={platform}
+          fallbackCountry={fallbackCountry}
+          tone="accent"
+          className="mx-auto mt-5 max-w-md"
+        />
       </div>
       <CreatorDisclosure
         labels={labels}

@@ -98,9 +98,10 @@ export const onlyfansAlternatives: CreatorAlternativesContent = {
       tagline: "best for live interactive sessions",
       paragraphs: [
         "Flirtbate is built for live sessions. You connect with a creator who is online and pay for the time you spend, with the rate shown before you start.",
-        "Availability depends on who is online at the time. In our comparison it is listed for the US, UK, Canada, Australia and Brazil.",
+        "Availability depends on who is online at the time. Flirtbate is iOS mobile only, so you need an iPhone, and in our comparison it is listed for the US, UK, Canada, Australia and Brazil.",
       ],
-      chooseIf: "you want real-time interaction rather than posts.",
+      chooseIf:
+        "you use an iPhone and want real-time interaction rather than posts.",
     },
     {
       platformId: "mymfans",
@@ -178,7 +179,7 @@ export const onlyfansAlternatives: CreatorAlternativesContent = {
     {
       need: "Live, real-time sessions",
       platformId: "flirtbate",
-      why: "Built around live video sessions billed as you go.",
+      why: "Built around live video sessions billed as you go. iOS mobile only.",
     },
     {
       need: "A platform in French with European creators",

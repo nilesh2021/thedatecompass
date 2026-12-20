@@ -15,6 +15,8 @@ const VARIANT_CLASS = {
     "inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-[#8c1d4d] transition hover:bg-white/90",
   small:
     "inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#ff2d87] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#e02678]",
+  /** Inline text link inside a sentence; inherits the text colour. */
+  link: "font-bold underline underline-offset-2 hover:no-underline",
 } as const;
 
 /**

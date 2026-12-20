@@ -2,6 +2,7 @@ import Link from "next/link";
 import CountryFaqSection from "@/components/country/common/CountryFaqSection";
 import CreatorComparisonTable from "@/components/creators/CreatorComparisonTable";
 import CreatorCta from "@/components/creators/CreatorCta";
+import CreatorDeviceNote from "@/components/creators/CreatorDeviceNote";
 import CreatorRelatedReviews from "@/components/creators/CreatorRelatedReviews";
 import {
   CreatorBottomCta,
@@ -116,7 +117,10 @@ export default function CreatorAlternativesPage({
                   </p>
                 </div>
                 <div className="mt-3">
-                  <CreatorGeoPills pills={platform.geoPills} />
+                  <CreatorGeoPills
+                    pills={platform.geoPills}
+                    devicePill={platform.deviceLimit?.pill}
+                  />
                 </div>
                 {review.paragraphs.map((paragraph) => (
                   <p
@@ -130,6 +134,7 @@ export default function CreatorAlternativesPage({
                   <span className="font-semibold text-white">Choose it if </span>
                   {review.chooseIf}
                 </p>
+                <CreatorDeviceNote platform={platform} className="mt-3" />
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <CreatorCta
                     href={platform.goHref}

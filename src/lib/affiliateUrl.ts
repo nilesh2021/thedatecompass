@@ -31,6 +31,7 @@ export const GO_PLACEMENTS = [
   "creators_table",
   "creators_card",
   "creators_end",
+  "creators_fallback",
   // SinParty cams widget token (aff_sub4)
   "at_0018",
 ] as const;
