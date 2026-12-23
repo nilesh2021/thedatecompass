@@ -94,7 +94,7 @@ const PlatformCard = ({ platform }) => {
                     href={platform.affiliateLink}
                     placement="card"
                     target="_blank"
-                    rel="sponsored nofollow noopener noreferrer"
+                    rel="nofollow sponsored noopener noreferrer"
                     className="mt-8 flex h-12 items-center justify-center rounded-xl bg-pink-600 font-semibold text-white transition hover:bg-pink-500"
                 >
                     Visit Site →

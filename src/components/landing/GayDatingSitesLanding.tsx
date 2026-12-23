@@ -28,7 +28,7 @@ import {
   type GayDatingSiteOffer,
 } from "@/data/gayDatingSitesOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function AffiliateNote({ className = "" }: { className?: string }) {
   return (

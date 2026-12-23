@@ -67,15 +67,15 @@ export default function AIGirlfriendV2() {
 
               <div className="mt-10 flex flex-wrap gap-4">
 
-              <Link
+              <a
     href={goHref("lp_hero")}
     target="_blank"
-    rel="sponsored nofollow noopener noreferrer"
+    rel="nofollow sponsored noopener noreferrer"
     onClick={() => trackAffiliateClick(OFFER_NAME, "lp_hero")}
     className="rounded-full bg-pink-500 px-8 py-4 font-bold text-white"
   >
     ❤️ Start Chatting
-  </Link>
+  </a>
 
                 <Link
                   href="#features"
@@ -423,15 +423,15 @@ export default function AIGirlfriendV2() {
 
         {/* CTA */}
 
-        <Link
+        <a
           href={goHref("lp_mid")}
           target="_blank"
-          rel="sponsored nofollow noopener noreferrer"
+          rel="nofollow sponsored noopener noreferrer"
           onClick={() => trackAffiliateClick(OFFER_NAME, "lp_mid")}
           className="mt-12 inline-flex items-center rounded-full bg-pink-500 px-8 py-4 text-lg font-semibold text-white transition hover:bg-pink-600"
         >
           Start Your AI Journey →
-        </Link>
+        </a>
 
       </div>
 
@@ -481,15 +481,15 @@ export default function AIGirlfriendV2() {
 
           <div className="mt-10 flex flex-wrap gap-4">
 
-          <Link
+          <a
     href={goHref("lp_mid")}
     target="_blank"
-    rel="sponsored nofollow noopener noreferrer"
+    rel="nofollow sponsored noopener noreferrer"
     onClick={() => trackAffiliateClick(OFFER_NAME, "lp_mid")}
     className="rounded-full bg-pink-500 px-8 py-4 font-bold text-white"
   >
     ❤️ Start Chatting
-  </Link>
+  </a>
 
             <Link
               href="#faq"
@@ -661,15 +661,15 @@ export default function AIGirlfriendV2() {
 
       <div className="mt-12">
 
-     <Link
+     <a
     href={goHref("lp_end")}
     target="_blank"
-    rel="sponsored nofollow noopener noreferrer"
+    rel="nofollow sponsored noopener noreferrer"
     onClick={() => trackAffiliateClick(OFFER_NAME, "lp_end")}
     className="rounded-full bg-pink-500 px-8 py-4 font-bold text-white"
   >
     ❤️ Start Chatting
-  </Link>
+  </a>
       </div>
 
       {/* Trust Badges */}
@@ -713,15 +713,15 @@ export default function AIGirlfriendV2() {
 
 </section>
 <div className="fixed bottom-5 right-5 z-50">
-  <Link
+  <a
     href={goHref("lp_end")}
     target="_blank"
-    rel="sponsored nofollow noopener noreferrer"
+    rel="nofollow sponsored noopener noreferrer"
     onClick={() => trackAffiliateClick(OFFER_NAME, "lp_end")}
     className="rounded-full bg-pink-500 px-6 py-4 font-bold text-white shadow-lg"
   >
     ❤️ Start Chatting
-  </Link>
+  </a>
 </div>
 <Footer/>
     </>

@@ -45,7 +45,7 @@ export default function FixedOfferCta({
           country={country}
           offerName={offer.name}
           target="_blank"
-          rel="sponsored nofollow noopener noreferrer"
+          rel="nofollow sponsored noopener noreferrer"
           className="tdc-btn-primary min-h-12 min-w-0 flex-1 sm:px-8 !py-3.5 !text-sm"
         >
           {ctaLabel ?? `Start chatting on ${offer.name}`}

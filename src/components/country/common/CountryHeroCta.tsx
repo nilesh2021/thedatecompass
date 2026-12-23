@@ -30,7 +30,7 @@ export default function CountryHeroCta({
       placement={placement}
       country={country}
       target={target}
-      rel="sponsored nofollow noopener noreferrer"
+      rel="nofollow sponsored noopener noreferrer"
       className={heroCtaClass}
       onClick={
         trackName

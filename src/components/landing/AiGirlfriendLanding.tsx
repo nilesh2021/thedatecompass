@@ -92,7 +92,7 @@ function CompanionCard({
     <a
       href={trackedHref}
       target="_blank"
-      rel="sponsored nofollow noopener noreferrer"
+      rel="nofollow sponsored noopener noreferrer"
       onClick={onAffiliateClick}
       className="group flex flex-col overflow-hidden border border-cream/10 bg-cream text-ink transition duration-300 hover:-translate-y-1 hover:border-brand-rose/40 lg:bg-ink-soft lg:text-cream"
     >
@@ -189,7 +189,7 @@ export default function AiGirlfriendLanding() {
                 <a
                   href={goHref("lp_hero")}
                   target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
+                  rel="nofollow sponsored noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-xl bg-brand-rose px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-rose/30 transition hover:bg-brand-rose"
                   onClick={() => trackOfferClick("lp_hero")}
                 >
@@ -217,7 +217,7 @@ export default function AiGirlfriendLanding() {
             <a
               href={goHref("lp_hero")}
               target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               onClick={() => trackOfferClick("lp_hero")}
               className="group relative mx-auto w-[180px] shrink-0 overflow-hidden rounded-2xl border border-black/10 shadow-xl sm:w-[200px] lg:mx-0 lg:w-full lg:border-white/10 lg:shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
             >
@@ -263,7 +263,7 @@ export default function AiGirlfriendLanding() {
               <a
                 href={goHref("lp_mid")}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 onClick={() => trackOfferClick("lp_mid")}
                 className="text-sm font-semibold text-brand-rose transition hover:text-brand-rose-soft lg:text-brand-mint"
               >
@@ -318,7 +318,7 @@ export default function AiGirlfriendLanding() {
                   <a
                     href={goHref("lp_mid")}
                     target="_blank"
-                    rel="sponsored nofollow noopener noreferrer"
+                    rel="nofollow sponsored noopener noreferrer"
                     onClick={() => trackOfferClick("lp_mid")}
                     className="mt-4 block rounded-xl bg-brand-rose py-3 text-center text-sm font-bold text-white transition hover:bg-brand-rose"
                   >
@@ -402,7 +402,7 @@ export default function AiGirlfriendLanding() {
             <a
               href={goHref("lp_end")}
               target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               onClick={() => trackOfferClick("lp_end")}
               className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-black transition hover:bg-white/90"
             >

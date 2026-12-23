@@ -273,7 +273,7 @@ export default function MilfDatingLanding() {
                 placement="lp_hero"
                 offerName={milfDatingOffer.name}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 className="group relative block overflow-hidden rounded-[1.7rem] border border-amber-400/20 bg-black/30 shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
               >
                 <div className="relative aspect-[3/4]">

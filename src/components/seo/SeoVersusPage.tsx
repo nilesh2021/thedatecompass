@@ -63,6 +63,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
               placement="lp_hero"
               country={country}
               offerName={entry.nameA}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
               className="inline-flex rounded-full bg-[#ff2d87] px-5 py-3 text-sm font-bold text-white"
             >
               Visit {entry.nameA}
@@ -72,6 +74,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
               placement="lp_hero"
               country={country}
               offerName={entry.nameB}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
               className="inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white"
             >
               Visit {entry.nameB}
@@ -91,6 +95,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
               placement="verdict"
               country={country}
               offerName={entry.nameA}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
               className="inline-flex rounded-full bg-[#ff2d87] px-4 py-2 text-sm font-bold text-white"
             >
               Choose {entry.nameA}
@@ -100,6 +106,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
               placement="verdict"
               country={country}
               offerName={entry.nameB}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
               className="inline-flex rounded-full border border-white/20 px-4 py-2 text-sm font-bold"
             >
               Choose {entry.nameB}
@@ -139,6 +147,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
               placement="table"
               country={country}
               offerName={entry.nameA}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
               className="font-bold text-[#ff2d87]"
             >
               Visit {entry.nameA}
@@ -148,6 +158,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
               placement="table"
               country={country}
               offerName={entry.nameB}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
               className="font-bold text-[#ff2d87]"
             >
               Visit {entry.nameB}
@@ -214,6 +226,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
             placement="lp_end"
             country={country}
             offerName={entry.nameA}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
             className="inline-flex rounded-full bg-[#ff2d87] px-5 py-3 text-sm font-bold"
           >
             Visit {entry.nameA}
@@ -223,6 +237,8 @@ export default function SeoVersusPage({ entry }: { entry: SeoVersusEntry }) {
             placement="lp_end"
             country={country}
             offerName={entry.nameB}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
             className="inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-bold"
           >
             Visit {entry.nameB}

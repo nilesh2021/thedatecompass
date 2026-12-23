@@ -37,15 +37,15 @@ export default function AIGirlfriendLanding() {
             </p>
 
             <div className="mt-8 flex justify-center gap-4">
-              <Link
+              <a
                 href={goHref("lp_hero")}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 onClick={() => trackAffiliateClick(OFFER_NAME, "lp_hero")}
                 className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white"
               >
                 Start Chatting
-              </Link>
+              </a>
 
               <Link href="#features" className="rounded-full border border-white/20 px-6 py-3 font-semibold">
                 Learn More
@@ -93,15 +93,15 @@ export default function AIGirlfriendLanding() {
         <section className="py-12">
           <div className="container mx-auto px-6 text-center">
             <p className="text-gray-400">Ready to try?</p>
-            <Link
+            <a
               href={goHref("lp_end")}
               target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               onClick={() => trackAffiliateClick(OFFER_NAME, "lp_end")}
               className="mt-4 inline-block rounded-full bg-pink-500 px-8 py-3 font-semibold text-white"
             >
               Start Chatting Now
-            </Link>
+            </a>
           </div>
         </section>
       </main>

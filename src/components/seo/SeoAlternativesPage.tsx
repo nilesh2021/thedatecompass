@@ -75,6 +75,8 @@ export default function SeoAlternativesPage({
             placement="lp_hero"
             country={entry.ctaCountry === "global" ? undefined : entry.ctaCountry}
             offerName={entry.offerName}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
             className="inline-flex rounded-full bg-[#ff2d87] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#e02678]"
           >
             Visit {entry.offerName}
@@ -129,6 +131,8 @@ export default function SeoAlternativesPage({
                               : entry.ctaCountry
                           }
                           offerName={alt.name}
+                          target="_blank"
+                          rel="nofollow sponsored noopener noreferrer"
                           className={seoLinkClass}
                         >
                           Visit
@@ -168,6 +172,8 @@ export default function SeoAlternativesPage({
                     entry.ctaCountry === "global" ? undefined : entry.ctaCountry
                   }
                   offerName={alt.name}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
                   className="mt-4 inline-flex text-sm font-bold text-[#ff2d87]"
                 >
                   Visit {alt.name}
@@ -213,6 +219,8 @@ export default function SeoAlternativesPage({
           placement="lp_end"
           country={entry.ctaCountry === "global" ? undefined : entry.ctaCountry}
           offerName={entry.offerName}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
           className="inline-flex rounded-full bg-[#ff2d87] px-6 py-3 text-sm font-bold text-white"
         >
           Continue to {entry.offerName}

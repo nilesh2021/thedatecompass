@@ -30,7 +30,7 @@ import {
   realSexClubVisuals,
 } from "@/data/realSexClubOffer";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 const primaryCtaClass =
   "group relative inline-flex min-h-[52px] cursor-pointer items-stretch overflow-hidden rounded-2xl border-2 border-brand-rose bg-cream text-ink shadow-[6px_6px_0_0_rgba(255,61,110,0.85)] transition duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(255,61,110,0.95)]";

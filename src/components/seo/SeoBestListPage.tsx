@@ -88,6 +88,8 @@ export default function SeoBestListPage({ entry }: { entry: SeoBestListEntry }) 
                   placement="table"
                   country={entry.country}
                   offerName={offer.name}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
                   className="font-bold text-[#ff2d87]"
                 >
                   Visit {offer.name}

@@ -30,7 +30,7 @@ import {
   grannyHunterVisuals,
 } from "@/data/grannyHunterOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function GrannyHunterWordmark({ className = "" }: { className?: string }) {
   return (

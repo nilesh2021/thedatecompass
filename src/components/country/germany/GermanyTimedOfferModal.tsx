@@ -10,7 +10,7 @@ import {
   type GermanyOffer,
 } from "@/data/germanyOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 const SCROLL_TRIGGER = 0.6;
 const SEEN_KEY = "tdc_de_offer_popup_seen";
 const CONSENT_KEY = "tdc_analytics_consent";

@@ -263,7 +263,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STREAMING_ROUTES,
     ...blogSitemapRoutes(),
     ...getReadySeoSitemapRoutes(),
-  ];
+  ].filter((route) => route !== "/go" && !route.startsWith("/go/"));
 
   return routes.map((route) => {
     const meta = getRouteMeta(route);

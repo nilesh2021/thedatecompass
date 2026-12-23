@@ -69,5 +69,13 @@ export default function TrackedAffiliateLink({
     onClick?.(event);
   };
 
-  return <a {...props} href={trackedHref} onClick={handleClick} />;
+  return (
+    <a
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      {...props}
+      href={trackedHref}
+      onClick={handleClick}
+    />
+  );
 }

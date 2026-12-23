@@ -18,7 +18,7 @@ import {
 } from "@/data/wannahookupOffers";
 import { trackAffiliateClick } from "@/lib/analytics";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function WannaHookupWordmark({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const sizeClass = {

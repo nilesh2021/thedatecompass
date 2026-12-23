@@ -43,7 +43,7 @@ export default function GermanyOfferCard({
         placement="card"
         country="germany"
         target="_blank"
-        rel="sponsored nofollow noopener noreferrer"
+        rel="nofollow sponsored noopener noreferrer"
         onClick={() => trackAffiliateClick(offer.name, "card", "germany")}
         className={`group flex flex-1 flex-col text-cream no-underline ${
           featured ? "lg:flex-row" : ""

@@ -102,7 +102,7 @@ export default function DatingOffersLanding() {
   const [email, setEmail] = useState("");
   const affiliateLink = useTrackedAffiliateUrl(AFFILIATE_LINK);
   const goHref = (placement: string) => appendGoPlacement(affiliateLink, placement);
-  const REL = "sponsored nofollow noopener noreferrer";
+  const REL = "nofollow sponsored noopener noreferrer";
 
   return (
     <div className="sparq-page min-h-screen">

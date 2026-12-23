@@ -21,7 +21,7 @@ import {
 } from "@/data/hookupfinderOffers";
 import { trackAffiliateClick } from "@/lib/analytics";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function HookUpFinderWordmark({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const textClass = {

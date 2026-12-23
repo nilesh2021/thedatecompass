@@ -37,7 +37,7 @@ export default function UsaAffiliateLink({
       country={country}
       offerName={offerName}
       target="_blank"
-      rel="sponsored nofollow noopener noreferrer"
+      rel="nofollow sponsored noopener noreferrer"
       aria-label={ariaLabel}
       className={className}
     >

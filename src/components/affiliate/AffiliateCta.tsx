@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 type AffiliateCtaProps = {
   href: string;

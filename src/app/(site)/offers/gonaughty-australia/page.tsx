@@ -10,7 +10,7 @@ import { trackAffiliateClick } from "@/lib/analytics";
 const HERO_BG = "https://assets.gonaughty.com/st/static/background.jpg";
 
 const AFFILIATE_URL = "/go/gonaughty";
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 const OFFER_NAME = "GoNaughty";
 const COUNTRY = "australia";
 

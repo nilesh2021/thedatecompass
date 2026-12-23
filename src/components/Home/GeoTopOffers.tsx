@@ -48,7 +48,7 @@ function GeoTopOffersFor({ country }: { country: string }) {
                 placement="geo_top"
                 country={linkCountry}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 className="group flex flex-1 flex-col text-cream no-underline"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">

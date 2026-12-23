@@ -36,7 +36,7 @@ import {
   grannyHunterVisuals,
 } from "@/data/grannyHunterOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 const primaryButton =
   "group inline-flex min-h-[58px] items-stretch overflow-hidden rounded-xl border border-[#c9a87c]/45 bg-gradient-to-r from-[#8b4d63] via-[#a65d72] to-[#c9a87c] text-cream shadow-[0_14px_40px_rgba(139,77,99,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(201,168,124,0.35)]";

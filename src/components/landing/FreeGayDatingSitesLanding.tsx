@@ -11,7 +11,7 @@ import { trackAffiliateClick } from "@/lib/analytics";
 import { getOfferAdultImage, getOfferHeroImage } from "@/data/adultOfferImages";
 
 const gayTab = getOfferTabByRoute("gay-dating")!;
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 /** Confirmed “free to join” in existing gay dating sites offer data. */
 const FREE_TO_JOIN_IDS = new Set(["gaybloom", "manfinder"]);

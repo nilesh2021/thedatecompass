@@ -33,7 +33,7 @@ import {
   realSexClubDenmarkVisuals,
 } from "@/data/realSexClubDenmark";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 const COUNTRY = "denmark";
 
 const primaryCtaClass =

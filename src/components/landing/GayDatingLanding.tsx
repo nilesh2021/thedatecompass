@@ -93,7 +93,7 @@ export default function GayDatingLanding() {
                 href={featured.url}
                 placement="card"
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 className="tdc-btn-line"
                 onClick={() =>
                   trackAffiliateClick(featured.name, "card")
@@ -212,7 +212,7 @@ export default function GayDatingLanding() {
                   href={featured.url}
                   placement="card"
                   target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
+                  rel="nofollow sponsored noopener noreferrer"
                   className={`${ctaClass} mt-8 w-full sm:w-fit`}
                   onClick={() =>
                     trackAffiliateClick(featured.name, "card")
@@ -237,7 +237,7 @@ export default function GayDatingLanding() {
                 href={offer.url}
                 placement="card"
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 onClick={() =>
                   trackAffiliateClick(offer.name, "card")
                 }
@@ -372,7 +372,7 @@ export default function GayDatingLanding() {
                 href={featured.url}
                 placement="card"
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 className={ctaClass}
                 onClick={() =>
                   trackAffiliateClick(featured.name, "card")

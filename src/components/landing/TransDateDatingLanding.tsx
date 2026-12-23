@@ -31,7 +31,7 @@ import {
   transDateVisuals,
 } from "@/data/transDateDatingOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function TransDateLogo({
   className = "",

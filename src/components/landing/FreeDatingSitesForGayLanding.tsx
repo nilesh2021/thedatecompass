@@ -11,7 +11,7 @@ import { trackAffiliateClick } from "@/lib/analytics";
 import FixedOfferCta from "./FixedOfferCta";
 
 const OFFER_PATH = "/go/manfinder";
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function ExploreCta({
   label = "Join ManFinder",

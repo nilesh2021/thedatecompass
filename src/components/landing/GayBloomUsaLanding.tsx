@@ -11,7 +11,7 @@ import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateL
 import { trackAffiliateClick } from "@/lib/analytics";
 import FixedOfferCta from "./FixedOfferCta";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function GayBloomMark({ className = "" }: { className?: string }) {
   return (

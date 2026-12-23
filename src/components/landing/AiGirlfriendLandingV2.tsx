@@ -31,7 +31,7 @@ const HIGHLIGHT_COPY = [
   "Sign up and start talking in minutes on desktop or mobile.",
 ];
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function PaceBadge({ pace }: { pace: string }) {
   return (
@@ -404,7 +404,7 @@ export default function AiGirlfriendLandingV2() {
                 <a
                   href={goHref("lp_end")}
                   target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
+                  rel="nofollow sponsored noopener noreferrer"
                   onClick={() => trackOfferClick("lp_end")}
                   className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black transition hover:bg-white/90"
                 >

@@ -63,7 +63,7 @@ function NightOfferCardV2({
         placement="card"
         country={country}
         target="_blank"
-        rel="sponsored nofollow noopener noreferrer"
+        rel="nofollow sponsored noopener noreferrer"
         aria-label={`Visit ${name} (opens in a new tab)`}
         className="group flex flex-1 flex-col rounded-3xl text-cream no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#ff2d87]"
         onClick={() => trackAffiliateClick(name, "card", country)}
@@ -163,7 +163,7 @@ export default function NightOfferCard(props: NightOfferCardProps) {
         placement="card"
         country={country}
         target="_blank"
-        rel="sponsored nofollow noopener noreferrer"
+        rel="nofollow sponsored noopener noreferrer"
         className="group flex flex-1 flex-col text-cream no-underline"
         onClick={() => trackAffiliateClick(name, "card", country)}
       >

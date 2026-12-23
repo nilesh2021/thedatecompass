@@ -21,7 +21,7 @@ import {
 } from "@/data/portugal/beijosquentesPt";
 import { trackAffiliateClick } from "@/lib/analytics";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function BeijosQuentesLogo({ size = "md" }: { size?: "sm" | "md" }) {
   const topClass = size === "sm" ? "text-sm" : "text-base sm:text-lg";

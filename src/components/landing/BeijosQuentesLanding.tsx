@@ -28,7 +28,7 @@ import {
   beijosquentesVisuals,
 } from "@/data/beijosquentesOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 const primaryButton =
   "group inline-flex min-h-[58px] items-stretch overflow-hidden rounded-full bg-brand-rose text-cream shadow-[0_12px_40px_rgba(255,61,110,0.35)] transition duration-300 hover:-translate-y-1 hover:bg-brand-rose-soft hover:shadow-[0_20px_50px_rgba(255,61,110,0.45)]";

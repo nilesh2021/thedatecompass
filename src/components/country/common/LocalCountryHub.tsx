@@ -204,7 +204,7 @@ export default function LocalCountryHub({ slug }: { slug: LocalHubSlug }) {
                         placement={PLACEMENT}
                         country={hub.goCountry}
                         target="_blank"
-                        rel="sponsored nofollow noopener noreferrer"
+                        rel="nofollow sponsored noopener noreferrer"
                         className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-6 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-white transition hover:brightness-110"
                       >
                         {hub.visitLabel(offer.name)}

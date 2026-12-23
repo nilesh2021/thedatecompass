@@ -22,7 +22,7 @@ import {
   manFinderVisuals,
 } from "@/data/manFinderOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 export default function ManFinderLandingV2() {
   const affiliateUrl = useTrackedAffiliateUrl(manFinderOffer.url);

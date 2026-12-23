@@ -73,15 +73,15 @@ export default function AIPlatformPage() {
             </p>
 
             <div className="mt-12 flex flex-wrap justify-center gap-4">
-              <Link
+              <a
                 href={goHref("lp_hero")}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 onClick={() => trackAffiliateClick(OFFER_NAME, "lp_hero")}
                 className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white"
               >
                 Get Started
-              </Link>
+              </a>
 
               <Link href="#features" className="rounded-full border border-white/20 px-6 py-3 font-semibold">
                 Learn More
@@ -261,15 +261,15 @@ export default function AIPlatformPage() {
             </p>
 
             <div className="mt-8">
-              <Link
+              <a
                 href={goHref("lp_end")}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="nofollow sponsored noopener noreferrer"
                 onClick={() => trackAffiliateClick(OFFER_NAME, "lp_end")}
                 className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white"
               >
                 Start Free
-              </Link>
+              </a>
             </div>
           </div>
         </div>

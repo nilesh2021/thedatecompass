@@ -13,7 +13,7 @@ import { usaOffers } from "@/data/usaOffers";
 import FixedOfferCta from "./FixedOfferCta";
 
 const OFFER_PATH = "/go/manfinder";
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 const GAY_PAGE_BY_SLUG: Record<string, string> = {
   manfinder: "/usa/manfinder",

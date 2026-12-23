@@ -199,7 +199,7 @@ export default function FeaturedOffers() {
                     href={offer.href}
                     placement="card"
                     target="_blank"
-                    rel="sponsored nofollow noopener noreferrer"
+                    rel="nofollow sponsored noopener noreferrer"
                     className="group flex flex-1 flex-col text-cream no-underline"
                     onClick={() =>
                       trackAffiliateClick(offer.name, "card", offer.countryLabel)

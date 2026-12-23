@@ -13,7 +13,7 @@ import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 type OfferFeature = {
   title: string;

@@ -12,7 +12,7 @@ export const TRANSDATE_NORWAY_URL = "/go/transdate";
 
 const OFFER_NAME = "TransDate";
 const COUNTRY = "Norway";
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 const HERO_IMG = adultImages.portraitE;
 const DETAIL_IMG = adultImages.portraitD;

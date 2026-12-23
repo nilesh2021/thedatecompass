@@ -513,7 +513,7 @@ export default function Homepage01() {
                       href={platform.href}
                       placement="card"
                       target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
+                      rel="nofollow sponsored noopener noreferrer"
                       onClick={() => onVisit(platform.name, "card")}
                       className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#E83E9B] px-5 text-sm font-semibold sm:w-auto"
                     >
@@ -584,7 +584,7 @@ export default function Homepage01() {
                         href={platform.href}
                         placement="table"
                         target="_blank"
-                        rel="sponsored nofollow noopener noreferrer"
+                        rel="nofollow sponsored noopener noreferrer"
                         onClick={() => onVisit(platform.name, "table")}
                         className="text-xs font-semibold text-[#E83E9B] hover:underline"
                       >
@@ -629,7 +629,7 @@ export default function Homepage01() {
                   href={platform.href}
                   placement="card"
                   target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
+                  rel="nofollow sponsored noopener noreferrer"
                   onClick={() => onVisit(platform.name, "card")}
                   className="mt-3 inline-flex text-sm font-semibold text-[#E83E9B]"
                 >

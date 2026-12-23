@@ -38,7 +38,7 @@ import {
   casualDatingVisuals,
 } from "@/data/casualDatingOffers";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 const primaryButton =
   "group inline-flex min-h-[58px] items-stretch overflow-hidden rounded-xl border border-red-500/50 bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white shadow-[0_12px_40px_rgba(220,38,38,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(220,38,38,0.45)]";

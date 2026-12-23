@@ -60,7 +60,7 @@ export default function GermanySponsoredStrip({
             href={getGermanyTrackedHref(offer, placement)}
             placement={placement}
             country="germany"
-            rel="sponsored nofollow noopener noreferrer"
+            rel="nofollow sponsored noopener noreferrer"
             target="_blank"
             onClick={() => trackAffiliateClick(offer.name, placement, "germany")}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#ff2d87] px-5 text-xs font-bold uppercase tracking-[0.1em] text-white"

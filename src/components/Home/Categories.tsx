@@ -83,7 +83,7 @@ export default function Categories() {
                     href={categoryGoHref(category.href)}
                     placement="card"
                     target="_blank"
-                    rel="sponsored nofollow noopener noreferrer"
+                    rel="nofollow sponsored noopener noreferrer"
                     className="tdc-btn-primary w-full py-3 text-xs"
                     onClick={() =>
                       trackAffiliateClick(category.offerName, "card")

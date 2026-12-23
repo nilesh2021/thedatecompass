@@ -5,7 +5,7 @@ import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import { usaOffers, type UsaOffer } from "@/data/usaOffers";
 
 const PINK = "#fb2f83";
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 /** Names confirmed as “free to join” in existing offer datasets. */
 const FREE_TO_JOIN = new Set([

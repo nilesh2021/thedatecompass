@@ -19,7 +19,7 @@ import {
 } from "@/data/horucisusedOffers";
 import { trackAffiliateClick } from "@/lib/analytics";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function HoruciSusedWordmark({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const sizeClass = {

@@ -33,7 +33,7 @@ export default function OffersCategoryLanding({ tab }: { tab: OfferTab }) {
               href={offer.url}
               placement="card"
               target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               onClick={() =>
                 trackAffiliateClick(offer.name, "card")
               }

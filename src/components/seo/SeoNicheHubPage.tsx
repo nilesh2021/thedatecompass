@@ -88,6 +88,8 @@ export default function SeoNicheHubPage({ entry }: { entry: SeoNicheHubEntry }) 
                   placement={offer.rank === 1 ? "lp_hero" : "alternatives"}
                   country={entry.country}
                   offerName={offer.name}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
                   className="font-bold text-[#ff2d87]"
                 >
                   Visit {offer.name}
@@ -154,6 +156,8 @@ export default function SeoNicheHubPage({ entry }: { entry: SeoNicheHubEntry }) 
           placement="lp_end"
           country={entry.country}
           offerName={entry.offers[0]?.name}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
           className="inline-flex rounded-full bg-[#ff2d87] px-6 py-3 text-sm font-bold"
         >
           Visit {entry.offers[0]?.name ?? "top pick"}

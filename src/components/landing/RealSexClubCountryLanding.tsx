@@ -30,7 +30,7 @@ import {
 import { trackAffiliateClick } from "@/lib/analytics";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 function RealSexClubWordmark() {
   return (

@@ -48,8 +48,6 @@ export const GO_PLACEMENTS = [
   "at_0018",
 ] as const;
 
-const GO_PLACEMENT_SET: ReadonlySet<string> = new Set(GO_PLACEMENTS);
-
 function sanitizeToken(value?: string | null): string | null {
   const token = value?.trim().toLowerCase() ?? "";
   return TOKEN_PATTERN.test(token) ? token : null;
@@ -118,8 +116,7 @@ export function readClickIdFromRequest(request: Request): string | null {
 }
 
 export function readPlacementFromRequest(request: Request): string | null {
-  const token = sanitizeToken(new URL(request.url).searchParams.get("placement"));
-  return token && GO_PLACEMENT_SET.has(token) ? token : null;
+  return sanitizeToken(new URL(request.url).searchParams.get("placement"));
 }
 
 export function readCountryFromRequest(request: Request): string | null {

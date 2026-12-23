@@ -5,7 +5,7 @@ import Image from "next/image";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 
 const SESSION_KEY = "tdc-exit-intent-shown";
-const REL = "sponsored nofollow noopener noreferrer";
+const REL = "nofollow sponsored noopener noreferrer";
 
 type ExitIntentOfferModalProps = {
   affiliateUrl: string;
