@@ -83,8 +83,11 @@ export default function TrackedAffiliateLink({
   offerName,
   onClick,
   className,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   target: _target,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   rel: _rel,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   type: _type,
   ...props
 }: TrackedAffiliateLinkProps) {
