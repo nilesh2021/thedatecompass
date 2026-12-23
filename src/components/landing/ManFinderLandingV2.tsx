@@ -10,7 +10,7 @@ import ManFinderLogo from "@/components/landing/ManFinderLogo";
 import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
@@ -98,7 +98,7 @@ export default function ManFinderLandingV2() {
               </div>
 
               <div className="mt-8">
-                <a
+                <TrackedAffiliateLink
                   href={goHref("lp_hero")}
                   target="_blank"
                   rel={REL}
@@ -115,7 +115,7 @@ export default function ManFinderLandingV2() {
                       className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </span>
-                </a>
+                </TrackedAffiliateLink>
               </div>
 
               <p className="mt-4 text-[11px] text-white/30">
@@ -260,7 +260,7 @@ export default function ManFinderLandingV2() {
                   ))}
               </div>
 
-              <a
+              <TrackedAffiliateLink
                 href={goHref("lp_mid")}
                 target="_blank"
                 rel={REL}
@@ -269,7 +269,7 @@ export default function ManFinderLandingV2() {
               >
                 Visit ManFinder
                 <ArrowUpRight size={16} />
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>
@@ -306,7 +306,7 @@ export default function ManFinderLandingV2() {
                   profiles, messaging options, and terms.
                 </p>
 
-                <a
+                <TrackedAffiliateLink
                   href={goHref("lp_end")}
                   target="_blank"
                   rel={REL}
@@ -315,7 +315,7 @@ export default function ManFinderLandingV2() {
                 >
                   Visit ManFinder
                   <ArrowUpRight size={17} />
-                </a>
+                </TrackedAffiliateLink>
 
                 <p className="mt-4 text-[11px] text-white/30">
                   Affiliate link · Adults 18+

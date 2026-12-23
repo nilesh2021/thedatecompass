@@ -19,7 +19,7 @@ import {
 } from "@/components/country/common/CountryHubCrossLinks";
 import Footer from "@/components/Home/Footer";
 import JsonLd from "@/components/seo/JsonLd";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import {
   REALSEXCLUB_GENERAL_PATH,
   REALSEXCLUB_SITE_URL,
@@ -154,7 +154,7 @@ export default function RealSexClubCountryLanding({
             <Link href="/" className="sr-only">
               TheDateCompass
             </Link>
-            <a
+            <TrackedAffiliateLink
               href={heroHref}
               target="_blank"
               rel={REL}
@@ -163,13 +163,13 @@ export default function RealSexClubCountryLanding({
               }
             >
               <RealSexClubWordmark />
-            </a>
+            </TrackedAffiliateLink>
             <span className="hidden items-center gap-1.5 rounded-[3px] border border-[#8b1115]/40 bg-[#9b0f13]/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-rose-200 sm:inline-flex">
               {page.ui.countryBadge}
             </span>
           </div>
 
-          <a
+          <TrackedAffiliateLink
             href={heroHref}
             target="_blank"
             rel={REL}
@@ -180,7 +180,7 @@ export default function RealSexClubCountryLanding({
           >
             {page.ui.headerCta}
             <ArrowRight size={13} />
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </header>
 
@@ -244,7 +244,7 @@ export default function RealSexClubCountryLanding({
               {/* Clickable dark-charcoal intent bars (pure links, zero inputs) */}
               <div className="mt-5 space-y-2.5">
                 {page.ui.cardIntents.map((intent) => (
-                  <a
+                  <TrackedAffiliateLink
                     key={intent}
                     href={heroHref}
                     target="_blank"
@@ -263,13 +263,13 @@ export default function RealSexClubCountryLanding({
                       size={16}
                       className="shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-[#e53940]"
                     />
-                  </a>
+                  </TrackedAffiliateLink>
                 ))}
               </div>
 
               {/* Signature Deep-Crimson Full-Width CTA Bar */}
               <div className="mt-5">
-                <a
+                <TrackedAffiliateLink
                   href={heroHref}
                   target="_blank"
                   rel={REL}
@@ -284,7 +284,7 @@ export default function RealSexClubCountryLanding({
                 >
                   {page.ui.heroCta}
                   <ArrowRight size={16} />
-                </a>
+                </TrackedAffiliateLink>
                 <p className="mt-3 text-center text-xs font-medium text-neutral-400">
                   {page.ui.heroNote}
                 </p>
@@ -376,7 +376,7 @@ export default function RealSexClubCountryLanding({
             </div>
 
             <div className="mt-9 text-center">
-              <a
+              <TrackedAffiliateLink
                 href={midHref}
                 target="_blank"
                 rel={REL}
@@ -391,7 +391,7 @@ export default function RealSexClubCountryLanding({
               >
                 {page.ui.midCta}
                 <ArrowRight size={15} />
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>
@@ -420,7 +420,7 @@ export default function RealSexClubCountryLanding({
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {page.ui.regions.map((item) => (
-                <a
+                <TrackedAffiliateLink
                   key={item.region}
                   href={midHref}
                   target="_blank"
@@ -449,7 +449,7 @@ export default function RealSexClubCountryLanding({
                     {page.ui.regionExplorePrefix} {item.region}
                     <ArrowRight size={14} />
                   </span>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
           </div>
@@ -562,7 +562,7 @@ export default function RealSexClubCountryLanding({
                 {page.ui.finalBody}
               </p>
               <div className="mt-6 flex justify-center">
-                <a
+                <TrackedAffiliateLink
                   href={endHref}
                   target="_blank"
                   rel={REL}
@@ -577,7 +577,7 @@ export default function RealSexClubCountryLanding({
                 >
                   {page.ui.finalCta}
                   <ArrowRight size={16} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
               <p className="mt-4 text-xs text-neutral-400">
                 {page.ui.disclosurePrefix}{" "}
@@ -632,7 +632,7 @@ export default function RealSexClubCountryLanding({
             : "pointer-events-none translate-y-full opacity-0"
         }`}
       >
-        <a
+        <TrackedAffiliateLink
           href={endHref}
           target="_blank"
           rel={REL}
@@ -643,7 +643,7 @@ export default function RealSexClubCountryLanding({
         >
           {page.ui.stickyCta}
           <ArrowRight size={15} />
-        </a>
+        </TrackedAffiliateLink>
       </div>
 
       <Footer />

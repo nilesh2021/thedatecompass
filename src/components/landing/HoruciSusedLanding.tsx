@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 
 import Footer from "@/components/Home/Footer";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import {
   HORUCISUSED_COUNTRY_CODE,
   horucisusedFaqs,
@@ -115,7 +115,7 @@ export default function HoruciSusedLanding() {
             </span>
           </div>
 
-          <a
+          <TrackedAffiliateLink
             href={heroHref}
             target="_blank"
             rel={REL}
@@ -130,7 +130,7 @@ export default function HoruciSusedLanding() {
           >
             <span>{horucisusedOffer.ctaLabel}</span>
             <ArrowRight size={14} />
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </header>
 
@@ -166,7 +166,7 @@ export default function HoruciSusedLanding() {
 
             {/* Reference-matched dual direct affiliate CTA buttons */}
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-              <a
+              <TrackedAffiliateLink
                 href={heroHref}
                 target="_blank"
                 rel={REL}
@@ -181,9 +181,9 @@ export default function HoruciSusedLanding() {
               >
                 <span>{horucisusedOffer.ctaLabel}</span>
                 <ArrowRight size={15} />
-              </a>
+              </TrackedAffiliateLink>
 
-              <a
+              <TrackedAffiliateLink
                 href={heroHref}
                 target="_blank"
                 rel={REL}
@@ -197,7 +197,7 @@ export default function HoruciSusedLanding() {
                 className="inline-flex min-h-[46px] w-full min-w-[190px] items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-xs font-extrabold uppercase tracking-[0.1em] text-[#141418] transition hover:-translate-y-0.5 hover:bg-neutral-100 sm:w-auto"
               >
                 <span>{horucisusedOffer.secondaryCtaLabel}</span>
-              </a>
+              </TrackedAffiliateLink>
             </div>
 
             <p className="mx-auto mt-4 max-w-md text-[11px] leading-5 text-neutral-400">
@@ -214,7 +214,7 @@ export default function HoruciSusedLanding() {
             <div className="mx-auto mt-10 max-w-3xl">
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
                 {horucisusedHeroStrip.map((member) => (
-                  <a
+                  <TrackedAffiliateLink
                     key={member.handle}
                     href={heroHref}
                     target="_blank"
@@ -249,7 +249,7 @@ export default function HoruciSusedLanding() {
                         {member.city} · {member.age}
                       </p>
                     </div>
-                  </a>
+                  </TrackedAffiliateLink>
                 ))}
               </div>
               <p className="mt-2.5 text-[11px] text-neutral-500">
@@ -302,7 +302,7 @@ export default function HoruciSusedLanding() {
                     <ShieldCheck size={15} className="text-[#ff7b93]" />
                     Discreet mobile &amp; desktop access · 18+
                   </span>
-                  <a
+                  <TrackedAffiliateLink
                     href={midHref}
                     target="_blank"
                     rel={REL}
@@ -317,7 +317,7 @@ export default function HoruciSusedLanding() {
                   >
                     <span>Explore Site</span>
                     <ArrowRight size={13} />
-                  </a>
+                  </TrackedAffiliateLink>
                 </div>
               </div>
             </div>
@@ -346,7 +346,7 @@ export default function HoruciSusedLanding() {
 
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {horucisusedGalleryProfiles.map((profile) => (
-                <a
+                <TrackedAffiliateLink
                   key={profile.handle}
                   href={midHref}
                   target="_blank"
@@ -377,12 +377,12 @@ export default function HoruciSusedLanding() {
                       {profile.city} · {profile.age}
                     </p>
                   </div>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
 
             <div className="mt-9 flex justify-center">
-              <a
+              <TrackedAffiliateLink
                 href={midHref}
                 target="_blank"
                 rel={REL}
@@ -397,7 +397,7 @@ export default function HoruciSusedLanding() {
               >
                 <span>Browse Live Profiles on Horúci Sused</span>
                 <ArrowRight size={15} />
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>
@@ -428,7 +428,7 @@ export default function HoruciSusedLanding() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {horucisusedRegions.map((item) => (
-                <a
+                <TrackedAffiliateLink
                   key={item.region}
                   href={midHref}
                   target="_blank"
@@ -457,7 +457,7 @@ export default function HoruciSusedLanding() {
                     Explore {item.region}
                     <ArrowRight size={14} />
                   </span>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
 
@@ -524,7 +524,7 @@ export default function HoruciSusedLanding() {
                 you.
               </p>
               <div className="mt-6 flex justify-center">
-                <a
+                <TrackedAffiliateLink
                   href={endHref}
                   target="_blank"
                   rel={REL}
@@ -539,7 +539,7 @@ export default function HoruciSusedLanding() {
                 >
                   <span>{horucisusedOffer.ctaLabel} Free</span>
                   <ArrowRight size={16} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
               <p className="mx-auto mt-5 max-w-md text-[11px] leading-5 text-neutral-400">
                 Affiliate link · Adults 18+. TheDateCompass may earn a
@@ -592,7 +592,7 @@ export default function HoruciSusedLanding() {
         aria-label="Horúci Sused Slovakia call to action"
         aria-hidden={!showSticky}
       >
-        <a
+        <TrackedAffiliateLink
           href={endHref}
           target="_blank"
           rel={REL}
@@ -607,7 +607,7 @@ export default function HoruciSusedLanding() {
         >
           <span>{horucisusedOffer.ctaLabel} Free</span>
           <ArrowRight size={15} />
-        </a>
+        </TrackedAffiliateLink>
       </div>
 
       <Footer />

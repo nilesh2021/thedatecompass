@@ -21,7 +21,7 @@ import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection"
 import GrannyHunterCountryAvailability from "@/components/landing/GrannyHunterCountryAvailability";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 
@@ -85,7 +85,7 @@ function VisitCta({
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -102,7 +102,7 @@ function VisitCta({
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
@@ -229,7 +229,7 @@ export default function GrannyHunterLanding() {
             <div className="relative mx-auto w-full max-w-[370px]">
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#8b4d63]/40 via-[#c9a87c]/20 to-[#6b3a4a]/30 opacity-55 blur-2xl" />
 
-              <a
+              <TrackedAffiliateLink
                 href={appendGoPlacement(affiliateUrl, "lp_hero")}
                 target="_blank"
                 rel={REL}
@@ -265,7 +265,7 @@ export default function GrannyHunterLanding() {
                     </div>
                   </div>
                 </div>
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>

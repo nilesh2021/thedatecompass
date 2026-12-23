@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Check, MapPin, ShieldCheck } from "lucide-react";
 
 import Footer from "@/components/Home/Footer";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import {
   HOOKUPFINDER_COUNTRY_CODE,
   hookupfinderCardHighlights,
@@ -146,7 +146,7 @@ export default function HookUpFinderLanding() {
             </span>
           </div>
 
-          <a
+          <TrackedAffiliateLink
             href={heroHref}
             target="_blank"
             rel={REL}
@@ -161,7 +161,7 @@ export default function HookUpFinderLanding() {
           >
             <span>Visit HookUpFinder</span>
             <ArrowRight size={14} />
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </header>
 
@@ -196,7 +196,7 @@ export default function HookUpFinderLanding() {
 
               {/* Dual editorial portraits echoing Image 1 */}
               <div className="relative mt-7 grid w-full max-w-lg grid-cols-2 gap-3 sm:gap-4">
-                <a
+                <TrackedAffiliateLink
                   href={heroHref}
                   target="_blank"
                   rel={REL}
@@ -223,9 +223,9 @@ export default function HookUpFinderLanding() {
                       Cape Town
                     </span>
                   </div>
-                </a>
+                </TrackedAffiliateLink>
 
-                <a
+                <TrackedAffiliateLink
                   href={heroHref}
                   target="_blank"
                   rel={REL}
@@ -252,7 +252,7 @@ export default function HookUpFinderLanding() {
                       Johannesburg
                     </span>
                   </div>
-                </a>
+                </TrackedAffiliateLink>
               </div>
             </div>
 
@@ -293,7 +293,7 @@ export default function HookUpFinderLanding() {
                 ))}
               </ul>
 
-              <a
+              <TrackedAffiliateLink
                 href={heroHref}
                 target="_blank"
                 rel={REL}
@@ -308,7 +308,7 @@ export default function HookUpFinderLanding() {
               >
                 <span>{hookupfinderOffer.ctaLabel}</span>
                 <ArrowRight size={17} />
-              </a>
+              </TrackedAffiliateLink>
 
               <p className="mt-4 text-center text-[11px] leading-5 text-neutral-500">
                 Independent showcase by TheDateCompass. Clicking opens
@@ -336,7 +336,7 @@ export default function HookUpFinderLanding() {
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {hookupfinderCities.slice(0, 6).map((city) => (
-                <a
+                <TrackedAffiliateLink
                   key={city}
                   href={heroHref}
                   target="_blank"
@@ -352,7 +352,7 @@ export default function HookUpFinderLanding() {
                 >
                   <MapPin size={11} className="text-[#D94A4A]" />
                   {city}
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
           </div>
@@ -431,7 +431,7 @@ export default function HookUpFinderLanding() {
                   ))}
                 </ol>
 
-                <a
+                <TrackedAffiliateLink
                   href={midHref}
                   target="_blank"
                   rel={REL}
@@ -446,7 +446,7 @@ export default function HookUpFinderLanding() {
                 >
                   <span>Continue to HookUpFinder</span>
                   <ArrowRight size={15} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
             </div>
 
@@ -462,7 +462,7 @@ export default function HookUpFinderLanding() {
                     messaging are hosted on HookUpFinder.
                   </p>
                 </div>
-                <a
+                <TrackedAffiliateLink
                   href={midHref}
                   target="_blank"
                   rel={REL}
@@ -477,12 +477,12 @@ export default function HookUpFinderLanding() {
                 >
                   Browse live site
                   <ArrowRight size={14} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
 
               <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
                 {hookupfinderPreviewProfiles.map((profile) => (
-                  <a
+                  <TrackedAffiliateLink
                     key={profile.handle}
                     href={midHref}
                     target="_blank"
@@ -516,7 +516,7 @@ export default function HookUpFinderLanding() {
                         {profile.bio}
                       </p>
                     </div>
-                  </a>
+                  </TrackedAffiliateLink>
                 ))}
               </div>
             </div>
@@ -549,7 +549,7 @@ export default function HookUpFinderLanding() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {hookupfinderRegions.map((region) => (
-                <a
+                <TrackedAffiliateLink
                   key={region.province}
                   href={midHref}
                   target="_blank"
@@ -578,7 +578,7 @@ export default function HookUpFinderLanding() {
                     Explore {region.province} singles
                     <ArrowRight size={14} />
                   </span>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
 
@@ -644,7 +644,7 @@ export default function HookUpFinderLanding() {
                 current terms, and connect with singles near you.
               </p>
               <div className="mt-6 flex justify-center">
-                <a
+                <TrackedAffiliateLink
                   href={endHref}
                   target="_blank"
                   rel={REL}
@@ -659,7 +659,7 @@ export default function HookUpFinderLanding() {
                 >
                   <span>{hookupfinderOffer.ctaLabel}</span>
                   <ArrowRight size={17} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
               <p className="mx-auto mt-5 max-w-md text-[11px] leading-5 text-neutral-400">
                 Affiliate link · Adults 18+. TheDateCompass may earn a
@@ -706,7 +706,7 @@ export default function HookUpFinderLanding() {
         aria-label="HookUpFinder South Africa call to action"
         aria-hidden={!showSticky}
       >
-        <a
+        <TrackedAffiliateLink
           href={endHref}
           target="_blank"
           rel={REL}
@@ -721,7 +721,7 @@ export default function HookUpFinderLanding() {
         >
           <span>{hookupfinderOffer.ctaLabel}</span>
           <ArrowRight size={16} />
-        </a>
+        </TrackedAffiliateLink>
       </div>
 
       <Footer />

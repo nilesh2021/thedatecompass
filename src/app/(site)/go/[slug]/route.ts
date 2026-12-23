@@ -12,7 +12,11 @@ import {
   resolveAffiliateCountryFromRequest,
   withAffiliateSourceTags,
 } from "@/lib/affiliateUrl";
-import { isGoBotUserAgent, shouldSkipGoRedirect } from "@/lib/goBot";
+import {
+  isAuthenticGoBrowserRequest,
+  isGoBotUserAgent,
+  shouldSkipGoRedirect,
+} from "@/lib/goBot";
 import { notFound, redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 
@@ -57,6 +61,7 @@ function botResponse(): Response {
 function guardGoRequest(request: Request): Response | null {
   if (shouldSkipGoRedirect(request)) return skipResponse();
   if (isGoBotUserAgent(request.headers.get("user-agent"))) return botResponse();
+  if (!isAuthenticGoBrowserRequest(request)) return botResponse();
   return null;
 }
 

@@ -16,7 +16,7 @@ import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 
 import {
@@ -80,7 +80,7 @@ function VisitCta({
 
   if (compact) {
     return (
-      <a
+      <TrackedAffiliateLink
         href={trackedHref}
         target="_blank"
         rel={REL}
@@ -88,12 +88,12 @@ function VisitCta({
         onClick={() => trackAffiliateClick(beijosquentesOffer.name, placement)}
       >
         {text}
-      </a>
+      </TrackedAffiliateLink>
     );
   }
 
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -109,7 +109,7 @@ function VisitCta({
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

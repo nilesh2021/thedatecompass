@@ -58,7 +58,7 @@ function OfferCta({
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -74,7 +74,7 @@ function OfferCta({
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

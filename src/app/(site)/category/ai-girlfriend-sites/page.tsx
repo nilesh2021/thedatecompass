@@ -4,7 +4,7 @@ import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import Image from "next/image";
 import Link from "next/link";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 
@@ -37,7 +37,7 @@ export default function AIGirlfriendLanding() {
             </p>
 
             <div className="mt-8 flex justify-center gap-4">
-              <a
+              <TrackedAffiliateLink
                 href={goHref("lp_hero")}
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
@@ -45,7 +45,7 @@ export default function AIGirlfriendLanding() {
                 className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white"
               >
                 Start Chatting
-              </a>
+              </TrackedAffiliateLink>
 
               <Link href="#features" className="rounded-full border border-white/20 px-6 py-3 font-semibold">
                 Learn More
@@ -93,7 +93,7 @@ export default function AIGirlfriendLanding() {
         <section className="py-12">
           <div className="container mx-auto px-6 text-center">
             <p className="text-gray-400">Ready to try?</p>
-            <a
+            <TrackedAffiliateLink
               href={goHref("lp_end")}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
@@ -101,7 +101,7 @@ export default function AIGirlfriendLanding() {
               className="mt-4 inline-block rounded-full bg-pink-500 px-8 py-3 font-semibold text-white"
             >
               Start Chatting Now
-            </a>
+            </TrackedAffiliateLink>
           </div>
         </section>
       </main>

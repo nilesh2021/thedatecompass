@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { adultImages } from "@/data/adultOfferImages";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 
 export const TRANSDATE_NORWAY_URL = "/go/transdate";
@@ -75,7 +75,7 @@ function AffiliateLink({
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement, "norway");
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -83,7 +83,7 @@ function AffiliateLink({
       onClick={() => trackAffiliateClick(OFFER_NAME, placement, COUNTRY)}
     >
       {children}
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

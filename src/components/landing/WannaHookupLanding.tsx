@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Flame, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 
 import Footer from "@/components/Home/Footer";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import {
   WANNAHOOKUP_COUNTRY_CODE,
   wannahookupFaqs,
@@ -118,7 +118,7 @@ export default function WannaHookupLanding() {
             </span>
           </div>
 
-          <a
+          <TrackedAffiliateLink
             href={heroHref}
             target="_blank"
             rel={REL}
@@ -133,7 +133,7 @@ export default function WannaHookupLanding() {
           >
             Enter now
             <ArrowRight size={14} />
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </header>
 
@@ -179,7 +179,7 @@ export default function WannaHookupLanding() {
 
               {/* Primary signature golden-yellow bar CTA */}
               <div className="mt-7">
-                <a
+                <TrackedAffiliateLink
                   href={heroHref}
                   target="_blank"
                   rel={REL}
@@ -194,7 +194,7 @@ export default function WannaHookupLanding() {
                 >
                   Enter now
                   <ArrowRight size={17} />
-                </a>
+                </TrackedAffiliateLink>
 
                 <p className="mt-3.5 text-center text-base font-semibold text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
                   It&apos;s free to join!
@@ -242,7 +242,7 @@ export default function WannaHookupLanding() {
 
             {/* Minimal bottom-right direct offer tag */}
             <div className="absolute bottom-5 right-5 z-10 hidden sm:block">
-              <a
+              <TrackedAffiliateLink
                 href={heroHref}
                 target="_blank"
                 rel={REL}
@@ -258,7 +258,7 @@ export default function WannaHookupLanding() {
                 <span className="h-2 w-2 rounded-full bg-[#f7c548]" aria-hidden />
                 Instant access · US Adults 18+
                 <ArrowRight size={13} />
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>
@@ -332,7 +332,7 @@ export default function WannaHookupLanding() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <a
+                  <TrackedAffiliateLink
                     href={midHref}
                     target="_blank"
                     rel={REL}
@@ -347,7 +347,7 @@ export default function WannaHookupLanding() {
                   >
                     Enter WannaHookup Free
                     <ArrowRight size={15} />
-                  </a>
+                  </TrackedAffiliateLink>
                   <span className="text-xs font-medium text-neutral-400">
                     Free initial signup · Adults 18+
                   </span>
@@ -394,7 +394,7 @@ export default function WannaHookupLanding() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {wannahookupRegions.map((item) => (
-                <a
+                <TrackedAffiliateLink
                   key={item.region}
                   href={midHref}
                   target="_blank"
@@ -423,7 +423,7 @@ export default function WannaHookupLanding() {
                     Explore {item.region}
                     <ArrowRight size={14} />
                   </span>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
 
@@ -489,7 +489,7 @@ export default function WannaHookupLanding() {
                 site terms, and start connecting with local US singles 18+.
               </p>
               <div className="mt-6 flex justify-center">
-                <a
+                <TrackedAffiliateLink
                   href={endHref}
                   target="_blank"
                   rel={REL}
@@ -504,7 +504,7 @@ export default function WannaHookupLanding() {
                 >
                   Enter WannaHookup Now
                   <ArrowRight size={16} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
               <p className="mt-4 text-xs text-neutral-400">
                 Affiliate link · Adults 18+. TheDateCompass may earn a
@@ -561,7 +561,7 @@ export default function WannaHookupLanding() {
             : "pointer-events-none translate-y-full opacity-0"
         }`}
       >
-        <a
+        <TrackedAffiliateLink
           href={endHref}
           target="_blank"
           rel={REL}
@@ -576,7 +576,7 @@ export default function WannaHookupLanding() {
         >
           Enter WannaHookup Free
           <ArrowRight size={15} />
-        </a>
+        </TrackedAffiliateLink>
       </div>
 
       <Footer />

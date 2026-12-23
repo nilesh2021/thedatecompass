@@ -23,7 +23,7 @@ import Footer from "@/components/Home/Footer";
 import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
@@ -87,7 +87,7 @@ function VisitCta({
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -103,7 +103,7 @@ function VisitCta({
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
@@ -228,7 +228,7 @@ export default function CasualDatingLanding() {
             <div className="relative mx-auto w-full max-w-[360px]">
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-red-600/40 via-rose-900/30 to-red-700/20 opacity-55 blur-2xl" />
 
-              <a
+              <TrackedAffiliateLink
                 href={appendGoPlacement(affiliateUrl, "lp_hero")}
                 target="_blank"
                 rel={REL}
@@ -261,7 +261,7 @@ export default function CasualDatingLanding() {
                     </div>
                   </div>
                 </div>
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
 
@@ -399,7 +399,7 @@ export default function CasualDatingLanding() {
               </div>
             </div>
 
-            <a
+            <TrackedAffiliateLink
               href={appendGoPlacement(affiliateUrl, "lp_mid")}
               target="_blank"
               rel={REL}
@@ -416,7 +416,7 @@ export default function CasualDatingLanding() {
                 height={250}
                 className="block"
               />
-            </a>
+            </TrackedAffiliateLink>
 
             <div className="lg:hidden">
               <VisitCta

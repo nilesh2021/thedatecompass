@@ -36,3 +36,33 @@ export function shouldSkipGoRedirect(request: Request): boolean {
   if (isMissingGoUserAgent(request.headers.get("user-agent"))) return true;
   return isGoPrefetchRequest(request.headers);
 }
+
+export function acceptsGoHtml(request: Request): boolean {
+  const accept = request.headers.get("accept")?.toLowerCase() ?? "";
+  return accept.includes("text/html");
+}
+
+/** Chrome, Chromium, Edge, and Firefox always send Fetch Metadata on real clicks. */
+export function requiresGoFetchMetadata(
+  userAgent: string | null | undefined,
+): boolean {
+  const ua = userAgent ?? "";
+  return /chrome\/|chromium\/|crios\/|edg\/|firefox\//i.test(ua);
+}
+
+export function hasGoNavigationFetchMetadata(headers: Headers): boolean {
+  const mode = headers.get("sec-fetch-mode")?.trim().toLowerCase() ?? "";
+  const dest = headers.get("sec-fetch-dest")?.trim().toLowerCase() ?? "";
+  return mode === "navigate" && dest === "document";
+}
+
+/**
+ * Browser-authenticity checks for real navigations. Safari and iOS WebViews
+ * skip Fetch Metadata because those clients do not always send it.
+ */
+export function isAuthenticGoBrowserRequest(request: Request): boolean {
+  if (!acceptsGoHtml(request)) return false;
+  const userAgent = request.headers.get("user-agent");
+  if (!requiresGoFetchMetadata(userAgent)) return true;
+  return hasGoNavigationFetchMetadata(request.headers);
+}

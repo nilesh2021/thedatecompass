@@ -40,6 +40,19 @@ h6 {
 }
 
 @layer components {
+  .tdc-affiliate-cta {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    padding: 0;
+    text-align: inherit;
+  }
+
   .tdc-eyebrow {
     @apply text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-rose;
   }

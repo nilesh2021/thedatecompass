@@ -17,7 +17,7 @@ import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
 
@@ -67,7 +67,7 @@ function VisitCta({
 
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -79,7 +79,7 @@ function VisitCta({
         size={16}
         className="transition-transform duration-300 group-hover:translate-x-1"
       />
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
@@ -491,7 +491,7 @@ export default function GrannyHunterLandingV2() {
                   caption: "Quality over quantity",
                 },
               ].map(({ src, alt, caption }) => (
-                <a
+                <TrackedAffiliateLink
                   key={caption}
                   href={galleryHref}
                   target="_blank"
@@ -514,7 +514,7 @@ export default function GrannyHunterLandingV2() {
                       className="ml-1 inline transition-transform group-hover:translate-x-1"
                     />
                   </p>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
           </div>

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import {
   useEffect,
   useState,
-  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
   type MouseEvent,
 } from "react";
 import {
@@ -39,7 +39,30 @@ export function useTrackedAffiliateUrl(
   return href;
 }
 
-type TrackedAffiliateLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+function goParamsFromHref(href: string): {
+  slug?: string;
+  placement?: string;
+  page?: string;
+  country?: string;
+} {
+  try {
+    const url = new URL(href, "https://www.thedatecompass.com");
+    if (!url.pathname.startsWith("/go/")) return {};
+    return {
+      slug: url.pathname.slice("/go/".length) || undefined,
+      placement: url.searchParams.get("placement") ?? undefined,
+      page: url.searchParams.get("page") ?? undefined,
+      country: url.searchParams.get("country") ?? undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
+type TrackedAffiliateLinkProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "href"
+> & {
   href: string;
   placement?: string;
   country?: string;
@@ -47,6 +70,9 @@ type TrackedAffiliateLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   page?: string;
   /** When set, fires GA4 affiliate_click on click. */
   offerName?: string;
+  /** Kept for call-site compatibility; buttons always open a new tab. */
+  target?: string;
+  rel?: string;
 };
 
 export default function TrackedAffiliateLink({
@@ -56,25 +82,36 @@ export default function TrackedAffiliateLink({
   page,
   offerName,
   onClick,
+  className,
+  target: _target,
+  rel: _rel,
+  type: _type,
   ...props
 }: TrackedAffiliateLinkProps) {
   const trackedHref = useTrackedAffiliateUrl(href, placement, country, page);
+  const go = goParamsFromHref(trackedHref);
 
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (offerName && placement) {
       trackAffiliateClick(offerName, placement, country);
     } else if (offerName) {
       trackAffiliateClick(offerName, placement ?? "card", country);
     }
     onClick?.(event);
+    if (event.defaultPrevented) return;
+    window.open(trackedHref, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <a
-      target="_blank"
-      rel="nofollow sponsored noopener noreferrer"
+    <button
       {...props}
-      href={trackedHref}
+      type="button"
+      className={["tdc-affiliate-cta", className].filter(Boolean).join(" ")}
+      data-affiliate-cta=""
+      data-offer-slug={go.slug}
+      data-placement={go.placement ?? placement}
+      data-page={go.page}
+      data-country={go.country ?? country}
       onClick={handleClick}
     />
   );

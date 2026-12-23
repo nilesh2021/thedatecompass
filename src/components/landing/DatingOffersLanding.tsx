@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 import "@/app/top-offers/sparq.css";
 
@@ -137,14 +137,14 @@ export default function DatingOffersLanding() {
             ))}
           </ul>
 
-          <a
+          <TrackedAffiliateLink
             href={goHref("lp_hero")}
             target="_blank"
             rel={REL}
             className="hidden rounded-full bg-[#1a1515] px-6 py-2.5 text-sm text-white transition hover:bg-[#333] lg:inline-block"
           >
             Join the community
-          </a>
+          </TrackedAffiliateLink>
         </div>
 
         {menuOpen && (
@@ -162,14 +162,14 @@ export default function DatingOffersLanding() {
                 </li>
               ))}
             </ul>
-            <a
+            <TrackedAffiliateLink
               href={goHref("lp_hero")}
               target="_blank"
               rel={REL}
               className="mt-4 block rounded-full bg-[#1a1515] px-6 py-3 text-center text-sm text-white"
             >
               Join the community
-            </a>
+            </TrackedAffiliateLink>
           </div>
         )}
       </nav>
@@ -188,14 +188,14 @@ export default function DatingOffersLanding() {
               conversation than a hundred small talks. No games. Just chemistry.
             </p>
             <div className="mb-6 flex flex-wrap items-center gap-4">
-              <a
+              <TrackedAffiliateLink
                 href={goHref("lp_hero")}
                 target="_blank"
                 rel={REL}
                 className="rounded-full bg-[#f85c50] px-7 py-3 font-medium text-white transition hover:bg-[#e54a3e]"
               >
                 Create a free profile
-              </a>
+              </TrackedAffiliateLink>
               <a
                 href="#offers"
                 className="font-medium text-[#1a1515] transition hover:text-[#f85c50]"
@@ -269,7 +269,7 @@ export default function DatingOffersLanding() {
 
           <div className="grid gap-5 md:grid-cols-2">
             {deals.map((deal) => (
-              <a
+              <TrackedAffiliateLink
                 key={`${deal.title}-${deal.badge ?? "default"}`}
                 href={goHref("lp_mid")}
                 target="_blank"
@@ -282,7 +282,7 @@ export default function DatingOffersLanding() {
                   <h3 className="deal-title">{deal.title}</h3>
                   <span className="deal-arrow">→</span>
                 </div>
-              </a>
+              </TrackedAffiliateLink>
             ))}
           </div>
         </div>

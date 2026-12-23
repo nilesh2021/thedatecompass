@@ -76,7 +76,7 @@ type SiloCtaProps = {
 
 /**
  * Outbound CTA for the review silos. AffiliateCta supplies
- * rel="nofollow sponsored noopener noreferrer", the tracked /go/ href and the
+ * a button CTA that opens the tracked /go/ URL, plus the
  * GA4 affiliate_click event.
  */
 export default function SiloCta({

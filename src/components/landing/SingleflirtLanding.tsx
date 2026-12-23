@@ -16,7 +16,7 @@ import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 
@@ -77,7 +77,7 @@ function VisitCta({
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -93,7 +93,7 @@ function VisitCta({
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
@@ -207,7 +207,7 @@ export default function SingleflirtLanding() {
             <div className="relative mx-auto w-full max-w-[360px]">
               <div className="absolute -inset-4 rounded-[2rem] bg-brand-rose/30 opacity-70 blur-3xl" />
 
-              <a
+              <TrackedAffiliateLink
                 href={appendGoPlacement(affiliateUrl, "lp_hero")}
                 target="_blank"
                 rel={REL}
@@ -238,7 +238,7 @@ export default function SingleflirtLanding() {
                     </div>
                   </div>
                 </div>
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
 

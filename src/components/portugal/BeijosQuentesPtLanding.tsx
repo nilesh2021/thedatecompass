@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronRight, Info, MapPin, ShieldCheck } from "lucide-react";
 
 import Footer from "@/components/Home/Footer";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import {
   BEIJOSQUENTES_PT_COUNTRY_CODE,
   beijosquentesPtAgeQuickLinks,
@@ -115,7 +115,7 @@ export default function BeijosQuentesPtLanding() {
             </span>
           </div>
 
-          <a
+          <TrackedAffiliateLink
             href={heroHref}
             target="_blank"
             rel={REL}
@@ -129,10 +129,10 @@ export default function BeijosQuentesPtLanding() {
             className="justify-self-center transition hover:opacity-85"
           >
             <BeijosQuentesLogo size="md" />
-          </a>
+          </TrackedAffiliateLink>
 
           <div className="flex justify-end">
-            <a
+            <TrackedAffiliateLink
               href={heroHref}
               target="_blank"
               rel={REL}
@@ -147,7 +147,7 @@ export default function BeijosQuentesPtLanding() {
             >
               Entrar
               <ArrowRight size={13} />
-            </a>
+            </TrackedAffiliateLink>
           </div>
         </div>
       </header>
@@ -156,7 +156,7 @@ export default function BeijosQuentesPtLanding() {
       <div className="border-b border-neutral-200/80 bg-[#ececec] px-4 py-3 text-center">
         <p className="mx-auto max-w-4xl text-xs font-medium text-[#1f1f1f] sm:text-sm">
           Ela quer divertir-se. Talvez contigo?{" "}
-          <a
+          <TrackedAffiliateLink
             href={heroHref}
             target="_blank"
             rel={REL}
@@ -170,7 +170,7 @@ export default function BeijosQuentesPtLanding() {
             className="font-bold text-[#e60067] underline-offset-2 hover:underline"
           >
             Entra em contacto agora!
-          </a>
+          </TrackedAffiliateLink>
         </p>
       </div>
 
@@ -182,7 +182,7 @@ export default function BeijosQuentesPtLanding() {
         >
           <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             {/* LEFT: Studio Portrait with Crisp Hot-Magenta Frame */}
-            <a
+            <TrackedAffiliateLink
               href={heroHref}
               target="_blank"
               rel={REL}
@@ -206,7 +206,7 @@ export default function BeijosQuentesPtLanding() {
               <span className="absolute bottom-3 left-3 rounded-[3px] bg-white/92 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] shadow-sm backdrop-blur-xs">
                 Portugal · Maiores de 18 anos
               </span>
-            </a>
+            </TrackedAffiliateLink>
 
             {/* RIGHT: Clean Numbered Headline + Preference Quick-Links + SEGUINTE CTA */}
             <div className="mx-auto w-full max-w-md md:mx-0">
@@ -230,7 +230,7 @@ export default function BeijosQuentesPtLanding() {
               {/* Clickable age preference quick-links (pure links — zero forms) */}
               <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {beijosquentesPtAgeQuickLinks.map((option) => (
-                  <a
+                  <TrackedAffiliateLink
                     key={option.label}
                     href={heroHref}
                     target="_blank"
@@ -251,13 +251,13 @@ export default function BeijosQuentesPtLanding() {
                       size={15}
                       className="shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-[#e60067]"
                     />
-                  </a>
+                  </TrackedAffiliateLink>
                 ))}
               </div>
 
               {/* Signature Vivid Hot-Magenta SEGUINTE CTA Button */}
               <div className="mt-4">
-                <a
+                <TrackedAffiliateLink
                   href={heroHref}
                   target="_blank"
                   rel={REL}
@@ -272,7 +272,7 @@ export default function BeijosQuentesPtLanding() {
                 >
                   SEGUINTE
                   <ArrowRight size={16} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
 
               <p className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-neutral-500">
@@ -356,7 +356,7 @@ export default function BeijosQuentesPtLanding() {
             </div>
 
             <div className="mt-9 text-center">
-              <a
+              <TrackedAffiliateLink
                 href={midHref}
                 target="_blank"
                 rel={REL}
@@ -371,7 +371,7 @@ export default function BeijosQuentesPtLanding() {
               >
                 Visitar BeijosQuentes Grátis
                 <ArrowRight size={15} />
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </section>
@@ -402,7 +402,7 @@ export default function BeijosQuentesPtLanding() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {beijosquentesPtRegions.map((item) => (
-                <a
+                <TrackedAffiliateLink
                   key={item.region}
                   href={midHref}
                   target="_blank"
@@ -431,7 +431,7 @@ export default function BeijosQuentesPtLanding() {
                     Explorar {item.region}
                     <ArrowRight size={14} />
                   </span>
-                </a>
+                </TrackedAffiliateLink>
               ))}
             </div>
 
@@ -562,7 +562,7 @@ export default function BeijosQuentesPtLanding() {
                 18+ perto de ti.
               </p>
               <div className="mt-6 flex justify-center">
-                <a
+                <TrackedAffiliateLink
                   href={endHref}
                   target="_blank"
                   rel={REL}
@@ -577,7 +577,7 @@ export default function BeijosQuentesPtLanding() {
                 >
                   SEGUINTE — ENTRAR GRÁTIS
                   <ArrowRight size={16} />
-                </a>
+                </TrackedAffiliateLink>
               </div>
               <p className="mt-4 text-xs text-neutral-500">
                 Ligação de afiliado · Maiores de 18 anos. O TheDateCompass pode
@@ -627,7 +627,7 @@ export default function BeijosQuentesPtLanding() {
             : "pointer-events-none translate-y-full opacity-0"
         }`}
       >
-        <a
+        <TrackedAffiliateLink
           href={endHref}
           target="_blank"
           rel={REL}
@@ -642,7 +642,7 @@ export default function BeijosQuentesPtLanding() {
         >
           SEGUINTE — BEIJOSQUENTES
           <ArrowRight size={15} />
-        </a>
+        </TrackedAffiliateLink>
       </div>
 
       <Footer />

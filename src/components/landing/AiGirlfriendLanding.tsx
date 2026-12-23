@@ -9,7 +9,7 @@ import DreamzLogo from "@/components/landing/DreamzLogo";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
 import MarqueeBand from "@/components/theme/MarqueeBand";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 
@@ -89,7 +89,7 @@ function CompanionCard({
   const trackedHref = useTrackedAffiliateUrl(href, placement);
 
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel="nofollow sponsored noopener noreferrer"
@@ -126,7 +126,7 @@ function CompanionCard({
           </span>
         </p>
       </div>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
@@ -186,7 +186,7 @@ export default function AiGirlfriendLanding() {
               </ul>
 
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap gap-3">
-                <a
+                <TrackedAffiliateLink
                   href={goHref("lp_hero")}
                   target="_blank"
                   rel="nofollow sponsored noopener noreferrer"
@@ -194,7 +194,7 @@ export default function AiGirlfriendLanding() {
                   onClick={() => trackOfferClick("lp_hero")}
                 >
                   Try Dreamz.ai Free →
-                </a>
+                </TrackedAffiliateLink>
 
 
 
@@ -214,7 +214,7 @@ export default function AiGirlfriendLanding() {
             </div>
 
             {/* Small featured video */}
-            <a
+            <TrackedAffiliateLink
               href={goHref("lp_hero")}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
@@ -234,7 +234,7 @@ export default function AiGirlfriendLanding() {
                   <p className="text-[11px] text-white/70">Tap to chat →</p>
                 </div>
               </div>
-            </a>
+            </TrackedAffiliateLink>
           </div>
 
           <MarqueeBand
@@ -260,7 +260,7 @@ export default function AiGirlfriendLanding() {
                   Explore AI companions
                 </h2>
               </div>
-              <a
+              <TrackedAffiliateLink
                 href={goHref("lp_mid")}
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
@@ -268,7 +268,7 @@ export default function AiGirlfriendLanding() {
                 className="text-sm font-semibold text-brand-rose transition hover:text-brand-rose-soft lg:text-brand-mint"
               >
                 Open full catalog on Dreamz →
-              </a>
+              </TrackedAffiliateLink>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[220px_1fr] lg:gap-6">
@@ -315,7 +315,7 @@ export default function AiGirlfriendLanding() {
                       </div>
                     </div>
                   </div>
-                  <a
+                  <TrackedAffiliateLink
                     href={goHref("lp_mid")}
                     target="_blank"
                     rel="nofollow sponsored noopener noreferrer"
@@ -323,7 +323,7 @@ export default function AiGirlfriendLanding() {
                     className="mt-4 block rounded-xl bg-brand-rose py-3 text-center text-sm font-bold text-white transition hover:bg-brand-rose"
                   >
                     Explore on Dreamz.ai →
-                  </a>
+                  </TrackedAffiliateLink>
                 </div>
               </aside>
 
@@ -399,7 +399,7 @@ export default function AiGirlfriendLanding() {
               Create your AI companion, choose a personality, and start exploring
               conversations on Dreamz.ai.
             </p>
-            <a
+            <TrackedAffiliateLink
               href={goHref("lp_end")}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
@@ -407,7 +407,7 @@ export default function AiGirlfriendLanding() {
               className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-black transition hover:bg-white/90"
             >
               Try Dreamz.ai Free →
-            </a>
+            </TrackedAffiliateLink>
             <p className="mt-4 text-xs text-gray-400 lg:text-white/35">
               Affiliate link · Adults 18+
             </p>

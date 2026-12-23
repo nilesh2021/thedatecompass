@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { adultImages } from "@/data/adultOfferImages";
 import FreeGayDatingSitesLanding from "@/components/landing/FreeGayDatingSitesLanding";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 
 const HERO_BG = "https://assets.gonaughty.com/st/static/background.jpg";
@@ -32,7 +32,7 @@ function Cta({
 
   const trackedHref = useTrackedAffiliateUrl(AFFILIATE_URL, placement, COUNTRY);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -43,7 +43,7 @@ function Cta({
       <span className="transition-transform duration-300 group-hover:translate-x-1">
         →
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

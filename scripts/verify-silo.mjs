@@ -16,6 +16,17 @@ const [siloName, base = "http://localhost:3000"] = args.filter(
 const SITE = "https://www.thedatecompass.com";
 // Middleware forces https; mimic the production proxy header.
 const init = { redirect: "manual", headers: { "x-forwarded-proto": "https" } };
+const goInit = {
+  redirect: "manual",
+  headers: {
+    "x-forwarded-proto": "https",
+    accept: "text/html",
+    "user-agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-dest": "document",
+  },
+};
 
 const CREATORS_PAGES = [
   {
@@ -224,6 +235,23 @@ const decode = (text) =>
 const attr = (tag, name) =>
   decode(tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "");
 
+const ctaButtons = (html) =>
+  html.match(/<button\b[^>]*\bdata-affiliate-cta\b[^>]*>/g) ?? [];
+
+const ctaHref = (tag) => {
+  const slug = attr(tag, "data-offer-slug");
+  if (!slug) return "";
+  const params = new URLSearchParams();
+  const country = attr(tag, "data-country");
+  const placement = attr(tag, "data-placement");
+  const page = attr(tag, "data-page");
+  if (country) params.set("country", country);
+  if (placement) params.set("placement", placement);
+  if (page) params.set("page", page);
+  const query = params.toString();
+  return query ? `/go/${slug}?${query}` : `/go/${slug}`;
+};
+
 const visibleText = (html) =>
   decode(
     html
@@ -412,31 +440,34 @@ for (const { spec, html } of pages) {
   }
 
   // ---- Links ----
+  if (/href="\/go\//.test(html)) {
+    fail(where, "page HTML still exposes href=\"/go/\" links");
+  }
   const anchors = html.match(/<a\b[^>]*>/g) ?? [];
   const linkedPaths = new Set();
+  for (const tag of ctaButtons(html)) {
+    const href = ctaHref(tag);
+    if (!href) {
+      fail(where, "affiliate CTA is missing data-offer-slug");
+      continue;
+    }
+    if (!goLinks.has(href)) goLinks.set(href, where);
+    const target = new URL(href, SITE);
+    const slug = target.pathname.slice("/go/".length);
+    if (!GO_SLUGS.includes(slug)) fail(where, `unexpected /go/ slug "${slug}"`);
+    if (!PLACEMENTS.includes(target.searchParams.get("placement"))) {
+      fail(where, `${href} has no ${silo.placementPrefix}* placement`);
+    }
+    const expectedPage = spec.pageSlug ?? spec.path.slice(1).replace(/\//g, "-");
+    if (expectedPage.length > 32) fail(where, `page slug "${expectedPage}" is longer than 32 characters`);
+    if (target.searchParams.get("page") !== expectedPage) {
+      fail(where, `${href} has page="${target.searchParams.get("page")}"`);
+    }
+  }
   for (const tag of anchors) {
     const href = attr(tag, "href");
     if (!href.startsWith("/") || href.startsWith("//")) continue;
 
-    if (href.startsWith("/go/")) {
-      if (!goLinks.has(href)) goLinks.set(href, where);
-      const rel = attr(tag, "rel").split(/\s+/);
-      for (const token of ["sponsored", "nofollow", "noopener"]) {
-        if (!rel.includes(token)) fail(where, `${href} is missing rel="${token}"`);
-      }
-      const target = new URL(href, SITE);
-      const slug = target.pathname.slice("/go/".length);
-      if (!GO_SLUGS.includes(slug)) fail(where, `unexpected /go/ slug "${slug}"`);
-      if (!PLACEMENTS.includes(target.searchParams.get("placement"))) {
-        fail(where, `${href} has no ${silo.placementPrefix}* placement`);
-      }
-      const expectedPage = spec.pageSlug ?? spec.path.slice(1).replace(/\//g, "-");
-      if (expectedPage.length > 32) fail(where, `page slug "${expectedPage}" is longer than 32 characters`);
-      if (target.searchParams.get("page") !== expectedPage) {
-        fail(where, `${href} has page="${target.searchParams.get("page")}"`);
-      }
-      continue;
-    }
 
     const path = pathOf(href);
     linkedPaths.add(path);
@@ -456,8 +487,8 @@ for (const { spec, html } of pages) {
 
   // Hero CTA sits inside the above-the-fold verdict box.
   const verdictBox = main.match(/<section id="quick-verdict"[\s\S]*?<\/section>/)?.[0] ?? "";
-  const heroHref = (verdictBox.match(/<a\b[^>]*>/g) ?? [])
-    .map((tag) => attr(tag, "href"))
+  const heroHref = ctaButtons(verdictBox)
+    .map((tag) => ctaHref(tag))
     .find((href) => href.startsWith(`/go/${spec.heroSlug}?`));
   if (!heroHref) {
     fail(where, `verdict box has no /go/${spec.heroSlug} CTA`);
@@ -495,8 +526,8 @@ for (const { spec, html } of pages) {
       ["verdict box", verdictBox, "hero"],
       ["bottom CTA box", bottomBox, "end"],
     ]) {
-      const targets = (box.match(/<a\b[^>]*>/g) ?? []).map(
-        (tag) => new URL(attr(tag, "href"), SITE),
+      const targets = ctaButtons(box).map(
+        (tag) => new URL(ctaHref(tag) || "/", SITE),
       );
       for (const slug of spec.versusSlugs) {
         const found = targets.some(
@@ -519,8 +550,8 @@ for (const { spec, html } of pages) {
     if (spec.noteInHero && !visibleText(verdictBox).includes(silo.note.text)) {
       fail(where, "availability note is not in the verdict box");
     }
-    const hasFallback = (scope.match(/<a\b[^>]*>/g) ?? [])
-      .map((tag) => new URL(attr(tag, "href"), SITE))
+    const hasFallback = ctaButtons(scope)
+      .map((tag) => new URL(ctaHref(tag) || "/", SITE))
       .some(
         (target) =>
           target.searchParams.get("placement") === FALLBACK_PLACEMENT &&
@@ -533,7 +564,7 @@ for (const { spec, html } of pages) {
 
   // ---- Hub: every platform in the comparison table and in a card ----
   if (spec.path === silo.hub) {
-    const targets = anchors.map((tag) => new URL(attr(tag, "href") || "/", SITE));
+    const targets = ctaButtons(html).map((tag) => new URL(ctaHref(tag) || "/", SITE));
     for (const slug of GO_SLUGS) {
       for (const placement of ["table", "card"]) {
         const found = targets.some(
@@ -596,7 +627,7 @@ const destinations = new Map(
 
 const placeholderSlugs = new Set();
 for (const [href, from] of goLinks) {
-  const res = await fetch(`${base}${href}`, init);
+  const res = await fetch(`${base}${href}`, goInit);
   const location = res.headers.get("location") ?? "";
   if (res.status !== 307 || !location) {
     fail(from, `${href} -> ${res.status} ${location}`);

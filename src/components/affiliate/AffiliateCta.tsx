@@ -3,8 +3,6 @@
 import type { ReactNode } from "react";
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 
-const REL = "nofollow sponsored noopener noreferrer";
-
 type AffiliateCtaProps = {
   href: string;
   placement: string;
@@ -18,8 +16,8 @@ type AffiliateCtaProps = {
 };
 
 /**
- * Shared outbound CTA: TrackedAffiliateLink + GA4 affiliate_click.
- * Prefer this (or UsaAffiliateLink) over raw <a href="/go/...">.
+ * Shared outbound CTA. Renders a button so `/go/` URLs never appear as hrefs
+ * in server-rendered HTML. Click opens the tracked redirect in a new tab.
  */
 export default function AffiliateCta({
   href,
@@ -29,7 +27,6 @@ export default function AffiliateCta({
   page,
   className,
   children,
-  target = "_blank",
 }: AffiliateCtaProps) {
   return (
     <TrackedAffiliateLink
@@ -38,8 +35,6 @@ export default function AffiliateCta({
       offerName={offerName}
       country={country}
       page={page}
-      target={target}
-      rel={REL}
       className={className}
     >
       {children}

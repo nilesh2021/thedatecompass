@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { appendGoPlacement } from "@/lib/affiliateUrl";
 
@@ -73,7 +73,7 @@ export default function AIPlatformPage() {
             </p>
 
             <div className="mt-12 flex flex-wrap justify-center gap-4">
-              <a
+              <TrackedAffiliateLink
                 href={goHref("lp_hero")}
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
@@ -81,7 +81,7 @@ export default function AIPlatformPage() {
                 className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white"
               >
                 Get Started
-              </a>
+              </TrackedAffiliateLink>
 
               <Link href="#features" className="rounded-full border border-white/20 px-6 py-3 font-semibold">
                 Learn More
@@ -261,7 +261,7 @@ export default function AIPlatformPage() {
             </p>
 
             <div className="mt-8">
-              <a
+              <TrackedAffiliateLink
                 href={goHref("lp_end")}
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
@@ -269,7 +269,7 @@ export default function AIPlatformPage() {
                 className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white"
               >
                 Start Free
-              </a>
+              </TrackedAffiliateLink>
             </div>
           </div>
         </div>

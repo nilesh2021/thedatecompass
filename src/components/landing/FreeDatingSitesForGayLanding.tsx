@@ -6,7 +6,7 @@ import {
   manFinderVisuals,
 } from "@/data/manFinderOffers";
 import ManFinderLogo from "@/components/landing/ManFinderLogo";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import FixedOfferCta from "./FixedOfferCta";
 
@@ -22,7 +22,7 @@ function ExploreCta({
 }) {
   const trackedHref = useTrackedAffiliateUrl(OFFER_PATH, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -33,7 +33,7 @@ function ExploreCta({
       <span className="ml-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/15 text-base transition-transform duration-300 group-hover:translate-x-0.5">
         →
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

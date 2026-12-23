@@ -36,8 +36,6 @@ export default function UsaAffiliateLink({
       placement={placement}
       country={country}
       offerName={offerName}
-      target="_blank"
-      rel="nofollow sponsored noopener noreferrer"
       aria-label={ariaLabel}
       className={className}
     >

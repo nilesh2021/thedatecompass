@@ -7,7 +7,7 @@ import {
   manFinderVisuals,
 } from "@/data/manFinderOffers";
 import ManFinderLogo from "@/components/landing/ManFinderLogo";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import FixedOfferCta from "./FixedOfferCta";
 
@@ -23,7 +23,7 @@ function ExploreCta({
 }) {
   const trackedHref = useTrackedAffiliateUrl(AFFILIATE_URL, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -34,7 +34,7 @@ function ExploreCta({
       <span className="ml-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-base transition-transform duration-300 group-hover:translate-x-0.5">
         →
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
@@ -71,7 +71,7 @@ export default function ManFinderGayDatingLanding() {
       <div className="relative z-20 border-b border-white/10 bg-[#0a0709]/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
           <ManFinderLogo size="sm" />
-          <a
+          <TrackedAffiliateLink
             href={headerHref}
             target="_blank"
             rel={REL}
@@ -81,7 +81,7 @@ export default function ManFinderGayDatingLanding() {
             className="hidden text-[11px] font-bold uppercase tracking-[0.22em] text-white/55 transition hover:text-[#ff6b93] sm:inline"
           >
             Open ManFinder →
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </div>
 

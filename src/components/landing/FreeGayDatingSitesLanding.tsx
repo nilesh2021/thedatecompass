@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Compass, MessageCircle, Sparkles } from "lucide-react";
 
 import { getOfferTabByRoute, type DatingOffer } from "@/data/datingOffersTabs";
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { getOfferAdultImage, getOfferHeroImage } from "@/data/adultOfferImages";
 
@@ -43,7 +43,7 @@ function OfferLink({
 }) {
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -51,7 +51,7 @@ function OfferLink({
       onClick={() => trackAffiliateClick(offer.name, placement)}
     >
       {children}
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

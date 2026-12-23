@@ -62,7 +62,7 @@ function VisitCta({
     COUNTRY
   );
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -77,7 +77,7 @@ function VisitCta({
       <span className="flex w-14 shrink-0 items-center justify-center bg-brand-rose text-cream">
         <ArrowUpRight size={18} />
       </span>
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 

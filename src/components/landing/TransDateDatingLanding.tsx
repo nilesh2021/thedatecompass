@@ -19,7 +19,7 @@ import Footer from "@/components/Home/Footer";
 import MarqueeBand from "@/components/theme/MarqueeBand";
 import BrowseByCountrySection from "@/components/landing/BrowseByCountrySection";
 
-import { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
+import TrackedAffiliateLink, { useTrackedAffiliateUrl } from "@/components/affiliate/TrackedAffiliateLink";
 import { trackAffiliateClick } from "@/lib/analytics";
 import { getCountryBrowseLinks } from "@/data/countryBrowseLinks";
 
@@ -81,7 +81,7 @@ function VisitCta({
 
   const trackedHref = useTrackedAffiliateUrl(href, placement);
   return (
-    <a
+    <TrackedAffiliateLink
       href={trackedHref}
       target="_blank"
       rel={REL}
@@ -93,7 +93,7 @@ function VisitCta({
         size={17}
         className="transition-transform duration-300 group-hover:translate-x-0.5"
       />
-    </a>
+    </TrackedAffiliateLink>
   );
 }
 
