@@ -13,6 +13,12 @@ import {
   withAffiliateSourceTags,
 } from "@/lib/affiliateUrl";
 import {
+  blogPathForCountry,
+  isAffiliateAllowedCountry,
+  readVercelIpCountry,
+} from "@/lib/affiliate/allowedCountries";
+import { offerAcceptsCountry } from "@/lib/affiliate/offerCountries";
+import {
   isAuthenticGoBrowserRequest,
   isGoBotUserAgent,
   shouldSkipGoRedirect,
@@ -39,6 +45,11 @@ const HUMAN_REDIRECT_HEADERS = {
   "Cache-Control": "private, no-store, no-cache, must-revalidate",
 } as const;
 
+const GEO_BLOCK_HEADERS = {
+  "X-Robots-Tag": "noindex, nofollow",
+  "Cache-Control": "private, no-store",
+} as const;
+
 function resolveGoDestination(
   slug: string,
   destination: string,
@@ -56,6 +67,13 @@ function skipResponse(): Response {
 
 function botResponse(): Response {
   return new Response("Forbidden", { status: 403, headers: NO_STORE_HEADERS });
+}
+
+function geoBlockRedirect(request: Request, path: string): NextResponse {
+  const response = NextResponse.redirect(new URL(path, request.url), 302);
+  response.headers.set("X-Robots-Tag", GEO_BLOCK_HEADERS["X-Robots-Tag"]);
+  response.headers.set("Cache-Control", GEO_BLOCK_HEADERS["Cache-Control"]);
+  return response;
 }
 
 function guardGoRequest(request: Request): Response | null {
@@ -86,6 +104,18 @@ export async function GET(request: Request, context: RouteContext) {
   // redirecting to a broken address.
   if (isGoPlaceholder(destination)) {
     redirect(GO_PLACEHOLDER_FALLBACK_PATH);
+  }
+
+  // Allowlist uses only x-vercel-ip-country. Missing header (local/preview)
+  // keeps the existing CrakRevenue redirect. Query ?country= is ignored here.
+  const visitorCountry = readVercelIpCountry(request);
+  if (visitorCountry.present) {
+    if (!visitorCountry.iso || !isAffiliateAllowedCountry(visitorCountry.iso)) {
+      return geoBlockRedirect(request, "/blog");
+    }
+    if (!offerAcceptsCountry(key, visitorCountry.iso)) {
+      return geoBlockRedirect(request, blogPathForCountry(visitorCountry.iso));
+    }
   }
 
   const outbound = resolveGoDestination(key, destination, affiliateCountry);
