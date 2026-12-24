@@ -4,12 +4,12 @@ import Footer from "@/components/Home/Footer";
 import FreeOnlineDatingUsaSinglesLanding, {
   freeOnlineDatingUsaSinglesFaqs,
 } from "@/components/landing/FreeOnlineDatingUsaSinglesLanding";
-import { adultImages } from "@/data/adultOfferImages";
+import { adultImages, toAbsoluteImageUrl } from "@/data/adultOfferImages";
 import { topicSeo } from "@/lib/pageSeo";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/free-online-dating-usa-singles`;
-const OG_IMAGE = `${SITE_URL}${adultImages.alt}`;
+const OG_IMAGE = toAbsoluteImageUrl(adultImages.alt, SITE_URL);
 const seo = topicSeo(
   "Free Online Dating in the USA for Singles | TheDateCompass",
   "Compare free-to-join and free-to-explore USA dating platforms for casual, gay, and mature connections, then visit a partner site.",

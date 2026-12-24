@@ -12,6 +12,18 @@ export function unsplashPhoto(photoId: string, opts: UnsplashOpts = {}): string 
   return url;
 }
 
+/** Prefix site URL only for relative image paths; keep absolute URLs intact. */
+export function toAbsoluteImageUrl(image: string, siteUrl: string): string {
+  const normalized = image
+    .replace(/^https\/\//i, "https://")
+    .replace(/^http\/\//i, "http://");
+  if (/^https?:\/\//i.test(normalized)) {
+    return normalized;
+  }
+  const path = normalized.startsWith("/") ? normalized : `/${normalized}`;
+  return `${siteUrl.replace(/\/$/, "")}${path}`;
+}
+
 /** Primary photo per active offer — IDs must not repeat across slugs. */
 const OFFER_PHOTO_ID: Record<string, string> = {
   cheekycrush: "photo-1496747611176-843222e1e57c",
@@ -179,9 +191,5 @@ export function getAbsoluteOfferImageUrl(
   offerKey: string,
   siteUrl: string,
 ): string {
-  const path = getOfferAdultImage(offerKey);
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  return `${siteUrl}${path}`;
+  return toAbsoluteImageUrl(getOfferAdultImage(offerKey), siteUrl);
 }

@@ -12,13 +12,13 @@ import {
 import TrackedAffiliateLink from "@/components/affiliate/TrackedAffiliateLink";
 import Header from "@/components/Home/Header";
 import JsonLd from "@/components/seo/JsonLd";
-import { adultImages } from "@/data/adultOfferImages";
+import { adultImages, toAbsoluteImageUrl } from "@/data/adultOfferImages";
 import { usaOffers } from "@/data/usaOffers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonLd";
 
 const SITE_URL = "https://www.thedatecompass.com";
 const PAGE_URL = `${SITE_URL}/usa-dating-sites`;
-const OG_IMAGE = `${SITE_URL}${adultImages.alt}`;
+const OG_IMAGE = toAbsoluteImageUrl(adultImages.alt, SITE_URL);
 
 const FEATURED_NAMES = [
   "CheekyCrush",

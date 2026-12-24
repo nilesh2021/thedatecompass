@@ -220,6 +220,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/canada/singleflirt-review",
+        destination: "/offers/singleflirt",
+        permanent: true,
+      },
+      {
+        source: "/canada/singleflirt-review/",
+        destination: "/offers/singleflirt",
+        permanent: true,
+      },
+      {
         source: "/uk/litlatinz-review",
         destination: "/uk",
         permanent: true,

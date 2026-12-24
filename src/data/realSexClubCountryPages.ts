@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
 import { REAL_SEX_CLUB_TRACKING_URL } from "@/data/affiliateTracking";
-import { getOfferVisuals, unsplashPhoto } from "@/data/adultOfferImages";
+import {
+  getOfferVisuals,
+  toAbsoluteImageUrl,
+  unsplashPhoto,
+} from "@/data/adultOfferImages";
 
 export const REALSEXCLUB_SITE_URL = "https://www.thedatecompass.com";
 export const REALSEXCLUB_GENERAL_PATH = "/offers/realsexclub";
@@ -11,11 +15,14 @@ const rscBaseVisuals = getOfferVisuals("realsexclub");
 export const realSexClubCountryVisuals = {
   /** High-contrast dark studio portrait matching the RealSexClub reference layout. */
   heroPortrait: rscBaseVisuals.hero,
-  ogImage: unsplashPhoto("photo-1534528741775-53994a69daeb", {
-    w: 1200,
-    h: 630,
-    q: 82,
-  }),
+  ogImage: toAbsoluteImageUrl(
+    unsplashPhoto("photo-1534528741775-53994a69daeb", {
+      w: 1200,
+      h: 630,
+      q: 82,
+    }),
+    REALSEXCLUB_SITE_URL,
+  ),
 } as const;
 
 export type RealSexClubFact = { label: string; value: string };

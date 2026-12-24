@@ -15,7 +15,10 @@ import {
 import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
-import { getOfferAdultImage } from "@/data/adultOfferImages";
+import {
+  getAbsoluteOfferImageUrl,
+  getOfferAdultImage,
+} from "@/data/adultOfferImages";
 import { fetishPartnerLanguageAlternates } from "@/data/fetishPartnerCountryPages";
 
 const SITE_URL = "https://www.thedatecompass.com";
@@ -24,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = "FetishPartner: Fetisch-Dating in Deutschland | TheDateCompass";
 const META_DESCRIPTION =
   "FetishPartner für Fetisch-Dating in Deutschland: Nischenkontakte, Profile und direkte Nachrichten. Nur für Erwachsene ab 18. Preise auf der Anbieterseite.";
-const OG_IMAGE = `${SITE_URL}${getOfferAdultImage("fetishpartner")}`;
+const OG_IMAGE = getAbsoluteOfferImageUrl("fetishpartner", SITE_URL);
 
 const faqs = [
   {

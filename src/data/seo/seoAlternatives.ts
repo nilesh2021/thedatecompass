@@ -287,7 +287,7 @@ export const seoAlternatives: SeoAlternativesEntry[] = [
         name: "Singleflirt",
         blurb: "Canada hub shortlist option for casual adult dating research in Canada.",
         countries: ["canada"],
-        reviewHref: "/canada/singleflirt-review",
+        reviewHref: "/offers/singleflirt",
       },
       {
         slug: "fremdgehen69",

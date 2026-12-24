@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FUCKFINDER_TRACKING_URL } from "@/data/affiliateTracking";
-import { getOfferAdultImage } from "@/data/adultOfferImages";
+import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
 
 export const FUCKFINDER_SITE_URL = "https://www.thedatecompass.com";
 export const FUCKFINDER_GENERAL_PATH = "/offers/casual-dating";
@@ -1364,7 +1364,7 @@ export function fuckFinderCountryMetadata(page: FuckFinderCountryPage): Metadata
   const metaDescription = seo?.description ?? page.description;
 
   const url = `${FUCKFINDER_SITE_URL}${page.path}`;
-  const image = `${FUCKFINDER_SITE_URL}${getOfferAdultImage("fuckfinder")}`;
+  const image = getAbsoluteOfferImageUrl("fuckfinder", FUCKFINDER_SITE_URL);
   return {
     title: { absolute: metaTitle },
     description: metaDescription,

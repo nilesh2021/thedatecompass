@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MANFINDER_TRACKING_URL } from "@/data/affiliateTracking";
-import { getOfferAdultImage } from "@/data/adultOfferImages";
+import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
 
 export const MANFINDER_SITE_URL = "https://www.thedatecompass.com";
 export const MANFINDER_GENERAL_PATH = "/offers/manfinder";
@@ -1144,7 +1144,7 @@ export function manfinderCountryMetadata(page: ManfinderCountryPage): Metadata {
   const metaDescription = seo?.description ?? page.description;
 
   const url = `${MANFINDER_SITE_URL}${page.path}`;
-  const image = `${MANFINDER_SITE_URL}${getOfferAdultImage("manfinder")}`;
+  const image = getAbsoluteOfferImageUrl("manfinder", MANFINDER_SITE_URL);
   return {
     title: { absolute: metaTitle },
     description: metaDescription,

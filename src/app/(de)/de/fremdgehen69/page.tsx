@@ -15,7 +15,7 @@ import {
 import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import NoiseOverlay from "@/components/theme/NoiseOverlay";
-import { adultImages } from "@/data/adultOfferImages";
+import { adultImages, toAbsoluteImageUrl } from "@/data/adultOfferImages";
 import { getBrandSeo } from "@/lib/pageSeo";
 
 const SITE_URL = "https://www.thedatecompass.com";
@@ -24,7 +24,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const seo = getBrandSeo(PAGE_PATH)!;
 const PAGE_TITLE = seo.title;
 const META_DESCRIPTION = seo.description;
-const OG_IMAGE = `${SITE_URL}${adultImages.neon}`;
+const OG_IMAGE = toAbsoluteImageUrl(adultImages.neon, SITE_URL);
 
 const faqs = [
   {

@@ -3,12 +3,15 @@ import Header from "@/components/Home/Header";
 import Footer from "@/components/Home/Footer";
 import FreeUsaDatingSitesLanding from "@/components/landing/FreeUsaDatingSitesLanding";
 import JsonLd from "@/components/seo/JsonLd";
-import { adultImages } from "@/data/adultOfferImages";
+import { adultImages, toAbsoluteImageUrl } from "@/data/adultOfferImages";
 import { usaOffers } from "@/data/usaOffers";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonLd";
 
 const PAGE_URL = "https://www.thedatecompass.com/free-usa-dating-sites";
-const OG_IMAGE = `https://www.thedatecompass.com${adultImages.alt}`;
+const OG_IMAGE = toAbsoluteImageUrl(
+  adultImages.alt,
+  "https://www.thedatecompass.com",
+);
 
 export const metadata: Metadata = {
   title: {

@@ -75,7 +75,7 @@ export const seoNicheHubs: SeoNicheHubEntry[] = [
         rank: 4,
         blurb:
           "Appears on the Canada hub shortlist for casual adult dating research.",
-        reviewHref: "/canada/singleflirt-review",
+        reviewHref: "/offers/singleflirt",
       },
     ],
     localTips: [
