@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { MANFINDER_TRACKING_URL } from "@/data/affiliateTracking";
 import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
 
 export const MANFINDER_SITE_URL = "https://www.thedatecompass.com";
 export const MANFINDER_GENERAL_PATH = "/offers/manfinder";
-
-const OFFER_URL = MANFINDER_TRACKING_URL;
 
 export type ManfinderFaq = { question: string; answer: string };
 export type ManfinderFact = { label: string; value: string };
@@ -1114,10 +1111,6 @@ export const manfinderCountryPages: ManfinderCountryPage[] = [
     keywordPlace: "Australia",
   }),
 ];
-
-export const manfinderCountryDestinations: Record<string, string> = Object.fromEntries(
-  manfinderCountryPages.map((page) => [page.goSlug, OFFER_URL]),
-);
 
 const pagesById = new Map(manfinderCountryPages.map((page) => [page.id, page]));
 

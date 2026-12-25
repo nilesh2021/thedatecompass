@@ -4,17 +4,6 @@
  * SexyFans / WannaHookup omitted — no real affiliate URL exists in project data.
  */
 
-import {
-  DIRTYDATING_TRACKING_URL,
-  FETISHPARTNER_TRACKING_URL,
-  FUCKFINDER_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MANFINDER_TRACKING_URL,
-  MILFFINDER_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-  SINGLEFLIRT_TRACKING_URL,
-  TRANS_DATE_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getOfferAdultImage, getOfferVisuals } from "@/data/adultOfferImages";
 import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
@@ -36,7 +25,6 @@ export type CanadaOffer = {
   points: string[];
   buttonText: string;
   country: "Canada";
-  affiliateLink: string;
   reviewReady: boolean;
   priceNote: string;
   privacyNote: string;
@@ -55,25 +43,17 @@ export const CANADA_PAGE_LAST_UPDATED = {
   iso: "2026-10-23",
 };
 
-const URLS = {
-  transdate: TRANS_DATE_TRACKING_URL,
-  fuckfinder: FUCKFINDER_TRACKING_URL,
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  dirtydating: DIRTYDATING_TRACKING_URL,
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  manfinder: MANFINDER_TRACKING_URL,
-  milffinder: MILFFINDER_TRACKING_URL,
-  fetishpartner: FETISHPARTNER_TRACKING_URL,
-  singleflirt: SINGLEFLIRT_TRACKING_URL,
-} as const;
-
-export const canadaGoDestinations: Record<string, string> = {
-  ...URLS,
-  // Canada-only tracker for /canada/fetishpartner. Do not reuse this slug in other countries.
-  "fetishpartner-ca": URLS.fetishpartner,
-};
-
-export const CANADA_REVIEW_SLUGS: readonly string[] = Object.keys(URLS);
+export const CANADA_REVIEW_SLUGS: readonly string[] = [
+  "transdate",
+  "fuckfinder",
+  "realsexclub",
+  "dirtydating",
+  "grannyhunter",
+  "manfinder",
+  "milffinder",
+  "fetishpartner",
+  "singleflirt",
+];
 
 export function getCanadaGoHref(slug: string): string {
   return getGoHref(slug, { country: "canada" });
@@ -89,7 +69,7 @@ const PRICE_NOTE = "See provider site";
 const PRIVACY_NOTE = "See provider privacy policy";
 
 function row(
-  slug: keyof typeof URLS,
+  slug: string,
   name: string,
   category: string,
   description: string,
@@ -109,7 +89,6 @@ function row(
     image: getOfferAdultImage(slug),
     imageAlt,
     href: getCanadaGoHref(slug),
-    affiliateLink: URLS[slug],
     reviewReady: false,
     tags: [category, "Adults 18+", "Canada"],
     buttonText: `Visit ${name}`,

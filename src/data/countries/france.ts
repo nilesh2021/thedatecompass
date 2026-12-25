@@ -4,12 +4,6 @@
  * Inventory ordered by Offer Master priority for France.
  */
 
-import {
-  FETISHPARTNER_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MANFINDER_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
 import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
@@ -31,10 +25,6 @@ export type FranceOffer = {
   points: string[];
   buttonText: string;
   country: "France";
-  /**
-   * Raw tracking URL. Deprecated for page CTAs — use href (`/go/slug`).
-   */
-  affiliateLink: string;
   /** When false, the review page is noindex,follow and omitted from the sitemap. */
   reviewReady: boolean;
   /** Placeholder until a verified price is available. Do not invent figures. */
@@ -71,22 +61,6 @@ export function getFranceReviewHref(offer: Pick<FranceOffer, "slug">): string | 
   return `/france/${offer.slug}-review`;
 }
 
-/**
- * Affiliate tracking URLs for `/go/[slug]` redirects (not exposed in page HTML).
- *
- * Compared with usaGoDestinations and germanyGoDestinations (same path +
- * aff_sub5=SF_006OG000004lmDN): grannyhunter, manfinder, realsexclub, and
- * fetishpartner are identical, so they reuse those slugs. If a France
- * destination ever diverges, register a separate slug with a `-fr` suffix
- * instead of overwriting the shared entry.
- */
-export const franceGoDestinations: Record<string, string> = {
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  manfinder: MANFINDER_TRACKING_URL,
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  fetishpartner: FETISHPARTNER_TRACKING_URL,
-};
-
 const PRICE_NOTE = "See provider site";
 const PRIVACY_NOTE = "See provider privacy policy";
 
@@ -105,7 +79,6 @@ export const franceOffers: FranceOffer[] = [
     image: getOfferAdultImage("grannyhunter"),
     imageAlt: "Grannyhunter logo – mature dating site in France",
     href: getFranceGoHref("grannyhunter"),
-    affiliateLink: franceGoDestinations.grannyhunter,
     reviewReady: false,
     tags: ["Mature", "Adults 18+", "France"],
     buttonText: "Visit Grannyhunter",
@@ -134,7 +107,6 @@ export const franceOffers: FranceOffer[] = [
     image: getOfferAdultImage("manfinder"),
     imageAlt: "Manfinder logo – gay dating site in France",
     href: getFranceGoHref("manfinder"),
-    affiliateLink: franceGoDestinations.manfinder,
     reviewReady: true,
     tags: ["Gay Dating", "Adults 18+", "France"],
     buttonText: "Visit Manfinder",
@@ -172,7 +144,6 @@ export const franceOffers: FranceOffer[] = [
     image: getOfferAdultImage("realsexclub"),
     imageAlt: "RealSexClub logo – adult dating site in France",
     href: getFranceGoHref("realsexclub"),
-    affiliateLink: franceGoDestinations.realsexclub,
     reviewReady: false,
     tags: ["Adult", "Adults 18+", "France"],
     buttonText: "Visit RealSexClub",
@@ -201,7 +172,6 @@ export const franceOffers: FranceOffer[] = [
     image: getOfferAdultImage("fetishpartner"),
     imageAlt: "FetishPartner logo – adult dating site in France",
     href: getFranceGoHref("fetishpartner"),
-    affiliateLink: franceGoDestinations.fetishpartner,
     reviewReady: false,
     tags: ["Niche", "Adults 18+", "France"],
     buttonText: "Visit FetishPartner",

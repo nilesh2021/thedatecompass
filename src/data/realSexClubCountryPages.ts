@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { REAL_SEX_CLUB_TRACKING_URL } from "@/data/affiliateTracking";
 import {
   getOfferVisuals,
   toAbsoluteImageUrl,
@@ -1619,12 +1618,6 @@ export function getRealSexClubCountryPage(id: string): RealSexClubCountryPage {
   }
   return page;
 }
-
-/** Per-country RealSexClub go-slug destination map for resolveGoDestination.ts. */
-export const realSexClubCountryDestinations: Record<string, string> =
-  Object.fromEntries(
-    realSexClubCountryPages.map((p) => [p.goSlug, REAL_SEX_CLUB_TRACKING_URL]),
-  );
 
 /** Mutual hreflang map connecting all 8 native RealSexClub pages + English hub. */
 const REALSEXCLUB_HREFLANG_MAP: Record<string, string> = {

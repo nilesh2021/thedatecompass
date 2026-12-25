@@ -4,18 +4,6 @@
  * SexyFans / WannaHookup omitted — no real affiliate URL exists in project data.
  */
 
-import {
-  CHEEKYCRUSH_TRACKING_URL,
-  DIRTYDATING_TRACKING_URL,
-  FETISHPARTNER_TRACKING_URL,
-  FUCKFINDER_TRACKING_URL,
-  GONOUGHTY_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MANFINDER_TRACKING_URL,
-  MILFFINDER_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-  TRANS_DATE_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
 import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
@@ -37,7 +25,6 @@ export type AustraliaOffer = {
   points: string[];
   buttonText: string;
   country: "Australia";
-  affiliateLink: string;
   reviewReady: boolean;
   priceNote: string;
   privacyNote: string;
@@ -53,23 +40,18 @@ export const AUSTRALIA_PAGE_LAST_UPDATED = {
   iso: "2026-10-23",
 };
 
-const URLS = {
-  gonaughty: GONOUGHTY_TRACKING_URL,
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  transdate: TRANS_DATE_TRACKING_URL,
-  dirtydating: DIRTYDATING_TRACKING_URL,
-  milffinder: MILFFINDER_TRACKING_URL,
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  fetishpartner: FETISHPARTNER_TRACKING_URL,
-  fuckfinder: FUCKFINDER_TRACKING_URL,
-  manfinder: MANFINDER_TRACKING_URL,
-  cheekycrush: CHEEKYCRUSH_TRACKING_URL,
-} as const;
-
-/** GoNaughty is Australia-only. Other slugs match USA/Germany destinations. */
-export const australiaGoDestinations: Record<string, string> = { ...URLS };
-
-export const AUSTRALIA_REVIEW_SLUGS: readonly string[] = Object.keys(URLS);
+export const AUSTRALIA_REVIEW_SLUGS: readonly string[] = [
+  "gonaughty",
+  "realsexclub",
+  "transdate",
+  "dirtydating",
+  "milffinder",
+  "grannyhunter",
+  "fetishpartner",
+  "fuckfinder",
+  "manfinder",
+  "cheekycrush",
+];
 
 export function getAustraliaGoHref(slug: string): string {
   return getGoHref(slug, { country: "australia" });
@@ -85,7 +67,7 @@ const PRICE_NOTE = "See provider site";
 const PRIVACY_NOTE = "See provider privacy policy";
 
 function row(
-  slug: keyof typeof URLS,
+  slug: string,
   name: string,
   category: string,
   description: string,
@@ -105,7 +87,6 @@ function row(
     image: getOfferAdultImage(slug),
     imageAlt,
     href: getAustraliaGoHref(slug),
-    affiliateLink: URLS[slug],
     reviewReady: false,
     tags: [category, "Adults 18+", "Australia"],
     buttonText: `Visit ${name}`,

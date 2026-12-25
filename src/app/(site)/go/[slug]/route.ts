@@ -2,7 +2,7 @@ import {
   GO_PLACEHOLDER_FALLBACK_PATH,
   isGoPlaceholder,
 } from "@/data/extraGoDestinations";
-import { germanyGoDestinations } from "@/data/germanyOffers";
+import { germanyGoDestinations } from "@/data/goDestinations";
 import { lookupGoDestination } from "@/data/resolveGoDestination";
 import {
   buildTrackedAffiliateUrl,

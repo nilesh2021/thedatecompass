@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { FUCKFINDER_TRACKING_URL } from "@/data/affiliateTracking";
 import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
 
 export const FUCKFINDER_SITE_URL = "https://www.thedatecompass.com";
 export const FUCKFINDER_GENERAL_PATH = "/offers/casual-dating";
-
-const OFFER_URL = FUCKFINDER_TRACKING_URL;
 
 export type FuckFinderFaq = { question: string; answer: string };
 export type FuckFinderFact = { label: string; value: string };
@@ -1334,10 +1331,6 @@ export const fuckFinderCountryPages: FuckFinderCountryPage[] = [
     keywordPlace: "België",
   }),
 ];
-
-export const fuckFinderCountryDestinations: Record<string, string> = Object.fromEntries(
-  fuckFinderCountryPages.map((page) => [page.goSlug, OFFER_URL]),
-);
 
 const pagesById = new Map(fuckFinderCountryPages.map((page) => [page.id, page]));
 

@@ -4,15 +4,6 @@
  * Denmark availability is not independently verified.
  */
 
-import {
-  DIRTYDATING_TRACKING_URL,
-  FETISHPARTNER_TRACKING_URL,
-  FUCKFINDER_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MANFINDER_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-  TRANS_DATE_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
 import { getGoHref } from "@/lib/affiliateUrl";
 
@@ -33,7 +24,6 @@ export type DenmarkOffer = {
   points: string[];
   buttonText: string;
   country: "Denmark";
-  affiliateLink: string;
   reviewReady: boolean;
   priceNote: string;
   privacyNote: string;
@@ -47,19 +37,15 @@ export const DENMARK_PAGE_LAST_UPDATED = {
   iso: "2026-10-23",
 };
 
-const URLS = {
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  dirtydating: DIRTYDATING_TRACKING_URL,
-  fuckfinder: FUCKFINDER_TRACKING_URL,
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  manfinder: MANFINDER_TRACKING_URL,
-  transdate: TRANS_DATE_TRACKING_URL,
-  fetishpartner: FETISHPARTNER_TRACKING_URL,
-} as const;
-
-export const denmarkGoDestinations: Record<string, string> = { ...URLS };
-
-export const DENMARK_REVIEW_SLUGS: readonly string[] = Object.keys(URLS);
+export const DENMARK_REVIEW_SLUGS: readonly string[] = [
+  "realsexclub",
+  "dirtydating",
+  "fuckfinder",
+  "grannyhunter",
+  "manfinder",
+  "transdate",
+  "fetishpartner",
+];
 
 export function getDenmarkGoHref(slug: string): string {
   return getGoHref(slug, { country: "denmark" });
@@ -75,7 +61,7 @@ const PRICE_NOTE = "See provider site";
 const PRIVACY_NOTE = "See provider privacy policy";
 
 function row(
-  slug: keyof typeof URLS,
+  slug: string,
   name: string,
   category: string,
   points: string[],
@@ -95,7 +81,6 @@ function row(
     image: getOfferAdultImage(slug),
     imageAlt,
     href: getDenmarkGoHref(slug),
-    affiliateLink: URLS[slug],
     reviewReady: true,
     tags: [category, "Adults 18+", "Denmark"],
     buttonText: `Visit ${name}`,

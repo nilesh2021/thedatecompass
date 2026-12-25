@@ -1,4 +1,3 @@
-import { WANNAHOOKUP_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals, unsplashPhoto } from "@/data/adultOfferImages";
 
 /** Public redirect path — hides upstream affiliate tracking parameters in HTML. */
@@ -6,11 +5,6 @@ export const WANNAHOOKUP_AFFILIATE_URL = "/go/wannahookup";
 
 /** Country code passed to `/go/wannahookup?country=us` (`aff_sub3=us`). */
 export const WANNAHOOKUP_COUNTRY_CODE = "us";
-
-/** Affiliate destination resolved by `/go/wannahookup`. */
-export const wannahookupGoDestinations: Record<string, string> = {
-  wannahookup: WANNAHOOKUP_TRACKING_URL,
-};
 
 export const wannahookupSeoKeywords: string[] = [
   "WannaHookup",

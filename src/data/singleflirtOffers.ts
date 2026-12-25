@@ -1,4 +1,3 @@
-import { SINGLEFLIRT_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals } from "@/data/adultOfferImages";
 
 /**
@@ -9,10 +8,6 @@ import { getOfferVisuals } from "@/data/adultOfferImages";
  */
 
 export const SINGLEFLIRT_AFFILIATE_URL = "/go/singleflirt";
-
-export const singleflirtGoDestinations: Record<string, string> = {
-  singleflirt: SINGLEFLIRT_TRACKING_URL,
-};
 
 export const singleflirtOffer = {
   name: "Singleflirt",

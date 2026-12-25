@@ -1,14 +1,4 @@
 import { getOfferAdultImage } from "@/data/adultOfferImages";
-import {
-  DIRTYDATING_TRACKING_URL,
-  FETISHPARTNER_TRACKING_URL,
-  FREMDGEHEN69_TRACKING_URL,
-  FUCKFINDER_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MANFINDER_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-  TRANS_DATE_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getGoHref } from "@/lib/affiliateUrl";
 
 export type GermanyOffer = {
@@ -28,11 +18,6 @@ export type GermanyOffer = {
   points: string[];
   buttonText: string;
   country: "Germany";
-  /**
-   * Raw tracking URL. Deprecated for page CTAs — use href (`/go/slug`).
-   * Kept so homepage-01 can keep the previous outbound mapping until switched.
-   */
-  affiliateLink: string;
   /** When false, the review page is noindex,follow and omitted from the sitemap. */
   reviewReady: boolean;
   /** Paid placement. Render as Anzeige / Sponsored, never as an editorial top pick. */
@@ -96,29 +81,6 @@ export function getGermanyReviewHref(offer: Pick<GermanyOffer, "slug">): string 
   return `/germany/${offer.slug}-review`;
 }
 
-/**
- * Affiliate tracking URLs for `/go/[slug]` redirects (not exposed in page HTML).
- *
- * Compared with usaGoDestinations (same path + aff_sub5=SF_006OG000004lmDN):
- * grannyhunter, manfinder, realsexclub, and transdate are identical, so they
- * reuse the USA slugs. If a Germany destination ever diverges, register a
- * separate slug with a `-de` suffix (e.g. grannyhunter-de) instead of
- * overwriting the USA entry.
- */
-export const germanyGoDestinations: Record<string, string> = {
-  dirtydating: DIRTYDATING_TRACKING_URL,
-  fuckfinder: FUCKFINDER_TRACKING_URL,
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  manfinder: MANFINDER_TRACKING_URL,
-  transdate: TRANS_DATE_TRACKING_URL,
-  fetishpartner: FETISHPARTNER_TRACKING_URL,
-  // Germany-only slug for /de/fetishpartner — same Crak offer as default fetishpartner.
-  "fetishpartner-de": FETISHPARTNER_TRACKING_URL,
-  // CrakRevenue SOI. Placement is added as aff_sub4 on redirect. Do not set aff_sub here.
-  fremdgehen69: FREMDGEHEN69_TRACKING_URL,
-};
-
 const PRICE_NOTE = "See provider site";
 const PRIVACY_NOTE = "See provider privacy policy";
 
@@ -144,7 +106,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Bearded man in a dark flat cap looking at the camera, used as the DirtyDating listing image",
     href: getGermanyGoHref("dirtydating"),
-    affiliateLink: germanyGoDestinations.dirtydating,
     reviewReady: true,
     tags: ["Casual", "Adults 18+", "Germany"],
     buttonText: "Visit DirtyDating",
@@ -175,7 +136,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Woman with long dark hair in a black top against a pink background, used as the FuckFinder listing image",
     href: getGermanyGoHref("fuckfinder"),
-    affiliateLink: germanyGoDestinations.fuckfinder,
     reviewReady: true,
     tags: ["Casual", "Adults 18+", "Germany"],
     buttonText: "Visit FuckFinder",
@@ -208,7 +168,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Woman with long dark hair in a black top against a pink background, used as the RealSexClub listing image",
     href: getGermanyGoHref("realsexclub"),
-    affiliateLink: germanyGoDestinations.realsexclub,
     reviewReady: true,
     tags: ["Adult", "Adults 18+", "Germany"],
     buttonText: "Visit RealSexClub",
@@ -236,7 +195,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Older woman with short white hair in a black lace top, used as the Grannyhunter listing image",
     href: getGermanyGoHref("grannyhunter"),
-    affiliateLink: germanyGoDestinations.grannyhunter,
     reviewReady: true,
     tags: ["Mature", "Adults 18+", "Germany"],
     buttonText: "Visit Grannyhunter",
@@ -264,7 +222,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Two men in black t-shirts holding hands outdoors, used as the Manfinder listing image",
     href: getGermanyGoHref("manfinder"),
-    affiliateLink: germanyGoDestinations.manfinder,
     reviewReady: true,
     tags: ["Gay Dating", "Adults 18+", "Germany"],
     buttonText: "Visit Manfinder",
@@ -294,7 +251,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Woman wearing sunglasses in a car, used as the TransDate listing image",
     href: getGermanyGoHref("transdate"),
-    affiliateLink: germanyGoDestinations.transdate,
     reviewReady: true,
     tags: ["Trans", "Adults 18+", "Germany"],
     buttonText: "Visit TransDate",
@@ -322,7 +278,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Woman posing under neon pink light, used as the FetishPartner listing image",
     href: getGermanyGoHref("fetishpartner"),
-    affiliateLink: germanyGoDestinations.fetishpartner,
     reviewReady: true,
     tags: ["Niche", "Adults 18+", "Germany"],
     buttonText: "Visit FetishPartner",
@@ -356,7 +311,6 @@ export const germanyOffers: GermanyOffer[] = [
     imageAlt:
       "Woman in black lingerie reclining on white bedding, used as the Fremdgehen69 listing image",
     href: getGermanyGoHref("fremdgehen69"),
-    affiliateLink: germanyGoDestinations.fremdgehen69,
     reviewReady: false,
     tags: ["Casual", "Adults 18+", "Germany", "Austria"],
     buttonText: "Visit Fremdgehen69",

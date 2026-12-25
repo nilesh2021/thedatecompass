@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { FETISHPARTNER_TRACKING_URL } from "@/data/affiliateTracking";
 import { getAbsoluteOfferImageUrl } from "@/data/adultOfferImages";
 
 export const FETISHPARTNER_SITE_URL = "https://www.thedatecompass.com";
-
-const OFFER_URL = FETISHPARTNER_TRACKING_URL;
 
 export type FetishPartnerFaq = { question: string; answer: string };
 export type FetishPartnerFact = { label: string; value: string };
@@ -1285,10 +1282,6 @@ export const fetishPartnerCountryPages: FetishPartnerCountryPage[] = [
     keywordPlace: "UK",
   }),
 ];
-
-export const fetishPartnerCountryDestinations: Record<string, string> = Object.fromEntries(
-  fetishPartnerCountryPages.map((page) => [page.goSlug, OFFER_URL]),
-);
 
 const pagesById = new Map(fetishPartnerCountryPages.map((page) => [page.id, page]));
 

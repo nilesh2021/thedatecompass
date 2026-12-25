@@ -1,4 +1,3 @@
-import { BEIJOSQUENTES_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals } from "@/data/adultOfferImages";
 
 /**
@@ -7,10 +6,6 @@ import { getOfferVisuals } from "@/data/adultOfferImages";
  */
 
 export const BEIJOSQUENTES_AFFILIATE_URL = "/go/beijosquentes";
-
-export const beijosquentesGoDestinations: Record<string, string> = {
-  beijosquentes: BEIJOSQUENTES_TRACKING_URL,
-};
 
 export const beijosquentesOffer = {
   name: "BeijosQuentes",

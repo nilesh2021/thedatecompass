@@ -145,7 +145,7 @@ function normalizeUsa(): Platform[] {
 }
 
 function normalizeList(
-  items: { name: string; category: string; description?: string; image: string; href?: string; affiliateLink?: string; points?: string[] }[]
+  items: { name: string; category: string; description?: string; image: string; href?: string; points?: string[] }[]
 ): Platform[] {
   return uniqueByName(
     items.map((offer) => ({
@@ -153,7 +153,7 @@ function normalizeList(
       category: offer.category,
       description: offer.description ?? offer.points?.[0] ?? `${offer.name} listing`,
       image: offer.image,
-      href: offer.href ?? offer.affiliateLink ?? "#",
+      href: offer.href ?? "#",
       rating: DEFAULT_RATING,
       features: chipsFromCategory(offer.category, offer.points?.slice(0, 2)),
     }))

@@ -4,13 +4,6 @@
  * SexyFans / WannaHookup omitted — no real affiliate URL exists in project data.
  */
 
-import {
-  CHEEKYCRUSH_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MILFFINDER_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-  TRANS_DATE_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
 import { applyReviewEnrichment } from "@/data/countries/remainingReviewEnrichment";
 import { getGoHref } from "@/lib/affiliateUrl";
@@ -32,7 +25,6 @@ export type UkOffer = {
   points: string[];
   buttonText: string;
   country: "UK";
-  affiliateLink: string;
   reviewReady: boolean;
   priceNote: string;
   privacyNote: string;
@@ -46,17 +38,13 @@ export const UK_PAGE_LAST_UPDATED = {
   iso: "2026-10-23",
 };
 
-const URLS = {
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  milffinder: MILFFINDER_TRACKING_URL,
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  transdate: TRANS_DATE_TRACKING_URL,
-  cheekycrush: CHEEKYCRUSH_TRACKING_URL,
-} as const;
-
-export const ukGoDestinations: Record<string, string> = { ...URLS };
-
-export const UK_REVIEW_SLUGS: readonly string[] = Object.keys(URLS);
+export const UK_REVIEW_SLUGS: readonly string[] = [
+  "grannyhunter",
+  "milffinder",
+  "realsexclub",
+  "transdate",
+  "cheekycrush",
+];
 
 export function getUkGoHref(slug: string): string {
   return getGoHref(slug, { country: "uk" });
@@ -72,7 +60,7 @@ const PRICE_NOTE = "See provider site";
 const PRIVACY_NOTE = "See provider privacy policy";
 
 function row(
-  slug: keyof typeof URLS,
+  slug: string,
   name: string,
   category: string,
   description: string,
@@ -92,7 +80,6 @@ function row(
     image: getOfferAdultImage(slug),
     imageAlt,
     href: getUkGoHref(slug),
-    affiliateLink: URLS[slug],
     reviewReady: false,
     tags: [category, "Adults 18+", "UK"],
     buttonText: `Visit ${name}`,

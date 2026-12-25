@@ -1,4 +1,3 @@
-import { HOOKUPFINDER_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals, unsplashPhoto } from "@/data/adultOfferImages";
 
 /**
@@ -8,10 +7,6 @@ import { getOfferVisuals, unsplashPhoto } from "@/data/adultOfferImages";
 
 export const HOOKUPFINDER_AFFILIATE_URL = "/go/hookupfinder";
 export const HOOKUPFINDER_COUNTRY_CODE = "za" as const;
-
-export const hookupfinderGoDestinations: Record<string, string> = {
-  hookupfinder: HOOKUPFINDER_TRACKING_URL,
-};
 
 /** Centralized South Africa dating site SEO keywords (reused by page metadata). */
 export const hookupfinderSeoKeywords: string[] = [

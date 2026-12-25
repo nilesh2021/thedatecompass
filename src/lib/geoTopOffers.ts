@@ -1,13 +1,13 @@
-import { australiaGoDestinations, australiaOffers } from "@/data/countries/australia";
-import { canadaGoDestinations, canadaOffers } from "@/data/countries/canada";
-import { denmarkGoDestinations, denmarkOffers } from "@/data/countries/denmark";
-import { franceGoDestinations, franceOffers } from "@/data/countries/france";
-import { ukGoDestinations, ukOffers } from "@/data/countries/uk";
-import { fetishPartnerCountryDestinations } from "@/data/fetishPartnerCountryPages";
-import { fuckFinderCountryDestinations } from "@/data/fuckFinderCountryPages";
-import { germanyGoDestinations, germanyOffers } from "@/data/germanyOffers";
-import { manfinderCountryDestinations } from "@/data/manfinderCountryPages";
-import { usaGoDestinations, usaOffers } from "@/data/usaOffers";
+import { australiaOffers } from "@/data/countries/australia";
+import { canadaOffers } from "@/data/countries/canada";
+import { denmarkOffers } from "@/data/countries/denmark";
+import { franceOffers } from "@/data/countries/france";
+import { ukOffers } from "@/data/countries/uk";
+import { fetishPartnerCountryPages } from "@/data/fetishPartnerCountryPages";
+import { fuckFinderCountryPages } from "@/data/fuckFinderCountryPages";
+import { germanyOffers } from "@/data/germanyOffers";
+import { manfinderCountryPages } from "@/data/manfinderCountryPages";
+import { usaOffers } from "@/data/usaOffers";
 import { getGoHref } from "@/lib/affiliateUrl";
 import { visitorPageCountry, type VisitorPageCountry } from "@/lib/visitorCountry";
 
@@ -16,16 +16,18 @@ const GEO_TOP_COUNT = 3;
 const FEATURED_COUNT = 6;
 
 const COUNTRY_GO_SLUGS = new Set<string>([
-  ...Object.keys(usaGoDestinations),
-  ...Object.keys(ukGoDestinations),
-  ...Object.keys(canadaGoDestinations),
-  ...Object.keys(australiaGoDestinations),
-  ...Object.keys(germanyGoDestinations),
-  ...Object.keys(franceGoDestinations),
-  ...Object.keys(denmarkGoDestinations),
-  ...Object.keys(fuckFinderCountryDestinations),
-  ...Object.keys(manfinderCountryDestinations),
-  ...Object.keys(fetishPartnerCountryDestinations),
+  ...usaOffers.flatMap((offer) => (offer.slug ? [offer.slug] : [])),
+  ...ukOffers.map((offer) => offer.slug),
+  ...canadaOffers.map((offer) => offer.slug),
+  "fetishpartner-ca",
+  ...australiaOffers.map((offer) => offer.slug),
+  ...germanyOffers.map((offer) => offer.slug),
+  "fetishpartner-de",
+  ...franceOffers.map((offer) => offer.slug),
+  ...denmarkOffers.map((offer) => offer.slug),
+  ...fuckFinderCountryPages.map((page) => page.goSlug),
+  ...manfinderCountryPages.map((page) => page.goSlug),
+  ...fetishPartnerCountryPages.map((page) => page.goSlug),
 ]);
 
 type InventoryOffer = {

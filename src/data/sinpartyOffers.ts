@@ -1,4 +1,3 @@
-import { SINPARTY_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals } from "@/data/adultOfferImages";
 
 /**
@@ -80,10 +79,6 @@ export function getSinPartyCamWidgetScriptSrc(): string {
   const outlink = encodeURIComponent(buildSinPartyCamWidgetOutlink());
   return `https://crxcra.com/cams-widget-ext/im_jerky?lang=en&mode=prerecorded&outlinkUrl=${outlink}`;
 }
-
-export const sinpartyGoDestinations: Record<string, string> = {
-  sinparty: SINPARTY_TRACKING_URL,
-};
 
 export const sinpartyOffer = {
   name: "SinParty",

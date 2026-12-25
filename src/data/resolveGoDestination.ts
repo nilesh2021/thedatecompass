@@ -1,20 +1,22 @@
-import { fuckFinderCountryDestinations } from "@/data/fuckFinderCountryPages";
-import { manfinderCountryDestinations } from "@/data/manfinderCountryPages";
-import { fetishPartnerCountryDestinations } from "@/data/fetishPartnerCountryPages";
-import { realSexClubCountryDestinations } from "@/data/realSexClubCountryPages";
-import { australiaGoDestinations } from "@/data/countries/australia";
-import { canadaGoDestinations } from "@/data/countries/canada";
-import { denmarkGoDestinations } from "@/data/countries/denmark";
-import { franceGoDestinations } from "@/data/countries/france";
-import { ukGoDestinations } from "@/data/countries/uk";
-import { germanyGoDestinations } from "@/data/germanyOffers";
-import { beijosquentesGoDestinations } from "@/data/beijosquentesOffers";
-import { hookupfinderGoDestinations } from "@/data/hookupfinderOffers";
-import { horucisusedGoDestinations } from "@/data/horucisusedOffers";
-import { wannahookupGoDestinations } from "@/data/wannahookupOffers";
-import { sinpartyGoDestinations } from "@/data/sinpartyOffers";
-import { singleflirtGoDestinations } from "@/data/singleflirtOffers";
-import { usaGoDestinations } from "@/data/usaOffers";
+import {
+  australiaGoDestinations,
+  beijosquentesGoDestinations,
+  canadaGoDestinations,
+  denmarkGoDestinations,
+  fetishPartnerCountryDestinations,
+  franceGoDestinations,
+  fuckFinderCountryDestinations,
+  germanyGoDestinations,
+  hookupfinderGoDestinations,
+  horucisusedGoDestinations,
+  manfinderCountryDestinations,
+  realSexClubCountryDestinations,
+  singleflirtGoDestinations,
+  sinpartyGoDestinations,
+  ukGoDestinations,
+  usaGoDestinations,
+  wannahookupGoDestinations,
+} from "@/data/goDestinations";
 import { extraGoDestinations } from "@/data/extraGoDestinations";
 import { getAffiliateOffer } from "@/data/affiliateOfferRegistry";
 

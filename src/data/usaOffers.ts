@@ -1,13 +1,3 @@
-import {
-  CHEEKYCRUSH_TRACKING_URL,
-  GAYBLOOM_TRACKING_URL,
-  GRANNY_HUNTER_TRACKING_URL,
-  MANFINDER_TRACKING_URL,
-  MILFFINDER_TRACKING_URL,
-  NAUGHTYCHARM_TRACKING_URL,
-  REAL_SEX_CLUB_TRACKING_URL,
-  TRANS_DATE_TRACKING_URL,
-} from "@/data/affiliateTracking";
 import { getOfferAdultImage } from "@/data/adultOfferImages";
 import { getGoHref } from "@/lib/affiliateUrl";
 
@@ -53,18 +43,6 @@ export function getUsaReviewHref(offer: UsaOffer): string | null {
   }
   return `/usa/${offer.slug}-review`;
 }
-
-/** Affiliate tracking URLs for `/go/[slug]` redirects (not exposed in page HTML). */
-export const usaGoDestinations: Record<string, string> = {
-  grannyhunter: GRANNY_HUNTER_TRACKING_URL,
-  manfinder: MANFINDER_TRACKING_URL,
-  realsexclub: REAL_SEX_CLUB_TRACKING_URL,
-  transdate: TRANS_DATE_TRACKING_URL,
-  milffinder: MILFFINDER_TRACKING_URL,
-  cheekycrush: CHEEKYCRUSH_TRACKING_URL,
-  gaybloom: GAYBLOOM_TRACKING_URL,
-  naughtycharm: NAUGHTYCHARM_TRACKING_URL,
-};
 
 export function getUsaGoHref(slug: string): string {
   return getGoHref(slug, { country: "usa" });

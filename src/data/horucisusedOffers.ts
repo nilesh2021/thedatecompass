@@ -1,4 +1,3 @@
-import { HORUCISUSED_TRACKING_URL } from "@/data/affiliateTracking";
 import { getOfferVisuals, unsplashPhoto } from "@/data/adultOfferImages";
 
 /**
@@ -8,10 +7,6 @@ import { getOfferVisuals, unsplashPhoto } from "@/data/adultOfferImages";
 
 export const HORUCISUSED_AFFILIATE_URL = "/go/horucisused";
 export const HORUCISUSED_COUNTRY_CODE = "sk" as const;
-
-export const horucisusedGoDestinations: Record<string, string> = {
-  horucisused: HORUCISUSED_TRACKING_URL,
-};
 
 /** Centralized Slovakia dating SEO keywords (EN + key SK brand/geo terms). */
 export const horucisusedSeoKeywords: string[] = [
