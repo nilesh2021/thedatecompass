@@ -13,10 +13,14 @@ import {
   withAffiliateSourceTags,
 } from "@/lib/affiliateUrl";
 import {
-  blogPathForCountry,
   isAffiliateAllowedCountry,
   readVercelIpCountry,
 } from "@/lib/affiliate/allowedCountries";
+import {
+  geoReroutePlacement,
+  offerAllowedOnDevice,
+  pickGeoFallbackOffer,
+} from "@/lib/affiliate/geoFallback";
 import { offerAcceptsCountry } from "@/lib/affiliate/offerCountries";
 import {
   isAuthenticGoBrowserRequest,
@@ -109,23 +113,48 @@ export async function GET(request: Request, context: RouteContext) {
   // Allowlist uses only x-vercel-ip-country. Missing header (local/preview)
   // keeps the existing CrakRevenue redirect. Query ?country= is ignored here.
   const visitorCountry = readVercelIpCountry(request);
+  const userAgent = request.headers.get("user-agent");
+  const originalPlacement = readPlacementFromRequest(request);
+  let outboundSlug = key;
+  let outboundDestination = destination;
+  let placement = originalPlacement;
+
   if (visitorCountry.present) {
     if (!visitorCountry.iso || !isAffiliateAllowedCountry(visitorCountry.iso)) {
       return geoBlockRedirect(request, "/blog");
     }
-    if (!offerAcceptsCountry(key, visitorCountry.iso)) {
-      return geoBlockRedirect(request, blogPathForCountry(visitorCountry.iso));
+
+    const clickedOfferFits =
+      offerAcceptsCountry(key, visitorCountry.iso) &&
+      offerAllowedOnDevice(key, userAgent);
+
+    if (!clickedOfferFits) {
+      const fallbackSlug = pickGeoFallbackOffer(visitorCountry.iso, userAgent);
+      const fallbackDestination = fallbackSlug
+        ? lookupGoDestination(fallbackSlug)
+        : undefined;
+      if (!fallbackSlug || !fallbackDestination || isGoPlaceholder(fallbackDestination)) {
+        return geoBlockRedirect(request, "/blog");
+      }
+      outboundSlug = fallbackSlug;
+      outboundDestination = fallbackDestination;
+      placement = geoReroutePlacement(originalPlacement);
     }
   }
 
-  const outbound = resolveGoDestination(key, destination, affiliateCountry);
+  const outbound = resolveGoDestination(
+    outboundSlug,
+    outboundDestination,
+    affiliateCountry,
+  );
 
   // aff_sub2 = thedatecompass; aff_sub3 = page slug; aff_sub4 = placement;
   // aff_sub = click_id. Country is for geo rewrite / GA only — not Crak aff_sub3.
   // page and placement are independent: both are forwarded whenever present.
+  // Geo reroutes keep aff_sub2/aff_sub3 and mark aff_sub4 as "<placement>-geo".
   const located = withAffiliateSourceTags(outbound, {
     page: readPageFromRequest(request),
-    placement: readPlacementFromRequest(request),
+    placement,
   });
 
   const tracked = buildTrackedAffiliateUrl(
